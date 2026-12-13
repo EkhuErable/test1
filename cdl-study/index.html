@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cloud Digital Leader 学習ガイド</title>
-<meta name="claude:search" content="Google Cloud 認定資格 Cloud Digital Leader（CDL）の日本語学習ページ。2026年8月改訂の試験ガイドに沿った分野別の要点、初心者向けの用語ミニ辞典、2週間の学習プラン、AWS との対応表、解説付き模擬問題クイズ、受験料を抑える方法、申し込みと当日の流れをまとめている。白地に黒と朱色の大きな帯グラフで出題比率を示す、資格試験の対策ノート・問題集のような構成。">
+<title>Google Cloud 認定資格 学習ガイド</title>
+<meta name="claude:search" content="Google Cloud 認定資格の日本語学習ガイド。全15資格の受験料・時間・有効期間・推奨経験の一覧と職種別のおすすめ順、Cloud Digital Leader・Generative AI Leader・Associate Cloud Engineer・Associate Data Practitioner の学習プラン、分野別要点、用語集、製品早見表、解説付き模擬問題を収録。受験料を抑える方法と申し込みの流れも載せた、白地に黒と朱色の資格対策ノート・問題集。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -109,102 +109,46 @@ footer{padding:32px 0 48px;font-size:13px;color:var(--mute);border-top:1px solid
 footer li{margin:2px 0}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+nav.top a[aria-current]{color:var(--acc);border-bottom:3px solid var(--acc);padding-bottom:2px}
+.sub{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 0}
+.sub button{font:600 14px "Instrument Sans","Noto Sans JP",sans-serif;min-height:40px;padding:6px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.sub button:hover{border-color:var(--ink)}
+.lv{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border:1px solid currentColor;color:var(--acc)}
+.dots{letter-spacing:2px;color:var(--acc);white-space:nowrap}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 32px;border-top:4px solid var(--ink)}
+.routes div{padding:16px 0;border-bottom:1px solid var(--line)}
+.routes b{display:block;font-size:17px}
+.routes p{margin:4px 0 0;font-size:15px}
+.routes .r{font:800 20px/1.3 "Sofia Sans Condensed","Noto Sans JP",sans-serif;color:var(--acc);margin-top:4px}
+td a{font-weight:700}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:8px}
+.packs a{display:block;border:2px solid var(--ink);padding:14px 16px;text-decoration:none;color:var(--ink)}
+.packs a:hover{border-color:var(--acc)}
+.packs b{display:block;font:800 26px/1.1 "Sofia Sans Condensed","Noto Sans JP",sans-serif;margin:6px 0 4px}
+.nw,.tk{white-space:nowrap}
+.off{font-size:13px;font-weight:400;color:var(--mute)}
+a.off{color:var(--mute)}
+@media(max-width:600px){.stack td.c{padding-inline-start:0}.stack td.c::before{float:none;display:block;width:auto;margin:0 0 2px}}
+.packs span{font-size:14px;color:var(--mute)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="w scroll"><a href="#start">はじめての人へ</a><a href="#plan">学習プラン</a><a href="#domains">分野別の要点</a><a href="#confuse">紛らわしい製品</a><a href="#quiz">模擬問題</a><a href="#save">お得に受験</a><a href="#apply">申し込みと当日</a></div></nav>
-
-<header class="hero">
-  <div class="t">
-    <h1>Cloud Digital Leader を2週間で取る</h1>
-    <p>Google Cloud 認定資格でいちばん入門的な「Foundational」レベル。技術の実装ではなく、<strong>どの課題にどの Google Cloud サービスが効くか</strong>をビジネス目線で問う試験です。2026年8月12日に試験ガイドが改訂され、エージェント型 AI とセキュリティ製品の比重が上がりました。</p>
-    <div class="facts">
-      <div><b>$99</b><span>受験料（税別）約1.5万円</span></div>
-      <div><b>90分</b><span>50〜60問・選択式</span></div>
-      <div><b>3年</b><span>有効期間・日本語受験可</span></div>
-      <div><b>約70%</b><span>合格ライン（非公開・目安）</span></div>
-      <div><b>2形式</b><span>自宅オンライン / テストセンター</span></div>
-      <div><b>$60</b><span>更新試験（20問・45分）</span></div>
-    </div>
-  </div>
-  <div class="chart" aria-label="出題比率">
-    <h3>出題比率（2026年8月改訂版）</h3>
-    <div id="bars" class="bar"></div>
-  </div>
-</header>
-
-<section id="start"><div class="w">
-  <h2>はじめての人は、用語から押さえる</h2>
-  <p class="lead">CDL はエンジニア向けの試験ではありません。営業・企画・管理部門の人が「クラウドで何ができるか」を説明できるかを問います。つまずくのは技術そのものより、カタカナと略語です。</p>
-  <div class="steps">
-    <div><h3>下の用語を一通り読む</h3><p>20語ほど。意味がぼんやり分かれば十分です（30分）。</p></div>
-    <div><h3>模擬問題を5問だけ解く</h3><p>今の実力と、試験の「問われ方」を先に体験します。間違えて当然です。</p></div>
-    <div><h3>学習プランに沿って進める</h3><p>公式の無料動画（Google Skills）で1分野ずつ。分からない言葉はこの用語集に戻ります。</p></div>
-  </div>
-  <label for="gq" style="font-weight:700;display:block;margin-bottom:4px">用語ミニ辞典</label>
-  <input type="search" id="gq" placeholder="用語をさがす（例：コンテナ）" autocomplete="off">
-  <div class="gl short" id="gloss"></div>
-  <div class="row"><button class="b g" id="glMore">すべての用語を見る（20語）</button></div>
-</div></section>
-
-<section id="plan"><div class="w">
-  <h2>14日間の学習プラン</h2>
-  <p class="lead">合計およそ20時間（1日1〜2時間）。公式の無料教材だけで足り、問題演習を最後に厚めに取ります。IT未経験の人は各ステップを倍の日数にした4週間で組むと無理がありません。</p>
-  <div class="plan" id="planList"></div>
-</div></section>
-
-<section id="domains"><div class="w">
-  <h2>分野別の要点</h2>
-  <p class="lead">試験ガイドの項目を、問われやすいキーワード単位に整理しました。<mark>マーカー</mark>は改訂で新しく入った・強化された箇所です。</p>
-  <div class="dom" id="domList"></div>
-</div></section>
-
-<section id="confuse"><div class="w">
-  <h2>紛らわしい製品はユースケースで覚える</h2>
-  <p class="lead">試験の大半は「こういう会社が、こうしたい。どれを使う？」という形です。製品名とキーワードを1対1で結びつけておくと速く解けます。</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>やりたいこと</th><th>選ぶ製品</th><th>決め手のキーワード</th></tr></thead><tbody id="prodRows"></tbody></table></div>
-  <details class="aws" style="margin-top:24px"><summary>AWS を知っている人向け：対応表</summary>
-    <p class="lead" style="margin:0 0 12px">AWS の知識がある人は、名前を置き換えるだけで半分は解けます。ただし試験は Google 独自の強み（BigQuery のサーバーレス性、Spanner のグローバル整合性など）を問うので、違いの方を意識してください。</p>
-    <div class="scroll"><table class="stack"><thead><tr><th>AWS</th><th>Google Cloud</th><th>違い・注意点</th></tr></thead><tbody id="awsRows"></tbody></table></div>
-  </details>
-</div></section>
-
-<section id="quiz"><div class="w">
-  <h2>模擬問題</h2>
-  <p class="lead">改訂版ガイドの範囲から作ったオリジナル問題です。選ぶとすぐ解説が出ます。成績はこのブラウザにだけ保存されます。</p>
-  <div class="quiz">
-    <div class="qcard">
-      <div class="qmeta"><span id="qNo"></span><span id="qDom"></span></div>
-      <div class="qtext" id="qText"></div>
-      <div id="qOpts"></div>
-      <div class="exp" id="qExp"></div>
-      <div class="row">
-        <button class="b g" id="prev">前へ</button>
-        <button class="b" id="next">次へ</button>
-      </div>
-    </div>
-    <aside>
-      <label for="filter" style="font-size:14px;font-weight:700">出題範囲</label>
-      <select id="filter"></select>
-      <div class="score" style="margin-top:20px"><b id="pct">0%</b><p id="cnt">まだ解いていません</p></div>
-      <div class="sbar" id="sbar"></div>
-      <div class="row"><button class="b g" id="shuffle">順番をシャッフル</button><button class="b g" id="wrongOnly">間違えた問題だけ</button><button class="b g" id="reset">成績をリセット</button></div>
-    </aside>
-  </div>
-</div></section>
+<nav class="top"><div class="w scroll" id="tabs"></div></nav>
+<main id="app"><div class="w" style="padding:48px 0"><h1>Google Cloud 認定資格 学習ガイド</h1><p>読み込み中…</p></div></main>
 
 <section id="save"><div class="w">
   <h2>受験料を抑えるなら、まず無料バウチャー狙い</h2>
-  <div class="big"><b>¥0</b><p>Google Cloud Japan は不定期に「2日間の無料オンライン研修 → 修了者に受験バウチャー1回分」を開催しています（2026年は3月・9月に実施）。直近に開催予定がなければ、待つより定価で受けた方が早いです。ほかの方法は下の通りです。</p></div>
+  <div class="big"><b>¥0</b><p>Google Cloud Japan は不定期に「2日間の無料オンライン研修 → 修了者に受験バウチャー1回分」を開催しています（2026年は3月・9月に実施、いずれも Generative AI Leader 向け）。直近に開催予定がなければ、待つより定価で受けた方が早いです。ほかの方法は下の通りです。</p></div>
   <div class="deal" id="dealList"></div>
   <h3 style="margin-top:36px">一回で受かることがいちばんの節約</h3>
-  <p class="lead" style="margin-top:6px">不合格だと再受験にも $99 かかります。Foundational 試験は不合格のたびに14日空ければ再受験でき、1年に最大10回までです。公式サンプル問題と上の模擬問題で8割以上取れてから予約するのがおすすめです。予約の変更・キャンセルはオンライン試験で24時間前、テストセンターで72時間前までに済ませないと、バウチャーも受験料も消費扱いになります。</p>
+  <p class="lead" style="margin-top:6px">不合格だと再受験にも同じ受験料がかかります（Foundational $99・Associate $125・Professional $200）。待機期間は、Foundational が不合格のたびに14日（1年に最大10回）、Associate と Professional が1回目の不合格後14日・2回目後60日・3回目後1年（2年で最大4回）です。公式サンプル問題と模擬問題で8割以上取れてから予約してください。予約の変更・キャンセルはオンライン試験で24時間前、テストセンターで72時間前までに済ませないと、バウチャーも受験料も消費扱いになります。</p>
 </div></section>
 
 <section id="apply"><div class="w">
   <h2>申し込みから当日まで</h2>
-  <p class="lead">2026年から試験の実施は Pearson VUE に変わりました。オンライン受験は自宅でできますが、PC と部屋の条件が厳しいので先に確認してください。</p>
+  <p class="lead">2026年から試験の実施は Pearson VUE に変わりました。オンライン受験は自宅でできますが、PC と部屋の条件が厳しいので先に確認してください。流れはどの資格も同じです。</p>
   <div class="steps">
     <div><h3>アカウントを作る</h3><p>公式ページの「登録」から認定用アカウント（CM Connect）を作成。氏名は身分証と同じローマ字表記にします。違うと受験できず、返金もされません。</p></div>
     <div><h3>受験方法と日時を選ぶ</h3><p>自宅のオンライン受験か、テストセンターかを選び、Pearson VUE で日時を予約します。</p></div>
@@ -219,244 +163,21 @@ footer li{margin:2px 0}
 </div></section>
 
 <footer><div class="w">
-  <p>調査日 2026年12月13日。受験料・キャンペーンは変わることがあるので、申込前に公式ページを確認してください。</p>
+  <p>調査日 2026年12月13日。受験料・キャンペーン・試験範囲は変わることがあるので、申込前に公式ページを確認してください。模擬問題は試験ガイドを元に作成したオリジナルで、実際の試験問題ではありません。難易度の目安は推奨経験と出題範囲からの主観です。</p>
+  <ul id="exLinks"></ul>
   <ul>
-    <li><a href="https://cloud.google.com/learn/certification/cloud-digital-leader">Cloud Digital Leader 公式ページ</a></li>
-    <li><a href="https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf">試験ガイド（2026年8月12日版・PDF）</a></li>
-    <li><a href="https://www.cloudskillsboost.google/paths/9">Google Skills（旧 Cloud Skills Boost）CDL 学習パス</a></li>
-    <li><a href="https://support.google.com/cloud-certification/answer/9749448">再受験ポリシー</a> ・ <a href="https://support.google.com/cloud-certification/answer/9907651">登録と予約</a> ・ <a href="https://www.pearsonvue.com/jp/ja/google-cloud/onvue.html">Pearson VUE オンライン試験</a></li>
-    <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSedAmf77MGS7FGEaylFzY51KtBd7kkIZJIMDsV5zSRSmpKIOA/viewform">公式サンプル問題</a></li>
-    <li><a href="https://support.google.com/cloud-certification/answer/10055456?hl=ja">クーポンと割引（認定資格ヘルプ）</a></li>
-    <li><a href="https://developers.google.com/profile/help/benefits">Google Developer Program 特典 FAQ</a></li>
+    <li><a href="https://cloud.google.com/learn/certification">Google Cloud 認定資格（公式一覧）</a></li>
+    <li><a href="https://support.google.com/cloud-certification/answer/9749448">再受験ポリシー</a> ・ <a href="https://support.google.com/cloud-certification/answer/9907651">登録と予約</a> ・ <a href="https://support.google.com/cloud-certification/answer/9907853">更新（Renewal）FAQ</a> ・ <a href="https://www.pearsonvue.com/jp/ja/google-cloud/onvue.html">Pearson VUE オンライン試験</a></li>
+    <li><a href="https://support.google.com/cloud-certification/answer/10055456?hl=ja">クーポンと割引（認定資格ヘルプ）</a> ・ <a href="https://developers.google.com/profile/help/benefits">Google Developer Program 特典 FAQ</a></li>
     <li><a href="https://x.com/googlecloud_jp">Google Cloud Japan（X）</a> ・ <a href="https://cloudonair.withgoogle.com/">Cloud OnAir</a></li>
   </ul>
-  <p>模擬問題は試験ガイドを元に作成したオリジナルで、実際の試験問題ではありません。</p>
 </div></footer>
 
-<script>
-{
-const D=[
- {n:"DX",name:"デジタル変革",p:18},
- {n:"データ",name:"データ変革",p:18},
- {n:"AI",name:"AI によるイノベーション",p:18},
- {n:"インフラ",name:"インフラとアプリのモダナイズ",p:18},
- {n:"セキュリティ",name:"信頼とセキュリティ",p:18},
- {n:"運用",name:"運用とスケーリング",p:10}
-];
-document.getElementById('bars').innerHTML=D.map(d=>`<div><i style="width:${d.p*5}%">${d.p}%</i><small>${d.name}</small></div>`).join('');
-
-const PLAN=[
- ["1〜2日目","全体像をつかむ","このページの用語集と試験ガイドを通読。Google Skills の学習パス1本目（DX）を視聴。IaaS / PaaS / SaaS と CapEx→OpEx を説明できるように。"],
- ["3〜4日目","データ","BigQuery・Cloud SQL・Spanner・Bigtable・Firestore・AlloyDB の使い分け表を自作。Cloud Storage の4クラス＋Autoclass。"],
- ["5〜6日目","AI","AI / ML / 生成AI / エージェント型 AI の違い。Gemini Enterprise Agent Platform、事前学習済み API、AutoML、BigQuery ML、AI Hypercomputer。"],
- ["7〜8日目","インフラ","移行の6R（retire・retain・rehost・replatform・refactor・reimagine）。Compute Engine・GKE・Cloud Run・Apigee。"],
- ["9〜10日目","セキュリティ","最も比重が増えた分野。認証・認可・監査、暗号化3状態、ゼロトラスト、SCC・Google SecOps・Model Armor・Threat Intelligence。"],
- ["11日目","運用","リソース階層、予算アラート、SLI / SLO / SLA、4つのゴールデンシグナル、Observability。"],
- ["12〜13日目","演習","このページの模擬問題と公式サンプル問題を2周。間違えた分野だけ学習パスを見直し。"],
- ["14日目","予約・受験","8割安定したら予約。オンラインなら机の上を空にし、身分証を用意。"]
-];
-document.getElementById('planList').innerHTML=PLAN.map(p=>`<div><b>${p[0]}</b><h3 style="margin-top:6px">${p[1]}</h3><p>${p[2]}</p></div>`).join('');
-
-const DOM=[
- {p:"18%",t:"1. Google Cloud によるデジタル変革",c:[
-  ["クラウドの価値",["スケーラビリティ・俊敏性・コスト効率・グローバル展開・高可用性","変革の推進要因と障壁、<mark>クラウドを採用しないリスク</mark>","<mark>用語：エージェント型 AI、オープンソース、オープン標準</mark>","Google Cloud の差別化：世界トップクラスの AI、オープン性と相互運用性、<mark>AI Hypercomputer</mark>、AI 対応データ基盤、セキュリティ、グローバルネットワーク"]],
-  ["基本概念",["プライベート / ハイブリッド / マルチクラウドの使いどころ","IP アドレス、DNS、レイテンシ、帯域幅","リージョン（地域）＞ゾーン（障害分離単位）、エッジロケーション（利用者の近くで配信）","IaaS（自由度最大・管理も最大）/ PaaS（コードに集中）/ SaaS（使うだけ）"]]
- ]},
- {p:"18%",t:"2. データ変革",c:[
-  ["データの価値",["データベース（業務処理）/ データウェアハウス（分析）/ データレイク（生データを何でも保存）","1st / 2nd / 3rd パーティ、構造化・半構造化・非構造化","データサプライチェーン：生成→収集→処理→保存→分析→活用","データガバナンス、<mark>オープン性でサイロとベンダーロックインを防ぐ</mark>"]],
-  ["製品",["BigQuery：サーバーレスの DWH、SQL で分析、マルチクラウド（BigQuery Omni）","Cloud SQL：一般的なリレーショナル DB（MySQL / PostgreSQL / SQL Server）","Spanner：グローバル規模・強整合のリレーショナル","<mark>AlloyDB：高性能な PostgreSQL 互換</mark>","Bigtable：大量・低レイテンシの NoSQL（IoT・時系列）","Firestore：モバイル / Web 向けドキュメント DB","Cloud Storage：オブジェクト。Standard→Nearline(月1)→Coldline(四半期1)→Archive(年1)、<mark>Autoclass は自動で最適化</mark>"]],
-  ["分析",["Looker：セルフサービス BI、データの民主化","Pub/Sub（メッセージ取り込み）＋ Dataflow（ストリーム / バッチ処理）","<mark>Managed Service for Apache Spark</mark>"]]
- ]},
- {p:"18%",t:"3. AI によるイノベーション",c:[
-  ["基礎",["AI ⊃ ML ⊃ 生成 AI。BI / 分析は過去を説明、ML は予測・判断を自動化","<mark>エージェント型 AI が業務を変える領域：生産性、顧客サポート、営業、製品開発、運用、研究</mark>","データ品質の6軸：完全性・一意性・適時性・妥当性・正確性・一貫性","説明可能な AI・責任ある AI"]],
-  ["製品の選び方",["速さ・手間・差別化・必要スキルのトレードオフで選ぶ","すぐ使う：事前学習済み API（Vision・Translation・Speech-to-Text）や Gemini","自社データで作る：<mark>Agent Studio / AutoML on Agent Platform</mark>","<mark>Gemini Enterprise Agent Platform</mark>（旧 Vertex AI 系の統合基盤）","BigQuery ML：SQL だけで ML モデルを作成","<mark>AI Hypercomputer：GPU / TPU＋ソフトウェア＋柔軟な消費モデル</mark>"]]
- ]},
- {p:"18%",t:"4. インフラとアプリのモダナイズ",c:[
-  ["移行",["Retire（廃止）/ Retain（残す）/ Rehost＝lift and shift / Replatform＝move and improve / Refactor / Reimagine","発見と評価（discovery and assessment）から始める","VM、コンテナ、マイクロサービス、サーバーレス、<mark>Spot VM</mark>、Kubernetes、オートスケーリング、ロードバランシング"]],
-  ["製品",["Compute Engine：VM。既存アプリをそのまま移す","GKE：コンテナを Kubernetes で運用","Cloud Run / <mark>Cloud Run functions</mark>：サーバーレス、使った分だけ課金","ハイブリッド / マルチクラウド対応：<mark>GKE Enterprise、AlloyDB Omni、BigQuery Omni</mark>、Cloud SQL、Looker","Apigee：API を公開・管理・収益化"]]
- ]},
- {p:"18%",t:"5. 信頼とセキュリティ",c:[
-  ["基本概念",["脅威：DDoS、ランサムウェア、クリプトマイニング、フィッシング、設定ミス、<mark>LLM への攻撃</mark>","CIA＋管理・コンプライアンス","最小権限、ゼロトラスト、デフォルトでセキュア、DLP、サイバーレジリエンス","暗号化：保存時・転送時・<mark>使用中（Confidential Computing）</mark>","認証（誰か）/ 認可（何ができるか＝IAM）/ 監査（何をしたか）、2SV・MFA"]],
-  ["Google の製品",["<mark>AI スタック全層の保護：インフラ・データ・モデル・プラットフォーム・エージェント</mark>","<mark>Google Threat Intelligence：Google の可視性＋Mandiant＋VirusTotal</mark>","<mark>Security Command Center：リスクと設定ミスを発見・優先順位付け</mark>","<mark>Google Security Operations（SecOps）：ログを集約し検知・対応を加速</mark>","<mark>Model Armor・AI Protection：生成 AI の入出力を守る</mark>","Cloud Armor（DDoS / WAF）、IAP、VPC、Cloud VPN、Interconnect、Sensitive Data Protection","信頼：透明性レポート、第三者監査、デジタル主権、データ所在地"]]
- ]},
- {p:"10%",t:"6. 運用とスケーリング",c:[
-  ["コスト",["CapEx→OpEx と TCO","人・プロセス・テクノロジーでコスト管理","リソース階層：組織→フォルダ→プロジェクト→リソース。ポリシーは上から継承","割り当て（quota）、予算アラート、Cloud Billing レポート、<mark>Dynamic Workload Scheduler</mark>、Spot VM"]],
-  ["信頼性",["Observability：Cloud Monitoring / Logging / Trace / Profiler / Error Reporting","冗長化・レプリケーション・バックアップ","4つのゴールデンシグナル：レイテンシ・トラフィック・飽和度・エラー","SLI（指標）→ SLO（目標）→ SLA（契約）、DevOps と SRE","<span style='color:var(--mute)'>旧版にあった「サステナビリティ」は改訂で削除</span>"]]
- ]}
-];
-const ONE=["クラウドを使うと何が良くなり、使わないと何が困るかを説明できれば正解に近づく。", "データの置き場所は「何を・どれだけ・どう使うか」で決まる。製品の使い分けが最頻出。", "「すぐ使う API」か「自社データで作る」かの判断が核心。新しくエージェント型 AI が加わった。", "古いシステムをどう移すか（6R）と、VM・コンテナ・サーバーレスの使い分け。", "今回の改訂で最も中身が増えた分野。Google のセキュリティ製品名と役割を対で覚える。", "出題は少なめ。コスト管理の仕組みと、SLI / SLO / SLA の違いを押さえる。"];
-document.getElementById('domList').innerHTML=DOM.map((d,i)=>`<details${i==0?' open':''}><summary><span class="p">${d.p}</span><h3>${d.t}</h3></summary><div class="cols"><p class="one">${ONE[i]}</p>${d.c.map(c=>`<div><h4>${c[0]}</h4><ul>${c[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></details>`).join('');
-
-const GL=[
- ["クラウド","ネット越しに他社のコンピューターを必要な分だけ借りること。","例：自家発電をやめて電力会社から電気を買う"],
- ["オンプレミス","自社でサーバーを買い、社内やデータセンターに置いて運用すること。","クラウドと対比して使われる"],
- ["CapEx / OpEx","CapEx＝設備投資（先にまとめて買う）。OpEx＝運用費（使った分を払う）。","例：車を買う vs カーシェア"],
- ["TCO","総保有コスト。購入費だけでなく電気代・保守・人件費まで含めた合計。","クラウドの比較は TCO で行う"],
- ["IaaS / PaaS / SaaS","サーバーを借りる / アプリの土台を借りる / 完成品のソフトを使う。","例：台所を借りる / 宅配ピザ / レストランで食べる"],
- ["リージョン / ゾーン","リージョン＝東京などの地域。ゾーン＝その中の独立したデータセンター群。","1つのゾーンが止まっても別のゾーンで動かせる"],
- ["レイテンシ / 帯域幅","応答が返るまでの待ち時間 / 一度に流せるデータ量。","例：道の長さと車線の数"],
- ["DB / DWH / データレイク","日々の取引を記録する帳簿 / 分析用に整理した書庫 / 何でも入れる倉庫。","DWH の代表が BigQuery"],
- ["構造化 / 非構造化データ","表にできるデータ / 文章・画像・音声など表にしにくいデータ。","企業データの大半は非構造化"],
- ["リレーショナル / NoSQL","行と列の表で管理し SQL で扱う DB / 表にこだわらず大量・高速に扱う DB。","Cloud SQL・Spanner / Bigtable・Firestore"],
- ["仮想マシン（VM）","1台の物理サーバーの中に作る、仮想のパソコン。","Compute Engine が提供"],
- ["コンテナ / Kubernetes","アプリと必要な部品を1つの箱に詰めたもの / その箱を大量に自動で配置・管理する仕組み。","例：輸送コンテナと港の自動クレーン"],
- ["サーバーレス","サーバーの用意や管理をせず、コードを置くだけで動く。使った分だけ課金。","Cloud Run が代表"],
- ["マイクロサービス","大きなアプリを、小さな機能ごとに分けて作る方式。","一部だけ直して出し直せる"],
- ["API","ソフト同士がやり取りするための窓口。","例：レストランの注文票"],
- ["機械学習（ML）","データからパターンを学ばせ、予測や判断をさせる技術。","AI を実現する方法の1つ"],
- ["生成 AI / エージェント型 AI","文章や画像を作る AI / 目標に向けて自分で手順を考え、ツールを使って実行まで進める AI。","Gemini はどちらにも使われる"],
- ["IAM","「誰に・何を・どこまで」許すかを管理する仕組み。","最小権限で付与するのが原則"],
- ["ゼロトラスト","社内ネットワークでも信用せず、アクセスのたびに確認する考え方。","IAP が代表的な製品"],
- ["SLI / SLO / SLA","測る指標 / 社内の目標値 / 顧客との約束（破ると返金など）。","例：稼働率 / 99.9% を目指す / 99.5% を保証"]
-];
-const gq=document.getElementById('gq');
-document.getElementById('gloss').innerHTML=GL.map(g=>`<div data-k="${(g[0]+g[1]+g[2]).toLowerCase()}"><b>${g[0]}</b><p>${g[1]}</p><small>${g[2]}</small></div>`).join('');
-const glMore=document.getElementById('glMore'),gl=document.getElementById('gloss');
-glMore.addEventListener('click',()=>{const s=gl.classList.toggle('short');glMore.textContent=s?'すべての用語を見る（20語）':'閉じる'});
-gq.addEventListener('input',()=>{const v=gq.value.trim().toLowerCase();if(v){gl.classList.remove('short');glMore.textContent='閉じる'}document.querySelectorAll('#gloss div').forEach(d=>d.classList.toggle('hide',!!v&&!d.dataset.k.includes(v)))});
-
-const AWS=[
- ["EC2","Compute Engine","ほぼ同じ。Spot VM も同名の考え方"],
- ["Lambda","Cloud Run functions","イベントで動くサーバーレス関数"],
- ["Fargate / App Runner","Cloud Run","コンテナをサーバーレスで実行"],
- ["EKS","GKE","Kubernetes を生んだのは Google、という点が問われやすい"],
- ["S3 / S3 Glacier","Cloud Storage（Standard〜Archive）","Archive でも取り出しはミリ秒単位"],
- ["RDS","Cloud SQL","MySQL・PostgreSQL・SQL Server"],
- ["Aurora（PostgreSQL）","AlloyDB","AlloyDB Omni でオンプレや他クラウドでも動く"],
- ["Aurora DSQL（近い）","Spanner","グローバル分散かつ強整合のリレーショナル DB。実績の長さが Google の強み"],
- ["DynamoDB","Firestore / Bigtable","アプリ向けは Firestore、超大量分析系は Bigtable"],
- ["Redshift","BigQuery","BigQuery はクラスタ管理が不要なサーバーレス"],
- ["Kinesis","Pub/Sub ＋ Dataflow","取り込みと処理が別製品"],
- ["QuickSight","Looker","セマンティックレイヤーでデータ定義を統一"],
- ["SageMaker / Bedrock","Gemini Enterprise Agent Platform","モデル構築とエージェント構築が1つの基盤"],
- ["API Gateway","Apigee","Apigee は API の収益化・分析まで含む"],
- ["Shield / WAF","Cloud Armor","DDoS と Web 攻撃対策"],
- ["Security Hub / GuardDuty","Security Command Center","設定ミス・脅威の発見と優先順位付け"],
- ["CloudWatch","Cloud Monitoring / Cloud Logging","まとめて Google Cloud Observability"],
- ["アカウント / Organizations の OU","プロジェクト / フォルダ","組織→フォルダ→プロジェクトの階層でポリシーを継承"]
-];
-document.getElementById('awsRows').innerHTML=AWS.map(r=>`<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('');
-
-const PROD=[
- ["売上データを SQL で横断分析したい","BigQuery","サーバーレス DWH、ペタバイト"],
- ["既存の MySQL をそのまま移したい","Cloud SQL","マネージドの RDB"],
- ["世界中で一貫した在庫・決済データ","Spanner","グローバル、強整合、水平スケール"],
- ["PostgreSQL を高速化・オンプレでも同じ DB","AlloyDB / AlloyDB Omni","PostgreSQL 互換、高性能"],
- ["IoT センサーの大量時系列","Bigtable","NoSQL、低レイテンシ、超大量"],
- ["スマホアプリのユーザーデータ同期","Firestore","ドキュメント DB、リアルタイム同期"],
- ["画像・動画・バックアップの保管","Cloud Storage","オブジェクト、ストレージクラス"],
- ["誰でもダッシュボードで分析","Looker","セルフサービス BI"],
- ["ストリームデータを取り込み加工","Pub/Sub ＋ Dataflow","リアルタイム、パイプライン"],
- ["コードを書かずに AI 機能を足す","事前学習済み API / Gemini","Vision・Translation・Speech"],
- ["自社データで AI エージェントを作る","Gemini Enterprise Agent Platform","Agent Studio、AutoML"],
- ["アナリストが SQL で予測モデル","BigQuery ML","データを移動しない"],
- ["既存サーバーを手早く移行","Compute Engine","VM、lift and shift"],
- ["コンテナ化したマイクロサービス","GKE","Kubernetes"],
- ["サーバー管理なしで Web / イベント処理","Cloud Run / Cloud Run functions","サーバーレス、従量課金"],
- ["自社 API を外部公開し収益化","Apigee","API 管理"],
- ["DDoS・Web 攻撃から守る","Cloud Armor","WAF、エッジで防御"],
- ["VPN なしで社内アプリへ安全に接続","Identity-Aware Proxy","ゼロトラスト"],
- ["クラウド全体の設定ミスを洗い出す","Security Command Center","リスクの優先順位付け"],
- ["生成 AI のプロンプト注入を防ぐ","Model Armor","LLM の入出力フィルタ"],
- ["個人情報を見つけてマスク","Sensitive Data Protection","DLP"]
-];
-document.getElementById('prodRows').innerHTML=PROD.map(r=>`<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('');
-
-const Q=[
- [0,"オンプレミスからクラウドへ移行したときの会計上の変化として正しいものはどれか。",["OpEx から CapEx へ移る","CapEx から OpEx へ移る","CapEx も OpEx も増える","会計上の変化はない"],1,"クラウドは機器を買わず使った分を払うため、設備投資（CapEx）が運用費（OpEx）へ移ります。初期投資が減り、需要に合わせて費用を調整できます。"],
- [0,"自社でアプリのコードだけを管理し、OS やランタイムの管理はクラウド事業者に任せたい。該当するサービスモデルは？",["IaaS","PaaS","SaaS","オンプレミス"],1,"PaaS はアプリとデータに集中でき、OS・ミドルウェアは事業者が管理します。IaaS は OS から利用者が管理、SaaS は完成したアプリを使うだけです。"],
- [0,"1つのリージョン内にある、障害を分離するための独立した区画を何と呼ぶか。",["エッジロケーション","ゾーン","プロジェクト","サブネット"],1,"リージョンは複数のゾーンで構成されます。複数ゾーンに配置すると、1つのゾーンの障害でもサービスを継続できます。"],
- [0,"規制のため一部データを自社データセンターに残しつつ、他はパブリッククラウドを使う構成は？",["マルチクラウド","ハイブリッドクラウド","プライベートクラウド","サーバーレス"],1,"オンプレミス（またはプライベート）とパブリッククラウドを組み合わせるのがハイブリッド。複数のパブリッククラウドを使うのがマルチクラウドです。"],
- [0,"エージェント型 AI（agentic AI）の説明として最も適切なものは？",["質問に一度だけ文章で答える AI","目標に向けて計画を立て、ツールを使いながら自律的に複数の手順を実行する AI","画像を分類するためだけの AI","ルールを人が全て書いたシステム"],1,"エージェント型 AI は目標を与えられると、判断・ツール呼び出し・実行を連続して自律的に行います。改訂版で新しく定義が問われる用語です。"],
- [1,"加工前のさまざまな形式のデータ（ログ、画像、CSV など）を、そのままの形で大量に保存しておく場所は？",["データウェアハウス","データレイク","リレーショナルデータベース","データマート"],1,"データレイクは生データをそのまま保管します。データウェアハウスは分析用に整理済みのデータを置きます。"],
- [1,"世界各地の店舗から同時に在庫を更新し、常に一貫した値を読みたい。最適なのは？",["Cloud SQL","Spanner","Bigtable","Cloud Storage"],1,"Spanner はグローバルに分散しながら強い整合性を保つリレーショナル DB です。Cloud SQL は単一リージョン向けの一般的な RDB です。"],
- [1,"数百万台の IoT センサーから毎秒届く時系列データを、低レイテンシで書き込み・読み出したい。",["BigQuery","Firestore","Bigtable","Cloud SQL"],2,"Bigtable は大量データ・高スループット・低レイテンシ向けのワイドカラム型 NoSQL で、IoT や時系列に向きます。"],
- [1,"監査用に7年間保存するが、ほぼ読み出さないデータ。最もコストが低い Cloud Storage のクラスは？",["Standard","Nearline","Coldline","Archive"],3,"アクセス頻度の目安は Nearline が月1回、Coldline が四半期に1回、Archive が年1回未満。保管料は Archive が最安です。"],
- [1,"データのアクセス頻度が読めず、ストレージクラスを自動で最適化したい。",["Autoclass","Nearline 固定","ライフサイクルを手動で毎月変更","Filestore"],0,"Autoclass はオブジェクトごとのアクセス状況に応じてクラスを自動で移動させます。"],
- [1,"非エンジニアの社員も含めて、BigQuery のデータを自分でダッシュボードにして分析できるようにしたい。",["Looker","Dataflow","Pub/Sub","Compute Engine"],0,"Looker はセルフサービス BI でデータアクセスを民主化します。BigQuery と組み合わせてリアルタイムのレポートやワークフロー連携ができます。"],
- [1,"Web サイトのクリックイベントを取り込み、リアルタイムに加工して分析基盤へ送るパイプラインの組み合わせは？",["Cloud SQL ＋ Looker","Pub/Sub ＋ Dataflow","Cloud Storage ＋ Archive","Apigee ＋ IAP"],1,"Pub/Sub がイベントを受け取り、Dataflow がストリーム処理を行う、定番の組み合わせです。"],
- [2,"データアナリストが SQL の知識だけで、BigQuery 内のデータから需要予測モデルを作りたい。",["BigQuery ML","Cloud Vision API","GKE","Cloud Armor"],0,"BigQuery ML は標準 SQL で ML モデルを作成・実行でき、データを外に移す必要がありません。"],
- [2,"多言語のお問い合わせを、開発期間をかけずにすぐ英語へ翻訳したい。最も手早い選択は？",["独自モデルをゼロから学習","Cloud Translation API","Bigtable","TPU を購入"],1,"事前学習済み API は実装が最速で、ML の専門知識が要りません。差別化が必要なら独自モデル、という順で検討します。"],
- [2,"自社だけが持つ購買データを使って、競合にない商品レコメンドを作りたい。開発期間は数か月取れる。最も適した選択は？",["事前学習済み API をそのまま使う","自社データでカスタムモデルを構築する（AutoML など）","Looker でダッシュボードを作る","Spot VM に切り替える"],1,"差別化が目的で時間をかけられるなら、自社データで作るカスタムモデルが向きます。事前学習済み API は速くて手軽ですが、他社も同じものを使えるため差がつきにくいです。AI の選定は、導入スピード・開発の手間・差別化・必要スキルのトレードオフで考えます。"],
- [2,"AI モデルの精度に直結する「データ品質」の観点として正しい組み合わせは？",["完全性・一意性・適時性","機密性・整合性・可用性","レイテンシ・トラフィック・飽和度","Retire・Retain・Rehost"],0,"データ品質は完全性・一意性・適時性・妥当性・正確性・一貫性の6つで見ます。B はセキュリティの CIA、C は運用のゴールデンシグナル、D は移行の6R で、どれも別の分野の用語です。"],
- [2,"自社データを使って AI エージェントを構築・管理できる Google Cloud の統合プラットフォームは？",["Gemini Enterprise Agent Platform","Cloud Billing","Cloud Interconnect","Firestore"],0,"改訂版では Gemini Enterprise Agent Platform（Agent Studio、AutoML on Agent Platform など）が中心的に問われます。"],
- [2,"GPU・TPU、最適化ソフトウェア、柔軟な消費モデルを組み合わせて AI ワークロードを効率化する Google のアーキテクチャは？",["AI Hypercomputer","Apigee","Cloud VPN","Looker"],0,"AI Hypercomputer はハードウェア・ソフトウェア・消費モデルを統合し、性能とコスト効率を高めます。"],
- [3,"オンプレミスのアプリを、コードをほとんど変えずに VM へそのまま移す移行方式は？",["Refactor","Rehost（lift and shift）","Reimagine","Retire"],1,"Rehost は最小限の変更でそのまま移すため最速です。Replatform は少し最適化、Refactor はコードを作り直します。"],
- [3,"サーバー管理なしでコンテナを動かし、リクエストがない時は費用をほぼゼロにしたい。",["Compute Engine","Cloud Run","GKE の固定ノード","Bare Metal"],1,"Cloud Run はサーバーレスでコンテナを実行し、ゼロまでスケールダウンします。"],
- [3,"中断されてもよいバッチ処理を、最も安い VM で実行したい。",["Spot VM","専有ノード","Cloud SQL","Archive Storage"],0,"Spot VM は余剰リソースを大幅割引で使えますが、いつでも停止され得るため中断に強い処理向けです。"],
- [3,"自社の在庫データを API として取引先に公開し、利用量に応じて課金したい。",["Apigee","Pub/Sub","Cloud Storage","Cloud Logging"],0,"Apigee は API の公開・セキュリティ・分析・収益化を担う API 管理製品です。"],
- [3,"複数のクラウドとオンプレミスにまたがる Kubernetes クラスタを一元管理したい。",["GKE Enterprise","Cloud Run functions","Firestore","Looker Studio"],0,"GKE Enterprise（旧 Anthos）はハイブリッド・マルチクラウドの一元管理に使います。"],
- [4,"「ユーザーに業務に必要な最小限の権限だけを与える」原則は？",["ゼロデイ","最小権限","多層防御","データ所在地"],1,"最小権限の原則です。IAM でロールを付与するときの基本になります。"],
- [4,"認証・認可・監査のうち「この人は誰か」を確かめるのは？",["認証","認可","監査","暗号化"],0,"認証＝本人確認（2SV / MFA）、認可＝何ができるか（IAM）、監査＝誰が何をしたかの記録です。"],
- [4,"処理中のデータをメモリ上でも暗号化したまま扱いたい。",["Confidential Computing","Cloud CDN","Nearline","Cloud Billing"],0,"暗号化の3状態は保存時・転送時・使用中。使用中のデータを守るのが Confidential Computing です。"],
- [4,"Google Cloud 環境全体の設定ミスや脆弱性を見つけ、対処の優先順位をつけたい。",["Security Command Center","Cloud Translation","Dataflow","Spanner"],0,"Security Command Center はリスクと設定ミスを発見・優先順位付け・修復します。"],
- [4,"生成 AI アプリへのプロンプトインジェクションや機密情報の漏えいを、入出力の段階で防ぎたい。",["Model Armor","Cloud Armor","Cloud VPN","Autoclass"],0,"Model Armor は LLM のプロンプトと応答を検査します。名前が似た Cloud Armor は DDoS・Web 攻撃対策です。"],
- [4,"Google Threat Intelligence の情報源として正しいものは？",["Mandiant と VirusTotal と Google の広範な可視性","利用者のアンケートのみ","オープンデータの天気情報","Looker のダッシュボード"],0,"Google の世界規模の可視性、Mandiant のインシデント対応の知見、VirusTotal のクラウドソース検知が組み合わさっています。"],
- [4,"VPN を使わず、ユーザーとデバイスの状態を確認してから社内 Web アプリへのアクセスを許可したい。",["Identity-Aware Proxy","Cloud Interconnect","Bigtable","BigQuery Omni"],0,"IAP はリクエストごとに ID とコンテキストを検証するゼロトラストのアクセス制御です。"],
- [5,"Google Cloud のリソース階層を上位から正しく並べたものは？",["プロジェクト→フォルダ→組織→リソース","組織→フォルダ→プロジェクト→リソース","リソース→プロジェクト→組織→フォルダ","フォルダ→組織→リソース→プロジェクト"],1,"組織ノード→フォルダ→プロジェクト→リソースの順で、ポリシーは上位から下位へ継承されます。"],
- [5,"部署ごとのクラウド費用が予算の80%に達したら通知を受けたい。",["予算アラート","Cloud Trace","Spot VM","Cloud Armor"],0,"Cloud Billing の予算としきい値ルールで通知できます。上限を強制するにはリソースの割り当て（quota）も使います。"],
- [5,"「月間の稼働率 99.9% を目標にする」はどれに当たるか。",["SLI","SLO","SLA","SRE"],1,"SLI は測る指標（稼働率そのもの）、SLO は社内目標、SLA は顧客との契約で、違反時の補償を伴います。"],
- [5,"システムの性能と信頼性を測る4つのゴールデンシグナルは？",["レイテンシ・トラフィック・飽和度・エラー","CPU・メモリ・ディスク・電源","費用・人数・期間・品質","可用性・機密性・完全性・監査"],0,"Google の SRE が使う4つのシグナルです。Cloud Monitoring などで可視化します。"]
-];
-
-const K='cdl-quiz-v1';
-let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-let list=[],idx=0,mode='all';
-const $=id=>document.getElementById(id);
-const perm=i=>{const n=Q[i][2].length,o=[...Array(n).keys()];let r=i*7919+13;for(let k=n-1;k>0;k--){r=(r*1103515245+12345)%2147483648;const j=r%(k+1);[o[k],o[j]]=[o[j],o[k]]}return o};
-$('filter').innerHTML='<option value="all">全分野（'+Q.length+'問）</option>'+D.map((d,i)=>`<option value="${i}">${d.name}</option>`).join('');
-function build(mix){
- list=Q.map((q,i)=>i).filter(i=>(mode=='all'||mode=='wrong'||Q[i][0]==mode)&&(mode!='wrong'||S[i]===false));
- if(!list.length&&mode=='wrong'){mode='all';$('filter').value='all';return build(mix)}
- if(mix)for(let k=list.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[list[k],list[j]]=[list[j],list[k]]}
- idx=Math.max(0,list.indexOf(S.pos));show();
-}
-function show(){
- const i=list[idx],q=Q[i],a=S[i+'a'];
- S.pos=i;save();
- $('qNo').textContent=`問 ${idx+1} / ${list.length}`;
- $('qDom').textContent=D[q[0]].name;
- $('qText').textContent=q[1];
- $('qOpts').innerHTML=perm(i).map((j,k)=>`<button class="opt" data-j="${j}">${String.fromCharCode(65+k)}. ${q[2][j]}</button>`).join('');
- $('qExp').className='exp';$('qExp').textContent='';
- if(a!=null)mark(a,false);
- $('prev').disabled=idx==0;
- $('next').textContent=idx==list.length-1?'最初から':'次へ';
-}
-function mark(j,rec){
- const i=list[idx],q=Q[i];
- document.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k==q[3])b.classList.add('ok');else if(k==j)b.classList.add('ng')});
- $('qExp').className='exp on';
- $('qExp').textContent=(j==q[3]?'正解。':'不正解。正解は '+String.fromCharCode(65+perm(i).indexOf(q[3]))+'。')+q[4];
- if(rec){S[i]=j==q[3];S[i+'a']=j;save();stats()}
-}
-function stats(){
- const done=Q.map((q,i)=>i).filter(i=>S[i]!=null),ok=done.filter(i=>S[i]);
- $('pct').textContent=done.length?Math.round(ok.length/done.length*100)+'%':'0%';
- $('cnt').textContent=done.length?`${done.length}問中 ${ok.length}問正解（全${Q.length}問）`:'まだ解いていません';
- $('sbar').innerHTML=D.map((d,k)=>{const ids=Q.map((q,i)=>i).filter(i=>Q[i][0]==k&&S[i]!=null);const c=ids.filter(i=>S[i]).length;const p=ids.length?Math.round(c/ids.length*100):0;return `<div><span>${d.n}</span><s><u style="width:${p}%"></u></s><span>${ids.length?p+'%':'—'}</span></div>`}).join('');
-}
-$('qOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)mark(+b.dataset.j,true)});
-$('next').addEventListener('click',()=>{idx=idx<list.length-1?idx+1:0;show()});
-$('prev').addEventListener('click',()=>{if(idx>0){idx--;show()}});
-$('filter').addEventListener('change',e=>{mode=e.target.value;build()});
-$('wrongOnly').addEventListener('click',()=>{mode='wrong';build()});
-$('shuffle').addEventListener('click',()=>{S.pos=null;build(true)});
-$('reset').addEventListener('click',()=>{S={};save();stats();build()});
-document.addEventListener('keydown',e=>{if(e.target.tagName=='SELECT')return;const r=$('quiz').getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(e.key=='ArrowRight')$('next').click();if(e.key=='ArrowLeft')$('prev').click()});
-build();stats();
-
-const DEAL=[
- ["y","いちばん効果大","無料研修＋バウチャー（¥0）","Google Cloud Japan 主催の2日間オンライン研修。参加と指定学習パスの修了でバウチャー1回分。2026年は3月と9月に開催（どちらも Generative AI Leader 向け）。告知は @googlecloud_jp と Cloud OnAir。"],
- ["y","会社員なら","勤務先がパートナー企業か確認","Google Cloud パートナー企業の社員向けに、無料バウチャーを先着配布するキャンペーンが過去に何度もありました。社内のクラウド担当や Partner Advantage の窓口に聞く価値があります。資格取得補助制度もあわせて確認を。"],
- ["y","学生なら","Career Launchpad で50%オフ","教員がファシリテーターを務める Google Cloud Career Launchpad プログラムの CDL コースを修了すると、受験料50%オフ。大学が参加しているか要確認。"],
- ["m","合格後","更新時は50%オフ","合格すると CM Connect の特典欄に再認定用の50%割引コードが出ます。更新試験自体も $60（20問・45分）と安くなりました。"],
- ["m","教材費","学習は無料で完結","Google Skills（旧 Cloud Skills Boost）の学習パス、公式サンプル問題、YouTube 再生リストはいずれも無料。有料の問題集は Udemy のセール時（千数百円）に1つで十分です。"],
- ["n","使えなくなった","Developer Program Premium","以前は年額プランに認定バウチャーが付いていましたが、2026年9月18日で新規・更新を終了。Google AI Pro / Ultra にはバウチャーは付きません。"]
-];
-$('dealList').innerHTML=DEAL.map(d=>`<div><span class="tag ${d[0]}">${d[1]}</span><h3>${d[2]}</h3><p>${d[3]}</p></div>`).join('');
-}
-</script>
+<script>window.EX={};</script>
+<script src="exams/cdl.js"></script>
+<script src="exams/gail.js"></script>
+<script src="exams/ace.js"></script>
+<script src="exams/adp.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,242 @@
+{
+const AWS=[
+ ["EC2","Compute Engine","ほぼ同じ。Spot VM も同名の考え方"],
+ ["Lambda","Cloud Run functions","イベントで動くサーバーレス関数"],
+ ["Fargate / App Runner","Cloud Run","コンテナをサーバーレスで実行"],
+ ["EKS","GKE","Kubernetes を生んだのは Google、という点が問われやすい"],
+ ["S3 / S3 Glacier","Cloud Storage（Standard〜Archive）","Archive でも取り出しはミリ秒単位"],
+ ["RDS","Cloud SQL","MySQL・PostgreSQL・SQL Server"],
+ ["Aurora（PostgreSQL）","AlloyDB","AlloyDB Omni でオンプレや他クラウドでも動く"],
+ ["Aurora DSQL（近い）","Spanner","グローバル分散かつ強整合のリレーショナル DB。実績の長さが Google の強み"],
+ ["DynamoDB","Firestore / Bigtable","アプリ向けは Firestore、超大量分析系は Bigtable"],
+ ["Redshift","BigQuery","BigQuery はクラスタ管理が不要なサーバーレス"],
+ ["Kinesis","Pub/Sub ＋ Dataflow","取り込みと処理が別製品"],
+ ["QuickSight","Looker","セマンティックレイヤーでデータ定義を統一"],
+ ["SageMaker / Bedrock","Gemini Enterprise Agent Platform","モデル構築とエージェント構築が1つの基盤"],
+ ["API Gateway","Apigee","Apigee は API の収益化・分析まで含む"],
+ ["Shield / WAF","Cloud Armor","DDoS と Web 攻撃対策"],
+ ["Security Hub / GuardDuty","Security Command Center","設定ミス・脅威の発見と優先順位付け"],
+ ["CloudWatch","Cloud Monitoring / Cloud Logging","まとめて Google Cloud Observability"],
+ ["アカウント / Organizations の OU","プロジェクト / フォルダ","組織→フォルダ→プロジェクトの階層でポリシーを継承"]
+];
+const CERTS=[
+ ["Foundational","Cloud Digital Leader","cloud-digital-leader","$99","90分","3年","技術者と協働した経験","試験 $60 / Google Skills",1,"cdl"],
+ ["Foundational","Generative AI Leader","generative-ai-leader","$99","90分","3年","技術経験は不要","Google Skills",1,"gail"],
+ ["Associate","Associate Data Practitioner","data-practitioner","$125","2時間","3年","Google Cloud でのデータ業務 6か月以上","Google Skills",2,"adp"],
+ ["Associate","Associate Google Workspace Administrator","associate-google-workspace-administrator","$125","2時間","3年","Workspace 特権管理者の経験 6か月","Google Skills",2,""],
+ ["Associate","Associate Cloud Engineer","cloud-engineer","$125","2時間","3年","Google Cloud の実務 6か月以上","試験 $75 / Google Skills",3,"ace"],
+ ["Professional","Cloud Architect","cloud-architect","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","試験 $100 / Google Skills",4,""],
+ ["Professional","Cloud Developer","cloud-developer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,""],
+ ["Professional","Cloud DevOps Engineer","cloud-devops-engineer","$200","2時間","2年","業界3年以上（うち本番運用1年以上）","Google Skills",4,""],
+ ["Professional","Data Engineer","data-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","試験 $100 / Google Skills",4,""],
+ ["Professional","Machine Learning Engineer","machine-learning-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,""],
+ ["Professional","Cloud Security Engineer","cloud-security-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,""],
+ ["Professional","Security Operations Engineer","security-operations-engineer","$200","2時間","2年","セキュリティ3年以上（うち Google Cloud のツール1年以上）","Google Skills",4,""],
+ ["Professional","Cloud Database Engineer","cloud-database-engineer","$200","2時間","2年","DB・IT 5年以上（うち Google Cloud の DB 2年）","Google Skills",5,""],
+ ["Professional","Cloud Network Engineer","cloud-network-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",5,""],
+ ["Professional","Agentic Architect","agentic-architect","$200","2時間","1年","業界3年以上（うちエージェント開発1年以上）","公式ページに記載なし",5,""]
+];
+const ROUTES=[
+ ["営業・企画・管理部門","CDL → GAIL","技術経験なしで受けられる2つ。CDL でクラウド全般、GAIL で生成 AI を押さえると、社内で AI とクラウドの話ができるようになります。"],
+ ["インフラ・アプリ開発","CDL（任意）→ ACE → Cloud Architect / Developer / DevOps Engineer","ACE が実務の土台。Professional はどれも設計判断を問うので、ACE の範囲を手で動かしてから進みます。"],
+ ["データ分析・データ基盤","ADP → Data Engineer → Machine Learning Engineer","BigQuery 中心の ADP から。SQL が書ければ ACE を経由しなくても始められます。"],
+ ["セキュリティ","ACE → Cloud Security Engineer / Security Operations Engineer","IAM とネットワークの基礎は ACE で固めます。SOC 業務なら Security Operations Engineer。"],
+ ["AI エージェント開発","GAIL → ACE → Agentic Architect","Agentic Architect は2026年に追加された最上位の資格で、有効期間が1年と短い点に注意。"],
+ ["社内 IT（Workspace 管理）","Associate Google Workspace Administrator","Google Cloud ではなく Google Workspace の管理者向け。Business Plus 以上の実機経験が推奨。"]
+];
+const DEAL=[
+ ["y","いちばん効果大","無料研修＋バウチャー（¥0）","Google Cloud Japan 主催の2日間オンライン研修。参加と指定学習パスの修了でバウチャー1回分。2026年は3月と9月に開催（いずれも Generative AI Leader 向け）。告知は @googlecloud_jp と Cloud OnAir。"],
+ ["y","会社員なら","勤務先がパートナー企業か確認","Google Cloud パートナー企業の社員向けに、無料バウチャーを先着配布するキャンペーンが過去に何度もありました。社内のクラウド担当や Partner Advantage の窓口に聞く価値があります。資格取得補助制度もあわせて確認を。"],
+ ["y","学生なら","Career Launchpad で50%オフ","教員がファシリテーターを務める Google Cloud Career Launchpad プログラムを修了すると、CDL または ACE の受験料が50%オフ。大学が参加しているか要確認。"],
+ ["y","更新費用ゼロ","Google Skills で更新","多くの資格は、有効期限前の1年以内に Google Skills の指定コースやスキルバッジを修了すると、受験せずに1年延長できます。CM Connect と Google Skills を同じメールで連携しておきます。"],
+ ["m","合格後","更新試験は短く安い","合格すると再認定用の50%割引コードが届きます。短い更新試験は CDL $60、ACE $75、Cloud Architect と Data Engineer が $100。"],
+ ["m","教材費","学習は無料で完結","Google Skills の学習パスと公式サンプル問題は無料。ACE は無料トライアル（$300 分のクレジット）、ADP は BigQuery サンドボックスで実機練習も無料でできます。"],
+ ["n","使えなくなった","Developer Program Premium","以前は年額プランに認定バウチャーが付いていましたが、2026年9月18日で新規・更新を終了。Google AI Pro / Ultra にはバウチャーは付きません。"]
+];
+const PACKS=["cdl","gail","ace","adp"];
+const $=id=>document.getElementById(id);
+const app=$('app');
+$('dealList').innerHTML=DEAL.map(d=>`<div><span class="tag ${d[0]}">${d[1]}</span><h3>${d[2]}</h3><p>${d[3]}</p></div>`).join('');
+const tok=x=>x.replace(/<code>(.*?)<\/code>/g,(m,c)=>'<code>'+c.split(' ').map(t=>`<span class="tk">${t}</span>`).join(' ')+'</code>');
+const cls=x=>/<code>/.test(x)?' class="c"':'';
+const dots=n=>'●'.repeat(n)+'○'.repeat(5-n);
+
+function tabs(cur){
+ $('tabs').innerHTML=[["list","資格一覧"]].concat(PACKS.map(k=>[k,EX[k].short+' '+EX[k].level.slice(0,1)])).map(([k,l])=>`<a href="#${k}"${k==cur?' aria-current="page"':''}>${k=='list'?l:EX[k].short}</a>`).join('');
+}
+
+function hub(){
+ tabs('list');
+ const lv=[["Foundational","$99",99,"CDL・GAIL"],["Associate","$125",125,"ACE・ADP・Workspace 管理者"],["Professional","$200",200,"Cloud Architect など10資格"]];
+ app.innerHTML=`
+<header class="hero">
+  <div class="t">
+    <h1>Google Cloud 認定資格、どれから受ける？</h1>
+    <p>Google Cloud の認定資格は全15種類。易しい順に Foundational・Associate・Professional の3段階です。最初の1つなら、技術経験が要らない <strong>Cloud Digital Leader</strong> か <strong>Generative AI Leader</strong>。そこから職種に合わせて Associate、Professional へ進みます。</p>
+    <div class="packs">${PACKS.map(k=>{const e=EX[k];return `<a href="#${k}"><span class="lv">${e.level}</span><b>${e.short}</b><span>${e.name} ・ ${e.facts[0][0]} ・ ${e.q.length}問の模擬問題</span></a>`}).join('')}</div>
+  </div>
+  <div class="chart" aria-label="レベルと受験料">
+    <h3>レベルと受験料（税別）</h3>
+    <div class="bar">${lv.map(l=>`<div><i style="width:${l[2]/200*92}%">${l[1]}</i><small>${l[0]} ・ ${l[3]}</small></div>`).join('')}</div>
+    <h3 style="margin-top:18px">有効期間</h3>
+    <div class="bar"><div><i style="width:92%">3年</i><small>Foundational と Associate</small></div><div><i style="width:61%">2年</i><small>Professional</small></div><div><i style="width:31%">1年</i><small>Agentic Architect</small></div></div>
+  </div>
+</header>
+<section id="routes"><div class="w">
+  <h2>職種別のおすすめ順</h2>
+  <p class="lead">受験に前提条件はなく、どれからでも受けられます。ただし Associate と Professional は実務経験が推奨されているので、下の順で積み上げると無駄がありません。</p>
+  <div class="routes">${ROUTES.map(r=>`<div><b>${r[0]}</b><div class="r">${r[1]}</div><p>${r[2]}</p></div>`).join('')}</div>
+</div></section>
+<section id="all"><div class="w">
+  <h2>全15資格の一覧</h2>
+  <p class="lead">すべて日本語で受験でき、50〜60問（Data Engineer は40〜50問）の選択式です。難易度は推奨経験と出題範囲からの目安（●が多いほど難しい）。学習ページがある資格は名前から開けます。</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>レベル</th><th>資格</th><th>受験料</th><th>時間</th><th>有効</th><th>推奨経験</th><th>更新方法</th><th>難易度</th></tr></thead><tbody>${CERTS.map(c=>`<tr><td>${c[0]}</td><td>${c[9]?`<a href="#${c[9]}">${c[1]}</a> <small class="off">学習ページ</small>`:`<strong>${c[1]}</strong> <a class="off" href="https://cloud.google.com/learn/certification/${c[2]}">公式ページ</a>`}</td><td class="nw">${c[3]}</td><td class="nw">${c[4]}</td><td class="nw">${c[5]}</td><td>${c[6]}</td><td>${c[7]}</td><td><span class="dots" aria-label="難易度${c[8]}">${dots(c[8])}</span></td></tr>`).join('')}</tbody></table></div>
+</div></section>`;
+ $('exLinks').innerHTML='';
+}
+
+function exam(e){
+ tabs(e.id);
+ const max=Math.max(...e.bars.map(b=>b[2]));
+ app.innerHTML=`
+<header class="hero">
+  <div class="t">
+    <span class="lv" style="align-self:flex-start">${e.level} ・ ${e.name}</span>
+    <h1>${e.title}</h1>
+    <p>${e.lead}</p>
+    <div class="facts">${e.facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
+  </div>
+  <div class="chart" aria-label="出題比率">
+    <h3>出題比率（試験ガイド ${e.guide}）</h3>
+    <div class="bar">${e.bars.map(b=>`<div><i style="width:${b[2]/max*92}%">${b[2]}%</i><small>${b[1]}</small></div>`).join('')}</div>
+  </div>
+</header>
+<div class="w"><div class="sub">${[["x-start","用語"],["x-plan","学習プラン"],["x-dom","分野別の要点"],["x-prod","早見表"],["x-quiz","模擬問題"],["save","お得に受験"],["apply","申し込み"]].map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join('')}</div></div>
+
+<section id="x-start"><div class="w">
+  <h2>はじめての人は、用語から押さえる</h2>
+  <p class="lead">${e.startLead}</p>
+  <div class="steps">
+    <div><h3>下の用語を一通り読む</h3><p>${e.gl.length}語ほど。意味がぼんやり分かれば十分です（30分）。</p></div>
+    <div><h3>模擬問題を5問だけ解く</h3><p>今の実力と、試験の「問われ方」を先に体験します。間違えて当然です。</p></div>
+    <div><h3>学習プランに沿って進める</h3><p>公式の無料教材（Google Skills）で1分野ずつ。分からない言葉はこの用語集に戻ります。</p></div>
+  </div>
+  <label for="gq" style="font-weight:700;display:block;margin-bottom:4px">用語ミニ辞典</label>
+  <input type="search" id="gq" placeholder="用語をさがす" autocomplete="off">
+  <div class="gl short" id="gloss">${e.gl.map(g=>`<div data-k="${(g[0]+g[1]+g[2]).toLowerCase()}"><b>${g[0]}</b><p>${g[1]}</p><small>${g[2]}</small></div>`).join('')}</div>
+  <div class="row"><button class="b g" id="glMore">すべての用語を見る（${e.gl.length}語）</button></div>
+</div></section>
+
+<section id="x-plan"><div class="w">
+  <h2>学習プラン</h2>
+  <p class="lead">${e.planLead}</p>
+  <div class="plan">${e.plan.map(p=>`<div><b>${p[0]}</b><h3 style="margin-top:6px">${p[1]}</h3><p>${p[2]}</p></div>`).join('')}</div>
+</div></section>
+
+<section id="x-dom"><div class="w">
+  <h2>分野別の要点</h2>
+  <p class="lead">${e.domLead}</p>
+  <div class="dom">${e.dom.map((d,i)=>`<details${i==0?' open':''}><summary><span class="p">${d.p}</span><h3>${d.t}</h3></summary><div class="cols"><p class="one">${e.one[i]}</p>${d.c.map(c=>`<div><h4>${c[0]}</h4><ul>${c[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></details>`).join('')}</div>
+</div></section>
+
+<section id="x-prod"><div class="w">
+  <h2>${e.prodTitle}</h2>
+  <p class="lead">${e.prodLead}</p>
+  <div class="scroll"><table class="stack"><thead><tr>${e.prodHead.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${e.prod.map(r=>`<tr><td>${r[0]}</td><td${cls(r[1])}><strong>${tok(r[1])}</strong></td><td${cls(r[2])}>${tok(r[2])}</td></tr>`).join('')}</tbody></table></div>
+  ${e.aws?`<details class="aws" style="margin-top:24px"><summary>AWS を知っている人向け：対応表</summary>
+    <p class="lead" style="margin:0 0 12px">AWS の知識がある人は、名前を置き換えるだけで半分は解けます。ただし試験は Google 独自の強み（BigQuery のサーバーレス性、Spanner のグローバル整合性など）を問うので、違いの方を意識してください。</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>AWS</th><th>Google Cloud</th><th>違い・注意点</th></tr></thead><tbody>${AWS.map(r=>`<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+  </details>`:''}
+</div></section>
+
+<section id="x-quiz"><div class="w">
+  <h2>模擬問題</h2>
+  <p class="lead">試験ガイドの範囲から作ったオリジナル問題（${e.q.length}問）です。選ぶとすぐ解説が出ます。成績はこのブラウザにだけ保存されます。</p>
+  <div class="quiz">
+    <div class="qcard">
+      <div class="qmeta"><span id="qNo"></span><span id="qDom"></span></div>
+      <div class="qtext" id="qText"></div>
+      <div id="qOpts"></div>
+      <div class="exp" id="qExp"></div>
+      <div class="row"><button class="b g" id="prev">前へ</button><button class="b" id="next">次へ</button></div>
+    </div>
+    <aside>
+      <label for="filter" style="font-size:14px;font-weight:700">出題範囲</label>
+      <select id="filter"></select>
+      <div class="score" style="margin-top:20px"><b id="pct">0%</b><p id="cnt">まだ解いていません</p></div>
+      <div class="sbar" id="sbar"></div>
+      <div class="row"><button class="b g" id="shuffle">順番をシャッフル</button><button class="b g" id="wrongOnly">間違えた問題だけ</button><button class="b g" id="reset">成績をリセット</button></div>
+    </aside>
+  </div>
+</div></section>`;
+ $('exLinks').innerHTML='<li><b>'+e.name+'</b>：'+e.links.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join(' ・ ')+'</li>';
+ app.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})));
+ const gq=$('gq'),gl=$('gloss'),gm=$('glMore'),glab=`すべての用語を見る（${e.gl.length}語）`;
+ gm.addEventListener('click',()=>{const s=gl.classList.toggle('short');gm.textContent=s?glab:'閉じる'});
+ gq.addEventListener('input',()=>{const v=gq.value.trim().toLowerCase();if(v){gl.classList.remove('short');gm.textContent='閉じる'}gl.querySelectorAll('div').forEach(d=>d.classList.toggle('hide',!!v&&!d.dataset.k.includes(v)))});
+ quiz(e);
+}
+
+function quiz(e){
+ const Q=e.q,D=e.bars,K=e.key;
+ let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(x){}
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}};
+ const seed=[...e.id].reduce((a,c)=>a*31+c.charCodeAt(0),7);
+ const perm=i=>{let t=(seed+i*2654435761)>>>0;const rnd=()=>{t=(t+0x6D2B79F5)>>>0;let x=Math.imul(t^t>>>15,1|t);x=(x+Math.imul(x^x>>>7,61|x))^x;return((x^x>>>14)>>>0)/4294967296};const o=[...Array(Q[i][2].length).keys()];for(let k=o.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[o[k],o[j]]=[o[j],o[k]]}return o};
+ let list=[],idx=0,mode='all';
+ $('filter').innerHTML='<option value="all">全分野（'+Q.length+'問）</option>'+D.map((d,i)=>`<option value="${i}">${d[1]}</option>`).join('');
+ function build(mix){
+  list=Q.map((q,i)=>i).filter(i=>(mode=='all'||mode=='wrong'||Q[i][0]==mode)&&(mode!='wrong'||S[i]===false));
+  if(!list.length&&mode=='wrong'){mode='all';$('filter').value='all';return build(mix)}
+  if(mix)for(let k=list.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[list[k],list[j]]=[list[j],list[k]]}
+  idx=Math.max(0,list.indexOf(S.pos));show();
+ }
+ function show(){
+  const i=list[idx],q=Q[i],a=S[i+'a'];
+  S.pos=i;save();
+  $('qNo').textContent=`問 ${idx+1} / ${list.length}`;
+  $('qDom').textContent=D[q[0]][1];
+  $('qText').textContent=q[1];
+  $('qOpts').innerHTML=perm(i).map((j,k)=>`<button class="opt" data-j="${j}">${String.fromCharCode(65+k)}. ${q[2][j]}</button>`).join('');
+  $('qExp').className='exp';$('qExp').textContent='';
+  if(a!=null)mark(a,false);
+  $('prev').disabled=idx==0;
+  $('next').textContent=idx==list.length-1?'最初から':'次へ';
+ }
+ function mark(j,rec){
+  const i=list[idx],q=Q[i];
+  app.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k==q[3])b.classList.add('ok');else if(k==j)b.classList.add('ng')});
+  $('qExp').className='exp on';
+  $('qExp').textContent=(j==q[3]?'正解。':'不正解。正解は '+String.fromCharCode(65+perm(i).indexOf(q[3]))+'。')+q[4];
+  if(rec){S[i]=j==q[3];S[i+'a']=j;save();stats()}
+ }
+ function stats(){
+  const done=Q.map((q,i)=>i).filter(i=>S[i]!=null),ok=done.filter(i=>S[i]);
+  $('pct').textContent=done.length?Math.round(ok.length/done.length*100)+'%':'0%';
+  $('cnt').textContent=done.length?`${done.length}問中 ${ok.length}問正解（全${Q.length}問）`:'まだ解いていません';
+  $('sbar').innerHTML=D.map((d,k)=>{const ids=Q.map((q,i)=>i).filter(i=>Q[i][0]==k&&S[i]!=null);const c=ids.filter(i=>S[i]).length;const p=ids.length?Math.round(c/ids.length*100):0;return `<div><span>${d[0]}</span><s><u style="width:${p}%"></u></s><span>${ids.length?p+'%':'—'}</span></div>`}).join('');
+ }
+ $('qOpts').addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(b&&!b.disabled)mark(+b.dataset.j,true)});
+ $('next').addEventListener('click',()=>{idx=idx<list.length-1?idx+1:0;show()});
+ $('prev').addEventListener('click',()=>{if(idx>0){idx--;show()}});
+ $('filter').addEventListener('change',ev=>{mode=ev.target.value;build()});
+ $('wrongOnly').addEventListener('click',()=>{mode='wrong';build()});
+ $('shuffle').addEventListener('click',()=>{S.pos=null;build(true)});
+ $('reset').addEventListener('click',()=>{S={};save();stats();build()});
+ build();stats();
+}
+
+document.addEventListener('keydown',ev=>{const z=$('x-quiz');if(!z||/SELECT|INPUT/.test(ev.target.tagName))return;const r=z.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(ev.key=='ArrowRight')$('next').click();if(ev.key=='ArrowLeft')$('prev').click()});
+
+let cur=null;
+function route(){
+ const h=location.hash.slice(1),e=EX[h];
+ const v=e?h:'list';
+ if(v==cur)return;
+ const first=cur==null;cur=v;
+ e?exam(e):hub();
+ if(!first||e)scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+}
