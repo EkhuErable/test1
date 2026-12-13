@@ -12,7 +12,7 @@ plan:[
  ["4週目前半","パイプラインと管理","Cloud Composer・スケジュールされたクエリ・Workflows・Eventarc。IAM ロール、バケットのアクセス制御、ライフサイクル、Cloud SQL の高可用性、暗号鍵。"],
  ["4週目後半","演習","模擬問題と公式サンプル問題を2周。間違えた製品は公式ドキュメントの概要ページを1枚読む。"]
 ],
-planLead:"合計およそ40〜50時間。SQL 未経験なら最初に1週間足して、基本の SELECT 文に慣れてください。BigQuery サンドボックスは無料で使えるので、読むより手を動かす方が早く覚えられます。",
+planLead:"合計およそ40〜50時間。SQL 未経験なら最初に1週間足して、基本の SELECT 文に慣れてください。BigQuery サンドボックスは無料で使えるので、読むより手を動かす方が早く覚えられます（保存 10 GB・クエリ月 1 TB まで、テーブルは60日で自動削除）。",
 startLead:"ADP はデータアナリストやデータ基盤の入門者向けです。Google Cloud の製品名が多く出るので、まず「何をする道具か」を下の用語でつかんでから進めてください。",
 domLead:"試験ガイド v1.0 の4分野を、問われやすいキーワード単位に整理しました。<mark>マーカー</mark>は特に頻出の箇所です。",
 dom:[
@@ -34,7 +34,7 @@ dom:[
   ["アクセス制御",["<mark>IAM で最小権限。基本ロール・事前定義ロール・権限の違い</mark>（例：BigQuery データ閲覧者、ジョブユーザー）","Cloud Storage：公開 / 非公開、<mark>均一なバケットレベルのアクセス</mark>","<mark>Analytics Hub：データをコピーせず組織の内外に共有</mark>"]],
   ["ライフサイクル",["アクセス頻度と保持要件でストレージクラスを選ぶ","<mark>一定期間後の自動削除ルール（Cloud Storage のライフサイクル、BigQuery のテーブル・パーティションの有効期限）</mark>","アーカイブ向けサービスの選択"]],
   ["可用性と災害対策",["Google 管理のバックアップと復旧","<mark>Cloud SQL：高可用性構成（別ゾーンのスタンバイに自動フェイルオーバー）とリードレプリカ（読み取り分散・別リージョンで DR）</mark>","プライマリ / セカンダリのロケーション（リージョン・デュアル・マルチ）"]],
-  ["セキュリティ",["<mark>GMEK（Google 管理）/ CMEK（Cloud KMS で自社管理）/ CSEK（自社が毎回鍵を渡す）</mark>","Cloud KMS の役割","保存時の暗号化と転送時の暗号化の違い"]]
+  ["セキュリティ",["<mark>GMEK（Google 管理）/ CMEK（Cloud KMS で自社管理）/ CSEK（自社が毎回鍵を渡す）</mark>","CSEK に対応するのは Cloud Storage と Compute Engine だけ","Cloud KMS の役割","保存時の暗号化と転送時の暗号化の違い"]]
  ]}
 ],
 one:["転送ツールと処理ツールの使い分けが最頻出。「データ量・回線・元データの場所」で選ぶ。","BigQuery の SQL、BigQuery ML の3ステップ、Looker と Looker Studio の違いを押さえる。","Dataflow・Dataproc・Data Fusion・Dataform・Composer の5つを1行で説明できれば得点源になる。","最小権限のロール、バケットのアクセス制御、Cloud SQL の高可用性とレプリカ、3種類の暗号鍵の違い。"],
@@ -63,6 +63,22 @@ prod:[
  ["暗号鍵を自社で管理","Cloud KMS（CMEK）","守る"]
 ],
 aws:false,
+awsExtra:[
+ ["Redshift","BigQuery","クラスタ管理が不要なサーバーレスの DWH"],
+ ["Athena","BigQuery（外部テーブル / BigLake）","Cloud Storage 上のファイルを SQL で直接分析"],
+ ["Glue（ETL）","Cloud Data Fusion / Dataflow","GUI なら Data Fusion、コードなら Dataflow"],
+ ["EMR","Dataproc","Spark / Hadoop をそのまま動かす"],
+ ["MWAA（マネージド Airflow）","Cloud Composer","どちらも中身は Apache Airflow"],
+ ["Step Functions","Workflows","サービスや API の呼び出しを順に実行"],
+ ["Kinesis Data Streams / Firehose","Pub/Sub（BigQuery サブスクリプション）","取り込みと BigQuery への直接書き込み"],
+ ["DataSync","Storage Transfer Service","オンラインでの大量転送"],
+ ["Snowball","Transfer Appliance","物理デバイスでの移送"],
+ ["AWS DMS","Database Migration Service","データベースの移行"],
+ ["QuickSight","Looker / Looker Studio","全社 BI なら Looker、手軽なダッシュボードなら Looker Studio"],
+ ["Redshift ML","BigQuery ML","SQL で機械学習"],
+ ["AWS Data Exchange","Analytics Hub","データをコピーせずに共有"],
+ ["KMS","Cloud KMS","CMEK の鍵を管理"]
+],
 gl:[
  ["ETL / ELT","変換してから読み込む / 読み込んでから変換する。BigQuery のような強力な DWH では ELT が主流。","ELT なら生データも残せる"],
  ["バッチ / ストリーミング","まとめて定期的に処理する / 届いた順に絶え間なく処理する。","日次集計 / リアルタイム不正検知"],
@@ -111,7 +127,8 @@ q:[
  [3,"本番データベースへの読み取りクエリの負荷を分散したい。",["Cloud SQL のリードレプリカを作る","高可用性構成のスタンバイに直接クエリする","インスタンスを停止する","バックアップの頻度を上げる"],0,"リードレプリカは読み取り専用の複製で、読み取り負荷を分散できます。高可用性のスタンバイはクエリを受け付けません。"],
  [3,"一時ファイル置き場のバケットで、作成から90日経ったオブジェクトを自動で削除したい。",["経過日数90日で削除するライフサイクルルールを設定する","毎月手作業で削除する","オブジェクトのバージョニングを有効にする","Coldline に変更する"],0,"ライフサイクルルールで、経過日数などを条件に削除やクラス変更を自動化できます。"],
  [3,"暗号鍵を Google に保管させず、データにアクセスするたびに自社が鍵を渡す方式は？",["CSEK（顧客指定の暗号鍵）","CMEK（顧客管理の暗号鍵）","GMEK（Google 管理の暗号鍵）","TLS"],0,"CSEK は自社が鍵を保管し、リクエストごとに渡します。CMEK は Cloud KMS に置いた鍵を自社が管理する方式です。"],
- [3,"鍵の作成・ローテーション・無効化を自社で管理しつつ、BigQuery や Cloud Storage と連携させたい。",["Cloud KMS を使う CMEK","CSEK","既定の Google 管理の鍵","Analytics Hub"],0,"CMEK は Cloud KMS で鍵を管理し、多くの Google Cloud サービスの暗号化に使えます。"]
+ [3,"鍵の作成・ローテーション・無効化を自社で管理しつつ、BigQuery や Cloud Storage と連携させたい。",["Cloud KMS を使う CMEK","CSEK","既定の Google 管理の鍵","Analytics Hub"],0,"CMEK は Cloud KMS で鍵を管理し、多くの Google Cloud サービスの暗号化に使えます。"],
+ [0,"顧客マスタで、同じ顧客が別々の行として何件も登録されていた。データ品質のどの観点の問題か。",["一意性","適時性","妥当性","完全性"],0,"同じ実体が重複しているのは一意性の問題です。値が欠けているのは完全性、形式や範囲が正しくないのは妥当性、データが古いのは適時性の問題です。"]
 ],
 links:[["公式ページ","https://cloud.google.com/learn/certification/data-practitioner"],["試験ガイド（PDF）","https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf"],["Google Skills 学習パス","https://www.cloudskillsboost.google/paths/1336"],["公式サンプル問題","https://docs.google.com/forms/d/e/1FAIpQLScnT9BGAkP_XzaGCtpUqKktIXhr65VkeJrxEL4jT3cMvwYZmw/viewform?resourcekey=0-xKV2_Z4rEIoOmLOAi8LlAA"],["BigQuery サンドボックス","https://cloud.google.com/bigquery/docs/sandbox"]]
 };

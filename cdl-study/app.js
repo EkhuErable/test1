@@ -27,7 +27,7 @@ const CERTS=[
  ["Associate","Associate Cloud Engineer","cloud-engineer","$125","2時間","3年","Google Cloud の実務 6か月以上","試験 $75 / Google Skills",3,"ace"],
  ["Professional","Cloud Architect","cloud-architect","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","試験 $100 / Google Skills",4,""],
  ["Professional","Cloud Developer","cloud-developer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,""],
- ["Professional","Cloud DevOps Engineer","cloud-devops-engineer","$200","2時間","2年","業界3年以上（うち本番運用1年以上）","Google Skills",4,""],
+ ["Professional","Cloud DevOps Engineer","cloud-devops-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud での本番運用1年以上）","Google Skills",4,""],
  ["Professional","Data Engineer","data-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","試験 $100 / Google Skills",4,""],
  ["Professional","Machine Learning Engineer","machine-learning-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,""],
  ["Professional","Cloud Security Engineer","cloud-security-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,""],
@@ -41,14 +41,14 @@ const ROUTES=[
  ["インフラ・アプリ開発","CDL（任意）→ ACE → Cloud Architect / Developer / DevOps Engineer","ACE が実務の土台。Professional はどれも設計判断を問うので、ACE の範囲を手で動かしてから進みます。"],
  ["データ分析・データ基盤","ADP → Data Engineer → Machine Learning Engineer","BigQuery 中心の ADP から。SQL が書ければ ACE を経由しなくても始められます。"],
  ["セキュリティ","ACE → Cloud Security Engineer / Security Operations Engineer","IAM とネットワークの基礎は ACE で固めます。SOC 業務なら Security Operations Engineer。"],
- ["AI エージェント開発","GAIL → ACE → Agentic Architect","Agentic Architect は2026年に追加された最上位の資格で、有効期間が1年と短い点に注意。"],
- ["社内 IT（Workspace 管理）","Associate Google Workspace Administrator","Google Cloud ではなく Google Workspace の管理者向け。Business Plus 以上の実機経験が推奨。"]
+ ["AI エージェント開発","GAIL → ACE → Agentic Architect","Agentic Architect は有効期間が1年と、ほかの資格より短い点に注意。"],
+ ["社内 IT（Workspace 管理）","Associate Google Workspace Administrator","Google Cloud ではなく Google Workspace の管理者向け。Business Plus エディションでの実機経験が推奨されています。"]
 ];
 const DEAL=[
  ["y","いちばん効果大","無料研修＋バウチャー（¥0）","Google Cloud Japan 主催の2日間オンライン研修。参加と指定学習パスの修了でバウチャー1回分。2026年は3月と9月に開催（いずれも Generative AI Leader 向け）。告知は @googlecloud_jp と Cloud OnAir。"],
  ["y","会社員なら","勤務先がパートナー企業か確認","Google Cloud パートナー企業の社員向けに、無料バウチャーを先着配布するキャンペーンが過去に何度もありました。社内のクラウド担当や Partner Advantage の窓口に聞く価値があります。資格取得補助制度もあわせて確認を。"],
  ["y","学生なら","Career Launchpad で50%オフ","教員がファシリテーターを務める Google Cloud Career Launchpad プログラムを修了すると、CDL または ACE の受験料が50%オフ。大学が参加しているか要確認。"],
- ["y","更新費用ゼロ","Google Skills で更新","多くの資格は、有効期限前の1年以内に Google Skills の指定コースやスキルバッジを修了すると、受験せずに1年延長できます。CM Connect と Google Skills を同じメールで連携しておきます。"],
+ ["y","受験せずに更新","Google Skills で更新","多くの資格は、有効期限の1年前から Google Skills の指定コースやスキルバッジを修了すると、試験を受けずに有効期間が1年延びます。CM Connect と Google Skills を同じメールで連携しておきます。一部のコンテンツは有料です。"],
  ["m","合格後","更新試験は短く安い","合格すると再認定用の50%割引コードが届きます。短い更新試験は CDL $60、ACE $75、Cloud Architect と Data Engineer が $100。"],
  ["m","教材費","学習は無料で完結","Google Skills の学習パスと公式サンプル問題は無料。ACE は無料トライアル（$300 分のクレジット）、ADP は BigQuery サンドボックスで実機練習も無料でできます。"],
  ["n","使えなくなった","Developer Program Premium","以前は年額プランに認定バウチャーが付いていましたが、2026年9月18日で新規・更新を終了。Google AI Pro / Ultra にはバウチャーは付きません。"]
@@ -90,13 +90,14 @@ function hub(){
 <section id="all"><div class="w">
   <h2>全15資格の一覧</h2>
   <p class="lead">すべて日本語で受験でき、50〜60問（Data Engineer は40〜50問）の選択式です。難易度は推奨経験と出題範囲からの目安（●が多いほど難しい）。学習ページがある資格は名前から開けます。</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>レベル</th><th>資格</th><th>受験料</th><th>時間</th><th>有効</th><th>推奨経験</th><th>更新方法</th><th>難易度</th></tr></thead><tbody>${CERTS.map(c=>`<tr><td>${c[0]}</td><td>${c[9]?`<a href="#${c[9]}">${c[1]}</a> <small class="off">学習ページ</small>`:`<strong>${c[1]}</strong> <a class="off" href="https://cloud.google.com/learn/certification/${c[2]}">公式ページ</a>`}</td><td class="nw">${c[3]}</td><td class="nw">${c[4]}</td><td class="nw">${c[5]}</td><td>${c[6]}</td><td>${c[7]}</td><td><span class="dots" aria-label="難易度${c[8]}">${dots(c[8])}</span></td></tr>`).join('')}</tbody></table></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>レベル</th><th>資格</th><th>受験料</th><th>時間</th><th>有効</th><th>推奨経験</th><th>更新方法</th><th>難易度</th></tr></thead><tbody>${CERTS.map(c=>`<tr><td>${c[0]}</td><td>${c[9]?`<a href="#${c[9]}">${c[1]}</a> <small class="off">学習ページ</small>`:`<strong>${c[1]}</strong> <a class="off" href="https://cloud.google.com/learn/certification/${c[2]}">公式ページ</a>`}</td><td class="nw">${c[3]}</td><td class="nw">${c[4]}</td><td class="nw">${c[5]}</td><td>${c[6]}</td><td>${c[7]}</td><td><span class="dots" role="img" aria-label="難易度 5段階中${c[8]}">${dots(c[8])}</span></td></tr>`).join('')}</tbody></table></div>
 </div></section>`;
  $('exLinks').innerHTML='';
 }
 
 function exam(e){
  tabs(e.id);
+ const aws=(e.aws?AWS:[]).concat(e.awsExtra||[]);
  const max=Math.max(...e.bars.map(b=>b[2]));
  app.innerHTML=`
 <header class="hero">
@@ -143,9 +144,9 @@ function exam(e){
   <h2>${e.prodTitle}</h2>
   <p class="lead">${e.prodLead}</p>
   <div class="scroll"><table class="stack"><thead><tr>${e.prodHead.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${e.prod.map(r=>`<tr><td>${r[0]}</td><td${cls(r[1])}><strong>${tok(r[1])}</strong></td><td${cls(r[2])}>${tok(r[2])}</td></tr>`).join('')}</tbody></table></div>
-  ${e.aws?`<details class="aws" style="margin-top:24px"><summary>AWS を知っている人向け：対応表</summary>
-    <p class="lead" style="margin:0 0 12px">AWS の知識がある人は、名前を置き換えるだけで半分は解けます。ただし試験は Google 独自の強み（BigQuery のサーバーレス性、Spanner のグローバル整合性など）を問うので、違いの方を意識してください。</p>
-    <div class="scroll"><table class="stack"><thead><tr><th>AWS</th><th>Google Cloud</th><th>違い・注意点</th></tr></thead><tbody>${AWS.map(r=>`<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+  ${aws.length?`<details class="aws" style="margin-top:24px"><summary>AWS を知っている人向け：対応表（${aws.length}行）</summary>
+    <p class="lead" style="margin:0 0 12px">AWS の知識がある人は、名前を置き換えると覚えやすくなります。ただし機能が完全に一致するわけではありません。試験は Google 側の特徴を問うので、右の列を意識してください。</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>AWS</th><th>Google Cloud</th><th>Google 側の特徴・注意点</th></tr></thead><tbody>${aws.map(r=>`<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
   </details>`:''}
 </div></section>
 
@@ -181,8 +182,11 @@ function quiz(e){
  const Q=e.q,D=e.bars,K=e.key;
  let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(x){}
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}};
- const seed=[...e.id].reduce((a,c)=>a*31+c.charCodeAt(0),7);
- const perm=i=>{let t=(seed+i*2654435761)>>>0;const rnd=()=>{t=(t+0x6D2B79F5)>>>0;let x=Math.imul(t^t>>>15,1|t);x=(x+Math.imul(x^x>>>7,61|x))^x;return((x^x>>>14)>>>0)/4294967296};const o=[...Array(Q[i][2].length).keys()];for(let k=o.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[o[k],o[j]]=[o[j],o[k]]}return o};
+ const seed=[...e.id].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;
+ const mk=t=>()=>{t=(t+0x6D2B79F5)>>>0;let x=Math.imul(t^t>>>15,1|t);x=(x+Math.imul(x^x>>>7,61|x))^x;return((x^x>>>14)>>>0)/4294967296};
+ const mix=(a,r)=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+ const slot=mix(Q.map((q,i)=>i%4),mk(seed));
+ const perm=i=>{const q=Q[i],o=mix(q[2].map((x,k)=>k).filter(k=>k!=q[3]),mk(seed+i*2654435761));o.splice(Math.min(slot[i],o.length),0,q[3]);return o};
  let list=[],idx=0,mode='all';
  $('filter').innerHTML='<option value="all">全分野（'+Q.length+'問）</option>'+D.map((d,i)=>`<option value="${i}">${d[1]}</option>`).join('');
  function build(mix){

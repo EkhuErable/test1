@@ -3,7 +3,7 @@ id:"ace",key:"ace-quiz-v1",level:"Associate",name:"Associate Cloud Engineer",sho
 title:"Associate Cloud Engineer を6週間で取る",
 lead:"Google Cloud を<strong>実際に構築・運用する力</strong>を問う、エンジニアの最初の目標になる資格です。「どれを選ぶか」に加えて「どう設定するか」まで聞かれます。読むだけでは受からないので、無料トライアルで手を動かす時間を必ず確保してください。",
 facts:[["$125","受験料（税別）約1.9万円"],["2時間","50〜60問・選択式"],["3年","有効期間"],["6か月以上","推奨：Google Cloud の実務経験"],["日本語可","英・日・西・葡"],["$75","更新試験（20問）または Google Skills で更新"]],
-guide:"公式ページ掲載の最新版（PDF）",
+guide:"最新版",
 bars:[["環境構築","クラウド環境のセットアップ",20],["計画と実装","クラウドソリューションの計画と実装",30],["運用","安定運用の確保",30],["アクセス","アクセスとセキュリティの設定",20]],
 plan:[
  ["1週目","土台とリソース階層","無料トライアル（$300 クレジット）を開始。組織・フォルダ・プロジェクト、請求先アカウント、予算アラート、API の有効化、gcloud の初期設定を実際に操作。"],
@@ -13,29 +13,29 @@ plan:[
  ["5週目","運用と IAM","Cloud Monitoring と Logging、Ops Agent、ログシンク、監査ログ。IAM ロールの種類、サービスアカウント、権限借用、Workload Identity 連携。"],
  ["6週目","演習と仕上げ","模擬問題と公式サンプル問題を2周。間違えた分野はラボで操作し直す。gcloud 早見表を声に出して読めるまで反復。"]
 ],
-planLead:"合計およそ60〜80時間（平日1時間・週末3時間ペース）。Google Skills のハンズオンラボと、自分のプロジェクトでの操作を半々にするのがおすすめです。CDL を先に取っていると1〜2週間短縮できます。",
+planLead:"合計およそ60〜80時間（平日1時間・週末3時間ペース）。Google Skills のハンズオンラボと、自分のプロジェクトでの操作を半々にするのがおすすめです。CDL を先に取っていると1〜2週間短縮できます。無料トライアルは、自分で有料アカウントにアップグレードしない限り課金されません。練習が終わったリソースは削除し、予算アラートも設定しておくと安心です。",
 startLead:"ACE はエンジニア向けです。CDL のようなビジネス用語よりも、ネットワークや権限の具体的な設定が問われます。下の用語でつまずくなら、先に CDL の範囲から入るのが近道です。",
-domLead:"公式ページからリンクされている最新の試験ガイド（PDF）に沿っています。サイトの HTML 版は旧版のことがあるので PDF を正としてください。<mark>マーカー</mark>は新しく加わった AI 関連などの項目です。",
+domLead:"公式ページからリンクされている最新の試験ガイド（PDF）に沿っています。サイトの HTML 版は旧版のことがあるので PDF を正としてください。<mark>マーカー</mark>は頻出の項目、<i class=\"nu\">新</i> は旧版から新しく加わった項目です。",
 dom:[
  {p:"20%",t:"1. クラウド環境のセットアップ",c:[
-  ["プロジェクトとアカウント",["リソース階層（組織 → フォルダ → プロジェクト）と組織ポリシー（制約）","プロジェクトで IAM ロールを付与。Cloud Identity でユーザーとグループを管理","API の有効化、割り当て（quota）の確認と引き上げ申請","リージョン・ゾーンごとの提供状況の確認","<mark>Cloud Asset Inventory と Gemini Cloud Assist でリソースを分析</mark>","<mark>Workforce Identity 連携：外部 IdP のユーザーがそのままコンソールを使う</mark>"]],
-  ["請求",["請求先アカウントの作成とプロジェクトへのリンク","予算とアラート（通知のみ。自動停止はしない）","請求データを BigQuery へエクスポート"]]
+  ["プロジェクトとアカウント",["<mark>リソース階層（組織 → フォルダ → プロジェクト）と組織ポリシー（制約）</mark>","プロジェクトで IAM ロールを付与。Cloud Identity でユーザーとグループを管理（手動・自動）","<mark>API の有効化</mark>、割り当て（quota）の確認と引き上げ申請","Google Cloud Observability の初期設定","スタンドアロン組織の設定、ネットワークの初期設定、リージョン・ゾーンごとの提供状況の確認<i class=\"nu\">新</i>","Cloud Asset Inventory の設定と Gemini Cloud Assist によるリソース分析<i class=\"nu\">新</i>","Workforce Identity 連携：外部 IdP のユーザーがそのままコンソールを使う<i class=\"nu\">新</i>"]],
+  ["請求",["請求先アカウントの作成とプロジェクトへのリンク","<mark>予算とアラート（通知のみ。自動停止はしない）</mark>","<mark>請求データを BigQuery へエクスポート</mark>"]]
  ]},
  {p:"30%",t:"2. クラウドソリューションの計画と実装",c:[
-  ["コンピューティング",["Compute Engine / GKE / Cloud Run / Cloud Run functions / <mark>Agent Runtime</mark> の選び方","VM：可用性ポリシー、SSH 鍵、<mark>OS Login</mark>、VM Manager","ディスク：ゾーン永続ディスク、リージョン永続ディスク（2ゾーンに同期複製）、<mark>Hyperdisk</mark>","インスタンステンプレート ＋ マネージドインスタンスグループ（MIG）でオートスケーリング","Spot VM、カスタムマシンタイプ、<mark>GPU と TPU の使い分け</mark>","GKE：kubectl、Autopilot、リージョンクラスタ、限定公開クラスタ","サーバーレスで Pub/Sub・Cloud Storage のイベントを処理（Eventarc）"]],
-  ["データとストレージ",["Cloud SQL、BigQuery、Firestore、Spanner、Bigtable、AlloyDB、Dataflow、Pub/Sub、<mark>Managed Service for Apache Kafka</mark>、Memorystore","Cloud Storage、Filestore（NFS）、NetApp Volumes、Managed Lustre","Standard / Nearline / Coldline / Archive","データの読み込み：コマンドライン、Cloud Storage から、Storage Transfer Service","マルチリージョンでの冗長化"]],
-  ["ネットワーク",["VPC はグローバル、サブネットはリージョン。カスタムモード VPC、Shared VPC、VPC ネットワークピアリング","VPC ファイアウォールルールと <mark>Cloud NGFW ポリシー</mark>（上り・下り、タグ、サービスアカウント）","Cloud VPN、ピアリング、Cloud Interconnect","ロードバランサの選択、ネットワークサービスティア（Premium / Standard）"]],
-  ["ツール",["IaC：Terraform、Config Connector、Fabric FAST、Helm","<mark>AI 支援：Gemini CLI、Google Antigravity、Gemini Cloud Assist、Application Design Center</mark>"]]
+  ["コンピューティング",["<mark>Compute Engine / GKE / Cloud Run / Cloud Run functions の選び方</mark>","Agent Runtime（旧 Vertex AI Agent Engine）も選択肢に<i class=\"nu\">新</i>","VM：可用性ポリシー、SSH 鍵、OS Login、VM Manager","ディスク：ゾーン永続ディスク、<mark>リージョン永続ディスク（2ゾーンに同期複製）</mark>","Hyperdisk の選択<i class=\"nu\">新</i>","<mark>インスタンステンプレート ＋ マネージドインスタンスグループ（MIG）でオートスケーリング</mark>","<mark>Spot VM</mark>、カスタムマシンタイプ","GPU と TPU の使い分け<i class=\"nu\">新</i>","GKE：kubectl、<mark>Autopilot</mark>、リージョンクラスタ、限定公開クラスタ","サーバーレスで Pub/Sub・Cloud Storage のイベントを処理（Eventarc）"]],
+  ["データとストレージ",["<mark>データ製品の選択</mark>：Cloud SQL、BigQuery、Firestore、Spanner、Bigtable、AlloyDB、Dataflow、Pub/Sub","Managed Service for Apache Kafka、Memorystore<i class=\"nu\">新</i>","Cloud Storage、Filestore（NFS）、NetApp Volumes、Managed Lustre<i class=\"nu\">新</i>","<mark>Standard / Nearline / Coldline / Archive</mark>","データの読み込み：コマンドライン、Cloud Storage から、Storage Transfer Service","マルチリージョンでの冗長化<i class=\"nu\">新</i>"]],
+  ["ネットワーク",["<mark>VPC はグローバル、サブネットはリージョン</mark>。カスタムモード VPC、<mark>Shared VPC</mark>、VPC ネットワークピアリング","VPC ファイアウォールルール（上り・下り、タグ、サービスアカウント）","Cloud NGFW ポリシーとセキュアタグ<i class=\"nu\">新</i>","<mark>Cloud VPN</mark>、ピアリング、Cloud Interconnect","<mark>ロードバランサの選択</mark>、ネットワークサービスティア（Premium / Standard）"]],
+  ["ツール",["IaC：Terraform、Config Connector、Fabric FAST、Helm","AI 支援：Gemini CLI、Google Antigravity、Gemini Cloud Assist、Application Design Center<i class=\"nu\">新</i>"]]
  ]},
  {p:"30%",t:"3. 安定運用の確保",c:[
-  ["コンピューティングの管理",["VM への接続、実行中インスタンスの確認、スナップショットとイメージ（スケジュール含む）","GKE：ノード・Pod・Service の確認、Artifact Registry へのアクセス、ノードプール、HPA / VPA、Autopilot の Pod リソース要求","Cloud Run：新しいリビジョン、<mark>トラフィック分割</mark>、オートスケーリング設定","<mark>GPU / TPU の接続、Agent Runtime へのエージェントのデプロイ、Workbench のノートブック、Cloud Workstations</mark>"]],
-  ["データの管理",["バケットのオブジェクト管理と保護、<mark>ライフサイクル管理</mark>","各データベースへのクエリ、ストレージ費用の見積もり","バックアップと復元（Cloud SQL、Firestore、Spanner、AlloyDB、Bigtable）","ジョブ状況の確認（Dataflow、BigQuery）、Database Center、<mark>CMEK</mark>"]],
-  ["ネットワークの管理",["サブネットの IPv4 範囲の拡張（縮小は不可）","静的な外部 / 内部 IP の予約、カスタム静的ルート","Cloud DNS と <mark>Cloud NAT</mark>、ファイアウォールの管理"]],
-  ["監視とログ",["Cloud Monitoring のアラート、カスタム指標","<mark>監査ログ</mark>、VPC フローログ、ファイアウォールログ","<mark>ログルーター（シンク）で BigQuery などへエクスポート</mark>、ログバケット、Log Analytics","Cloud Trace、Profiler、Query Insights などの診断","Personalized Service Health、<mark>Ops Agent</mark>、Managed Service for Prometheus","Gemini Cloud Assist、Active Assist（推奨事項）、Cloud Hub"]]
+  ["コンピューティングの管理",["VM への接続、実行中インスタンスの確認、<mark>スナップショットとイメージ（スケジュール含む）</mark>","GKE：ノード・Pod・Service の確認、Artifact Registry へのアクセス、<mark>ノードプール</mark>、<mark>HPA / VPA</mark>","Autopilot の Pod リソース要求の管理<i class=\"nu\">新</i>","Cloud Run：新しいリビジョン、<mark>トラフィック分割</mark>、オートスケーリング設定","GPU / TPU の接続、Agent Runtime へのエージェントのデプロイ、Agent Platform Workbench（旧 Vertex AI Workbench）のノートブック、Cloud Workstations<i class=\"nu\">新</i>"]],
+  ["データの管理",["バケットのオブジェクト管理と保護、<mark>ライフサイクル管理</mark>","各データベースへのクエリ、ストレージ費用の見積もり","<mark>バックアップと復元</mark>（Cloud SQL、Firestore、Spanner、AlloyDB、Bigtable）","ジョブ状況の確認（Dataflow、BigQuery）","Database Center、CMEK の設定<i class=\"nu\">新</i>"]],
+  ["ネットワークの管理",["<mark>サブネットの IPv4 範囲の拡張（縮小は不可）</mark>","静的な外部 / 内部 IP の予約","カスタム静的ルート<i class=\"nu\">新</i>","Cloud DNS と <mark>Cloud NAT</mark>、ファイアウォールの管理"]],
+  ["監視とログ",["<mark>Cloud Monitoring のアラート</mark>、カスタム指標（アプリやログから）","<mark>監査ログ</mark>、VPC フローログ、ファイアウォールログ","<mark>ログルーター（シンク）で BigQuery などへエクスポート</mark>、ログバケット、Log Analytics","Cloud Trace、Profiler、Query Insights などの診断","<mark>Ops Agent</mark>、Managed Service for Prometheus","Personalized Service Health、Gemini Cloud Assist、Active Assist（推奨事項）、Cloud Hub<i class=\"nu\">新</i>"]]
  ]},
  {p:"20%",t:"4. アクセスとセキュリティの設定",c:[
-  ["IAM",["IAM ポリシーの確認と作成","組織階層でのロール付与と<mark>ポリシーの継承</mark>","ロールの種類：基本（オーナー / 編集者 / 閲覧者）・事前定義・カスタム"]],
-  ["サービスアカウント",["作成（Google 管理のサービスアカウントを含む）と最小権限での付与","リソースへの割り当て、サービスアカウント自体の IAM 管理","<mark>権限借用（impersonation）と短期間の認証情報</mark>","GKE のアプリからサービスアカウントを使う","<mark>Workload Identity 連携：キーなしで外部のワークロードを認証</mark>"]]
+  ["IAM",["IAM ポリシーの確認と作成","<mark>組織階層でのロール付与とポリシーの継承</mark>","<mark>ロールの種類：基本（オーナー / 編集者 / 閲覧者）・事前定義・カスタム</mark>"]],
+  ["サービスアカウント",["作成（Google 管理のサービスアカウントを含む）と<mark>最小権限での付与</mark>","リソースへの割り当て、サービスアカウント自体の IAM 管理","<mark>権限借用（impersonation）と短期間の認証情報</mark>","GKE のアプリからサービスアカウントを使う","Workload Identity 連携：キーなしで外部のワークロードを認証<i class=\"nu\">新</i>"]]
  ]}
 ],
 one:["「最初の設定」の分野。リソース階層・組織ポリシー・請求・予算の関係を、手を動かして理解する。","最大の分野。VM・GKE・Cloud Run の使い分け、ディスクの種類、VPC の構成要素を設定レベルで問われる。","運用の分野も30%と大きい。ログのエクスポート、監査ログ、Cloud Run のトラフィック分割、スナップショットが頻出。","最小権限とサービスアカウントの扱い。「キーを配らない」方法（権限借用・Workload Identity 連携）を選べるように。"],
@@ -49,6 +49,7 @@ prod:[
  ["請求先アカウントをリンク","<code>gcloud billing projects link PROJECT_ID --billing-account=ID</code>","リンクしないと有料リソースを作れない"],
  ["VM を作成","<code>gcloud compute instances create VM --zone=asia-northeast1-a --machine-type=e2-medium</code>","Spot VM は <code>--provisioning-model=SPOT</code>"],
  ["VM の一覧","<code>gcloud compute instances list</code>",""],
+ ["MIG を作成","<code>gcloud compute instance-groups managed create NAME --template=TEMPLATE --size=2 --zone=ZONE</code>","テンプレートは <code>gcloud compute instance-templates create</code>"],
  ["VM に SSH","<code>gcloud compute ssh VM --zone=ZONE</code>","OS Login を有効にすると IAM で管理"],
  ["ディスクのスナップショット","<code>gcloud compute disks snapshot DISK --zone=ZONE</code>","定期取得はスナップショットスケジュール"],
  ["サブネットを拡張","<code>gcloud compute networks subnets expand-ip-range SUBNET --region=REGION --prefix-length=20</code>","広げられるが縮められない"],
@@ -61,10 +62,27 @@ prod:[
  ["バケットを作成","<code>gcloud storage buckets create gs://BUCKET --location=asia-northeast1</code>","旧来は <code>gsutil mb</code>"],
  ["ファイルをコピー","<code>gcloud storage cp FILE gs://BUCKET/</code>","旧来は <code>gsutil cp</code>"],
  ["BigQuery でクエリ","<code>bq query --use_legacy_sql=false 'SELECT ...'</code>","読み込みは <code>bq load</code>"],
+ ["ログを BigQuery へ送るシンク","<code>gcloud logging sinks create SINK bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET --log-filter=FILTER</code>","組織全体は <code>--organization=ORG_ID --include-children</code>"],
  ["ロールを付与","<code>gcloud projects add-iam-policy-binding PROJECT_ID --member=user:EMAIL --role=roles/viewer</code>","グループに付けるのが推奨"],
- ["サービスアカウントを作成","<code>gcloud iam service-accounts create NAME</code>","キーの発行は避ける"]
+ ["サービスアカウントを作成","<code>gcloud iam service-accounts create NAME</code>","キーの発行は避ける"],
+ ["サービスアカウントとして実行","<code>gcloud storage ls --impersonate-service-account=SA_EMAIL</code>","Service Account Token Creator ロールが必要"]
 ],
 aws:true,
+awsExtra:[
+ ["VPC（リージョン単位）","VPC（グローバル）","1つの VPC が全リージョンにまたがる。サブネットがリージョン単位"],
+ ["セキュリティグループ","VPC ファイアウォールルール / Cloud NGFW","ネットワークタグやサービスアカウントで対象を指定"],
+ ["EC2 の IAM ロール（インスタンスプロファイル）","VM に割り当てるサービスアカウント","キーを置かずに API を呼べる"],
+ ["STS の AssumeRole","サービスアカウントの権限借用","短期間の認証情報を使う"],
+ ["Auto Scaling グループ","マネージドインスタンスグループ","インスタンステンプレートから作り、自動修復もする"],
+ ["EBS","Persistent Disk / Hyperdisk","リージョン永続ディスクは2ゾーンに同期複製"],
+ ["EFS","Filestore","マネージドの NFS"],
+ ["ElastiCache","Memorystore","Redis などのインメモリキャッシュ"],
+ ["NAT ゲートウェイ","Cloud NAT","ゲートウェイ用の VM を置かないソフトウェア定義の NAT"],
+ ["Route 53","Cloud DNS","DNS ゾーンの管理"],
+ ["Direct Connect","Cloud Interconnect","専用線での接続"],
+ ["CloudFormation","Terraform / Config Connector","Google Cloud では Terraform が広く使われる"],
+ ["Systems Manager（パッチ管理）","VM Manager","OS のパッチ適用と構成の管理"]
+],
 gl:[
  ["プロジェクト","リソースと請求、API、権限をまとめる基本単位。","AWS のアカウントに近い"],
  ["リソース階層","組織 → フォルダ → プロジェクト → リソースの木構造。上の設定は下に継承される。","部署ごとにフォルダを分ける"],
@@ -118,7 +136,11 @@ q:[
  [3,"管理者が、キーを発行せずに一時的にサービスアカウントの権限で作業したい。",["サービスアカウントの権限借用を使う（Service Account Token Creator ロールを付与）","サービスアカウントキーを作ってメールで送る","管理者にオーナーロールを付ける","サービスアカウントを削除して作り直す"],0,"権限借用（impersonation）なら短期間の認証情報だけを使い、長期のキーを持たずに済みます。"],
  [3,"GKE の Pod ごとに、ノードのサービスアカウントとは別の権限で Google Cloud API を呼び出したい。",["GKE 用の Workload Identity 連携を使う","ノードのサービスアカウントにすべての権限を付ける","Pod にサービスアカウントキーを埋め込む","OS Login を有効にする"],0,"GKE 用の Workload Identity 連携で、Kubernetes のサービスアカウントを IAM の権限に対応づけられます。"],
  [3,"IAM ポリシーの継承について正しい説明は？",["フォルダで付与したロールは、配下のプロジェクトとリソースにも適用される","プロジェクトで付与したロールは、上位のフォルダにも適用される","継承はなく、リソースごとに付与し直す必要がある","下位で許可を外せば、上位で付与した権限を打ち消せる"],0,"許可ポリシーは上から下へ継承され、実効権限は上位と下位の和になります。下位で外しても上位の許可は消えません。"],
- [3,"Cloud SQL のデータを、自社で管理する鍵で暗号化し、必要なら鍵を無効化できるようにしたい。",["Cloud KMS の鍵を使う CMEK","既定の Google 管理の暗号化","VPC ファイアウォール","Cloud Armor"],0,"CMEK（顧客管理の暗号鍵）は Cloud KMS で鍵のローテーションや無効化を自社で管理できます。"]
+ [3,"Cloud SQL のデータを、自社で管理する鍵で暗号化し、必要なら鍵を無効化できるようにしたい。",["Cloud KMS の鍵を使う CMEK","既定の Google 管理の暗号化","VPC ファイアウォール","Cloud Armor"],0,"CMEK（顧客管理の暗号鍵）は Cloud KMS で鍵のローテーションや無効化を自社で管理できます。"],
+ [2,"GKE で、Pod の CPU 使用率に応じて Pod の数を自動で増減させたい。",["HorizontalPodAutoscaler（HPA）","VerticalPodAutoscaler（VPA）","ノードプールを手動で追加する","kubectl scale を cron で実行する"],0,"HPA は CPU 使用率などの指標に応じて Pod の数（レプリカ数）を増減します。VPA は Pod ごとの CPU・メモリの要求量を調整するもので、数は増やしません。"],
+ [2,"GKE Standard で Pod が増えてノードの容量が足りなくなったら、ノードを自動で追加したい。",["ノードプールでクラスタオートスケーラーを有効にする","HPA の最大レプリカ数を増やす","VPA を有効にする","Pod の優先度を下げる"],0,"ノード数の自動増減はクラスタオートスケーラー（ノードプールの自動スケーリング）の役割です。HPA は Pod を増やすだけで、Pod を載せるノードは増やしません。"],
+ [2,"Cloud Run のサービスで、しばらくリクエストがない時間の後の最初の応答が遅い（コールドスタート）。改善したい。",["最小インスタンス数を1以上に設定する","最大インスタンス数を減らす","トラフィック分割を設定する","別のリージョンにデプロイし直す"],0,"最小インスタンス数を設定すると起動済みのインスタンスが待機するため、コールドスタートを避けられます。待機している分の費用はかかります。"],
+ [2,"アプリのログに出る「payment failed」の件数が増えたらアラートを出したい。",["ログベースの指標を作り、Cloud Monitoring のアラートポリシーを設定する","ログを毎時ダウンロードして数える","VPC フローログを有効にする","Cloud Trace でトレースを確認する"],0,"ログベースの指標で特定のログの件数を指標にでき、その指標に対してアラートポリシーを設定できます。"]
 ],
 links:[["公式ページ","https://cloud.google.com/learn/certification/cloud-engineer"],["試験ガイド（PDF）","https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf"],["Google Skills 学習パス","https://www.cloudskillsboost.google/paths/11"],["公式サンプル問題","https://docs.google.com/forms/d/e/1FAIpQLSfexWKtXT2OSFJ-obA4iT3GmzgiOCGvjrT9OfxilWC1yPtmfQ/viewform"],["無料トライアル","https://cloud.google.com/free"]]
 };
