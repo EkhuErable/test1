@@ -25,7 +25,7 @@ const CERTS=[
  ["Associate","Associate Data Practitioner","data-practitioner","$125","2時間","3年","Google Cloud でのデータ業務 6か月以上","Google Skills",2,"adp"],
  ["Associate","Associate Google Workspace Administrator","associate-google-workspace-administrator","$125","2時間","3年","Workspace 特権管理者の経験 6か月","Google Skills",2,""],
  ["Associate","Associate Cloud Engineer","cloud-engineer","$125","2時間","3年","Google Cloud の実務 6か月以上","試験 $75 / Google Skills",3,"ace"],
- ["Professional","Cloud Architect","cloud-architect","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","試験 $100 / Google Skills",4,""],
+ ["Professional","Cloud Architect","cloud-architect","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","試験 $100 / Google Skills",4,"pca"],
  ["Professional","Cloud Developer","cloud-developer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,""],
  ["Professional","Cloud DevOps Engineer","cloud-devops-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud での本番運用1年以上）","Google Skills",4,""],
  ["Professional","Data Engineer","data-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","試験 $100 / Google Skills",4,""],
@@ -53,13 +53,24 @@ const DEAL=[
  ["m","教材費","学習は無料で完結","Google Skills の学習パスと公式サンプル問題は無料。ACE は無料トライアル（$300 分のクレジット）、ADP は BigQuery サンドボックスで実機練習も無料でできます。"],
  ["n","使えなくなった","Developer Program Premium","以前は年額プランに認定バウチャーが付いていましたが、2026年9月18日で新規・更新を終了。Google AI Pro / Ultra にはバウチャーは付きません。"]
 ];
-const PACKS=["cdl","gail","ace","adp"];
+const PACKS=["cdl","gail","ace","adp","pca"];
 const $=id=>document.getElementById(id);
 const app=$('app');
 $('dealList').innerHTML=DEAL.map(d=>`<div><span class="tag ${d[0]}">${d[1]}</span><h3>${d[2]}</h3><p>${d[3]}</p></div>`).join('');
 const tok=x=>x.replace(/<code>(.*?)<\/code>/g,(m,c)=>'<code>'+c.split(' ').map(t=>`<span class="tk">${t}</span>`).join(' ')+'</code>');
 const cls=x=>/<code>/.test(x)?' class="c"':'';
 const dots=n=>'●'.repeat(n)+'○'.repeat(5-n);
+const ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+const isCase=q=>q[1][0]=='【';
+
+function cases(e){
+ return `
+<section id="x-case"><div class="w">
+  <h2>ケーススタディ</h2>
+  <p class="lead">${e.caseLead}</p>
+  <div class="dom">${e.cases.map((c,i)=>`<details${i==0?' open':''}><summary><span class="p">${String(i+1).padStart(2,'0')}</span><h3>${c.n}<span class="ct">${c.tag}</span>${c.renew?'<span class="ct n">更新試験にも出る</span>':''}</h3></summary><div class="cols"><p class="one">${c.sum}</p><div><h4>現状</h4>${ul(c.now)}</div><div><h4>主な要件</h4>${ul(c.req)}</div><div class="full"><h4>ケースの言葉から設計を考える</h4><div class="scroll"><table class="stack"><thead><tr><th>ケースの言葉</th><th>設計の方向性</th></tr></thead><tbody>${c.map.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table></div><p class="src"><a href="${c.pdf}">原文を読む（英語 PDF）</a></p></div></div></details>`).join('')}</div>
+</div></section>`;
+}
 
 function tabs(cur){
  $('tabs').innerHTML=[["list","資格一覧"]].concat(PACKS.map(k=>[k,EX[k].short+' '+EX[k].level.slice(0,1)])).map(([k,l])=>`<a href="#${k}"${k==cur?' aria-current="page"':''}>${k=='list'?l:EX[k].short}</a>`).join('');
@@ -112,7 +123,7 @@ function exam(e){
     <div class="bar">${e.bars.map(b=>`<div><i style="width:${b[2]/max*92}%">${b[2]}%</i><small>${b[1]}</small></div>`).join('')}</div>
   </div>
 </header>
-<div class="w"><div class="sub">${[["x-start","用語"],["x-plan","学習プラン"],["x-dom","分野別の要点"],["x-prod","早見表"],["x-quiz","模擬問題"],["save","お得に受験"],["apply","申し込み"]].map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join('')}</div></div>
+<div class="w"><div class="sub">${[["x-start","用語"],["x-plan","学習プラン"],["x-dom","分野別の要点"]].concat(e.cases?[["x-case","ケーススタディ"]]:[],[["x-prod","早見表"],["x-quiz","模擬問題"],["save","お得に受験"],["apply","申し込み"]]).map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join('')}</div></div>
 
 <section id="x-start"><div class="w">
   <h2>はじめての人は、用語から押さえる</h2>
@@ -137,8 +148,9 @@ function exam(e){
 <section id="x-dom"><div class="w">
   <h2>分野別の要点</h2>
   <p class="lead">${e.domLead}</p>
-  <div class="dom">${e.dom.map((d,i)=>`<details${i==0?' open':''}><summary><span class="p">${d.p}</span><h3>${d.t}</h3></summary><div class="cols"><p class="one">${e.one[i]}</p>${d.c.map(c=>`<div><h4>${c[0]}</h4><ul>${c[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></details>`).join('')}</div>
+  <div class="dom">${e.dom.map((d,i)=>`<details${i==0?' open':''}><summary><span class="p">${d.p}</span><h3>${d.t}</h3></summary><div class="cols"><p class="one">${e.one[i]}</p>${d.c.map(c=>`<div><h4>${c[0]}</h4>${ul(c[1])}</div>`).join('')}</div></details>`).join('')}</div>
 </div></section>
+${e.cases?cases(e):''}
 
 <section id="x-prod"><div class="w">
   <h2>${e.prodTitle}</h2>
@@ -146,7 +158,7 @@ function exam(e){
   <div class="scroll"><table class="stack"><thead><tr>${e.prodHead.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${e.prod.map(r=>`<tr><td>${r[0]}</td><td${cls(r[1])}><strong>${tok(r[1])}</strong></td><td${cls(r[2])}>${tok(r[2])}</td></tr>`).join('')}</tbody></table></div>
   ${aws.length?`<details class="aws" style="margin-top:24px"><summary>AWS を知っている人向け：対応表（${aws.length}行）</summary>
     <p class="lead" style="margin:0 0 12px">AWS の知識がある人は、名前を置き換えると覚えやすくなります。ただし機能が完全に一致するわけではありません。試験は Google 側の特徴を問うので、右の列を意識してください。</p>
-    <div class="scroll"><table class="stack"><thead><tr><th>AWS</th><th>Google Cloud</th><th>Google 側の特徴・注意点</th></tr></thead><tbody>${aws.map(r=>`<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>AWS</th><th>Google Cloud</th><th>特徴・注意点</th></tr></thead><tbody>${aws.map(r=>`<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
   </details>`:''}
 </div></section>
 
@@ -188,9 +200,11 @@ function quiz(e){
  const slot=mix(Q.map((q,i)=>i%4),mk(seed));
  const perm=i=>{const q=Q[i],o=mix(q[2].map((x,k)=>k).filter(k=>k!=q[3]),mk(seed+i*2654435761));o.splice(Math.min(slot[i],o.length),0,q[3]);return o};
  let list=[],idx=0,mode='all';
- $('filter').innerHTML='<option value="all">全分野（'+Q.length+'問）</option>'+D.map((d,i)=>`<option value="${i}">${d[1]}</option>`).join('');
+ const nCase=Q.filter(isCase).length;
+ $('filter').innerHTML='<option value="all">全分野（'+Q.length+'問）</option>'+(nCase?`<option value="case">ケース問題だけ（${nCase}問）</option>`:'')+D.map((d,i)=>`<option value="${i}">${d[1]}</option>`).join('');
+ const inMode=i=>mode=='all'||mode=='wrong'||(mode=='case'?isCase(Q[i]):Q[i][0]==mode);
  function build(mix){
-  list=Q.map((q,i)=>i).filter(i=>(mode=='all'||mode=='wrong'||Q[i][0]==mode)&&(mode!='wrong'||S[i]===false));
+  list=Q.map((q,i)=>i).filter(i=>inMode(i)&&(mode!='wrong'||S[i]===false));
   if(!list.length&&mode=='wrong'){mode='all';$('filter').value='all';return build(mix)}
   if(mix)for(let k=list.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[list[k],list[j]]=[list[j],list[k]]}
   idx=Math.max(0,list.indexOf(S.pos));show();

@@ -34,7 +34,7 @@ dom:[
  ]},
  {p:"18%",t:"4. インフラとアプリのモダナイズ",c:[
   ["移行",["Retire（廃止）/ Retain（残す）/ Rehost＝lift and shift / Replatform＝move and improve / Refactor / Reimagine","発見と評価（discovery and assessment）から始める","VM、コンテナ、マイクロサービス、サーバーレス、<mark>Spot VM</mark>、Kubernetes、オートスケーリング、ロードバランシング"]],
-  ["製品",["Compute Engine：VM。既存アプリをそのまま移す","GKE：コンテナを Kubernetes で運用","Cloud Run / <mark>Cloud Run functions</mark>：サーバーレス、使った分だけ課金","ハイブリッド / マルチクラウド対応：<mark>GKE Enterprise、AlloyDB Omni、BigQuery Omni</mark>、Cloud SQL、Looker","Apigee：API を公開・管理・収益化"]]
+  ["製品",["Compute Engine：VM。既存アプリをそのまま移す","GKE：コンテナを Kubernetes で運用","Cloud Run / <mark>Cloud Run functions</mark>：サーバーレス、使った分だけ課金","ハイブリッド / マルチクラウド対応：<mark>GKE Enterprise、AlloyDB Omni、BigQuery Omni</mark>、Cloud SQL、Looker（GKE Enterprise は2025年9月に GKE 本体へ統合。試験ガイドは旧名のまま）","Apigee：API を公開・管理・収益化"]]
  ]},
  {p:"18%",t:"5. 信頼とセキュリティ",c:[
   ["基本概念",["脅威：DDoS、ランサムウェア、クリプトマイニング、フィッシング、設定ミス、<mark>LLM への攻撃</mark>","CIA＋管理・コンプライアンス","最小権限、ゼロトラスト、デフォルトでセキュア、DLP、サイバーレジリエンス","暗号化：保存時・転送時・<mark>使用中（Confidential Computing）</mark>","認証（誰か）/ 認可（何ができるか＝IAM）/ 監査（何をしたか）、2SV・MFA"]],
@@ -118,7 +118,7 @@ q:[
  [3,"サーバー管理なしでコンテナを動かし、リクエストがない時は費用をほぼゼロにしたい。",["Compute Engine","Cloud Run","GKE の固定ノード","Bare Metal"],1,"Cloud Run はサーバーレスでコンテナを実行し、ゼロまでスケールダウンします。"],
  [3,"中断されてもよいバッチ処理を、最も安い VM で実行したい。",["Spot VM","専有ノード","Cloud SQL","Archive Storage"],0,"Spot VM は余剰リソースを大幅割引で使えますが、いつでも停止され得るため中断に強い処理向けです。"],
  [3,"自社の在庫データを API として取引先に公開し、利用量に応じて課金したい。",["Apigee","Pub/Sub","Cloud Storage","Cloud Logging"],0,"Apigee は API の公開・セキュリティ・分析・収益化を担う API 管理製品です。"],
- [3,"複数のクラウドとオンプレミスにまたがる Kubernetes クラスタを一元管理したい。",["GKE Enterprise","Cloud Run functions","Firestore","Looker Studio"],0,"GKE Enterprise（旧 Anthos）はハイブリッド・マルチクラウドの一元管理に使います。"],
+ [3,"複数のクラウドとオンプレミスにまたがる Kubernetes クラスタを一元管理したい。",["GKE Enterprise","Cloud Run functions","Firestore","Looker Studio"],0,"GKE Enterprise（旧 Anthos）は、ハイブリッド・マルチクラウドのクラスタを一元管理する仕組みです。2025年9月からは、その機能の多くが追加料金なしで GKE 本体に含まれています（試験ガイドは旧名のまま）。"],
  [4,"「ユーザーに業務に必要な最小限の権限だけを与える」原則は？",["ゼロデイ","最小権限","多層防御","データ所在地"],1,"最小権限の原則です。IAM でロールを付与するときの基本になります。"],
  [4,"認証・認可・監査のうち「この人は誰か」を確かめるのは？",["認証","認可","監査","暗号化"],0,"認証＝本人確認（2SV / MFA）、認可＝何ができるか（IAM）、監査＝誰が何をしたかの記録です。"],
  [4,"処理中のデータをメモリ上でも暗号化したまま扱いたい。",["Confidential Computing","Cloud CDN","Nearline","Cloud Billing"],0,"暗号化の3状態は保存時・転送時・使用中。使用中のデータを守るのが Confidential Computing です。"],

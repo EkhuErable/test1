@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Google Cloud 認定資格 学習ガイド</title>
-<meta name="claude:search" content="Google Cloud 認定資格の日本語学習ガイド。全15資格の受験料・時間・有効期間・推奨経験の一覧と職種別のおすすめ順、Cloud Digital Leader・Generative AI Leader・Associate Cloud Engineer・Associate Data Practitioner の学習プラン、分野別要点、用語集、製品早見表、解説付き模擬問題を収録。受験料を抑える方法と申し込みの流れも載せた、白地に黒と朱色の資格対策ノート・問題集。">
+<meta name="claude:search" content="Google Cloud 認定資格の日本語学習ガイド。全15資格の受験料・時間・有効期間・推奨経験の一覧と職種別のおすすめ順、Cloud Digital Leader・Generative AI Leader・Associate Cloud Engineer・Associate Data Practitioner・Professional Cloud Architect の学習プラン、分野別要点、用語集、製品早見表、解説付き模擬問題を収録。Cloud Architect は4社のケーススタディの要約と設計の考え方つき。受験料を抑える方法と申し込みの流れも載せた、白地に黒と朱色の資格対策ノート・問題集。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Instrument Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
 h1,h2,h3{font-family:"Sofia Sans Condensed","Noto Sans JP",sans-serif;font-weight:800;line-height:1.1;margin:0}
-h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}h3{font-size:21px;margin:0 0 6px}
+h1{font-size:clamp(34px,6vw,54px);word-break:auto-phrase;text-wrap:balance}h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}h3{font-size:21px;margin:0 0 6px}
 .w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 a{color:var(--acc)}
 nav{border-bottom:1px solid var(--line);background:var(--bg)}
@@ -134,6 +134,10 @@ button:disabled{opacity:.4;cursor:default}
 a.off{color:var(--mute)}
 @media(max-width:600px){.stack td.c{padding-inline-start:0}.stack td.c::before{float:none;display:block;width:auto;margin:0 0 2px}}
 .packs span{font-size:14px;color:var(--mute)}
+.ct{display:inline-block;font:700 12px/1.6 "Instrument Sans","Noto Sans JP",sans-serif;padding:0 8px;border:1px solid currentColor;color:var(--acc);margin-left:10px;vertical-align:5px;white-space:nowrap}
+.ct.n{color:var(--mute)}
+.cols .full{grid-column:1/-1}
+.src{margin:10px 0 0;font-size:14px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -181,6 +185,7 @@ a.off{color:var(--mute)}
 <script src="exams/gail.js"></script>
 <script src="exams/ace.js"></script>
 <script src="exams/adp.js"></script>
+<script src="exams/pca.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
