@@ -41,7 +41,7 @@ dom:[
   ["Google の製品",["<mark>AI スタック全層の保護：インフラ・データ・モデル・プラットフォーム・エージェント</mark>","<mark>Google Threat Intelligence：Google の可視性＋Mandiant＋VirusTotal</mark>","<mark>Security Command Center：リスクと設定ミスを発見・優先順位付け</mark>","<mark>Google Security Operations（SecOps）：ログを集約し検知・対応を加速</mark>","<mark>Model Armor・AI Protection：生成 AI の入出力を守る</mark>","Cloud Armor（DDoS / WAF）、IAP、VPC、Cloud VPN、Interconnect、Sensitive Data Protection","信頼：透明性レポート、第三者監査、デジタル主権、データ所在地"]]
  ]},
  {p:"10%",t:"6. 運用とスケーリング",c:[
-  ["コスト",["CapEx→OpEx と TCO","人・プロセス・テクノロジーでコスト管理","リソース階層：組織→フォルダ→プロジェクト→リソース。ポリシーは上から継承","割り当て（quota）、予算アラート、Cloud Billing レポート、<mark>Dynamic Workload Scheduler</mark>、Spot VM"]],
+  ["コスト",["CapEx→OpEx と TCO（総保有コスト）","人・プロセス・テクノロジーでコスト管理","リソース階層：組織→フォルダ→プロジェクト→リソース。ポリシーは上から継承","割り当て（quota）、予算アラート、Cloud Billing レポート、<mark>Dynamic Workload Scheduler</mark>、Spot VM"]],
   ["信頼性",["Observability：Cloud Monitoring / Logging / Trace / Profiler / Error Reporting","冗長化・レプリケーション・バックアップ","4つのゴールデンシグナル：レイテンシ・トラフィック・飽和度・エラー","SLI（指標）→ SLO（目標）→ SLA（契約）、DevOps と SRE","<span style='color:var(--mute)'>旧版にあった「サステナビリティ」は改訂で削除</span>"]]
  ]}
 ],
@@ -77,7 +77,7 @@ gl:[
  ["クラウド","ネット越しに他社のコンピューターを必要な分だけ借りること。","例：自家発電をやめて電力会社から電気を買う"],
  ["オンプレミス","自社でサーバーを買い、社内やデータセンターに置いて運用すること。","クラウドと対比して使われる"],
  ["CapEx / OpEx","CapEx＝設備投資（先にまとめて買う）。OpEx＝運用費（使った分を払う）。","例：車を買う vs カーシェア"],
- ["TCO","総保有コスト。購入費だけでなく電気代・保守・人件費まで含めた合計。","クラウドの比較は TCO で行う"],
+ ["TCO（Total Cost of Ownership）","総保有コスト。購入費だけでなく電気代・保守・人件費まで含めた合計。","クラウドの比較は TCO で行う"],
  ["IaaS / PaaS / SaaS","サーバーを借りる / アプリの土台を借りる / 完成品のソフトを使う。","例：台所を借りる / 宅配ピザ / レストランで食べる"],
  ["リージョン / ゾーン","リージョン＝東京などの地域。ゾーン＝その中の独立したデータセンター群。","1つのゾーンが止まっても別のゾーンで動かせる"],
  ["レイテンシ / 帯域幅","応答が返るまでの待ち時間 / 一度に流せるデータ量。","例：道の長さと車線の数"],
