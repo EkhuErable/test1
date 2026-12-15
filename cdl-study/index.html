@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Google Cloud 認定資格 学習ガイド</title>
-<meta name="claude:search" content="Google Cloud 認定資格の日本語学習ガイド。全15資格の受験料・時間・有効期間・推奨経験の一覧と職種別のおすすめ順、Cloud Digital Leader・Generative AI Leader・Associate Cloud Engineer・Associate Data Practitioner・Professional Cloud Architect の学習プラン、分野別要点、用語集、製品早見表、解説付き模擬問題を収録。Cloud Architect は4社のケーススタディの要約と設計の考え方つき。受験料を抑える方法と申し込みの流れも載せた、白地に黒と朱色の資格対策ノート・問題集。">
+<meta name="claude:search" content="Google Cloud 認定資格の日本語学習ガイド。全15資格の受験料・時間・有効期間・推奨経験の一覧と職種別のおすすめ順、Cloud Digital Leader・Generative AI Leader・Associate Cloud Engineer・Associate Data Practitioner・Professional Cloud Architect の学習プラン、分野別要点、用語集、製品早見表、解説付き模擬問題、スマホ向けの単語カードと10問ドリル（用語・早見表・略語）を収録。略語の横の i マークをタップすると正式な英語名が出る。Cloud Architect は4社のケーススタディの要約と設計の考え方つき。受験料を抑える方法と申し込みの流れも載せた、白地に黒と朱色の資格対策ノート・問題集。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -138,6 +138,41 @@ a.off{color:var(--mute)}
 .ct.n{color:var(--mute)}
 .cols .full{grid-column:1/-1}
 .src{margin:10px 0 0;font-size:14px}
+.ab{white-space:nowrap}
+.ai{position:relative;display:inline-grid;place-items:center;width:17px;height:17px;margin:0 2px 0 3px;padding:0;border:1.5px solid var(--acc);border-radius:50%;background:var(--bg);color:var(--acc);font:italic 700 11px/1 Georgia,serif;vertical-align:2px;cursor:pointer}
+.ai::before{content:"";position:absolute;inset:-12px -8px}
+.ai:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#tip{position:fixed;z-index:20;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);background:var(--ink);color:var(--bg);padding:18px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgb(0 0 0/.25)}
+#tip[hidden]{display:none}
+#tipK{font:800 30px/1 "Sofia Sans Condensed",sans-serif;color:var(--acc)}
+#tipF{font-size:19px;font-weight:600;margin:6px 0 4px;overflow-wrap:anywhere}#tipF b{color:var(--acc)}
+#tipJ{margin:0;font-size:15px;opacity:.9}
+#tipX{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:inherit;font-size:26px;cursor:pointer}
+.sub{flex-wrap:nowrap}.sub button{flex:none}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-bottom:16px}
+@media(max-width:600px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chips button{font:700 15px "Instrument Sans","Noto Sans JP",sans-serif;min-height:52px;padding:6px 10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3}
+.chips button small{font-weight:400;font-size:13px;color:var(--mute)}
+.chips button[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+.dbox{max-width:640px}
+.fc{border:2px solid var(--ink);min-height:min(52vh,340px);padding:18px;display:flex;flex-direction:column;gap:12px;cursor:pointer;user-select:none;touch-action:pan-y}
+.fc.on{border-color:var(--acc)}.fc.done{cursor:default;justify-content:center;align-items:center;text-align:center}
+.fm{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.ft{font:800 clamp(28px,8vw,40px)/1.15 "Sofia Sans Condensed","Noto Sans JP",sans-serif;margin:auto 0 0;overflow-wrap:anywhere}
+.bk p{margin:0;font-size:17px}.bk p b{color:var(--acc)}.bk small{display:block;color:var(--mute);font-size:15px;margin-top:6px}
+.hint{margin-top:auto;font-size:13px;color:var(--mute);text-align:center}
+.dbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;position:sticky;bottom:0;z-index:3;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.dbar .b{min-height:56px;font-size:17px}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}.chk input{width:22px;height:22px;accent-color:var(--acc)}
+.dq{border:2px solid var(--ink);padding:16px 18px}
+.dp{height:6px;background:var(--line);margin:-16px -18px 12px}.dp i{display:block;height:100%;background:var(--acc)}
+.ds{display:block;color:var(--mute);font-size:14px;margin-top:8px}
+.dqt{font-size:18px;font-weight:700;margin:4px 0 10px}.dqt.big{font:800 44px/1.1 "Sofia Sans Condensed",sans-serif;color:var(--acc)}
+.dopts .opt{min-height:52px}
+.opt:disabled{opacity:1}.opt:disabled:not(.ok):not(.ng){color:var(--mute)}
+.res{border:2px solid var(--ink);padding:18px}.res>b{font:800 72px/1 "Sofia Sans Condensed",sans-serif;color:var(--acc)}.res>b small{font-size:28px;color:var(--mute)}
+.res ul{padding-left:1.2em;font-size:15px}.res li{margin:6px 0}
+@media(max-width:820px){.qnav{position:sticky;bottom:0;z-index:3;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-bottom:-10px;display:grid;grid-template-columns:1fr 2fr}.qnav .b{min-height:52px;font-size:16px}.qcard{touch-action:pan-y}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -180,6 +215,8 @@ a.off{color:var(--mute)}
   </ul>
 </div></footer>
 
+<div id="tip" role="dialog" aria-label="略語の正式名" hidden><button type="button" id="tipX" aria-label="閉じる">×</button><div id="tipK"></div><p id="tipF"></p><p id="tipJ"></p></div>
+<script src="abbr.js"></script>
 <script>window.EX={};</script>
 <script src="exams/cdl.js"></script>
 <script src="exams/gail.js"></script>
