@@ -53,9 +53,18 @@ const DEAL=[
  ["m","教材費","学習は無料で完結","Google Skills の学習パスと公式サンプル問題は無料。ACE は無料トライアル（$300 分のクレジット）、ADP は BigQuery サンドボックスで実機練習も無料でできます。"],
  ["n","使えなくなった","Developer Program Premium","以前は年額プランに認定バウチャーが付いていましたが、2026年9月18日で新規・更新を終了。Google AI Pro / Ultra にはバウチャーは付きません。"]
 ];
+const VOICE=[
+ ["場面を読んで選ぶ問題が中心","用語を答えるだけの問題より、「この会社の、この条件なら、どの製品・どの進め方か」を選ぶ問題が多めです。CDL は IT の基本用語も出ます。"],
+ ["決め手は、文の中の1つの条件","「手間を減らしたい」「費用を抑えたい」「止められない」など。似た選択肢が残ったら、問題文に戻って条件を探します。"],
+ ["迷ったら、マネージドで権限は最小","手作業より自動化、自前より Google に任せる製品、広い権限より必要な分だけ。ADP と PCA の体験記に、この向きで絞れたという声がありました。"],
+ ["印を付けて先に進む","わからない問題には見直しの印を付け、最後まで解いてから戻ります。このページの「本番形式」も同じ操作で練習できます。"],
+ ["日本語が少し硬いことがある","英語から訳した文に戸惑った、という声が何件もあります。意味が取れないときは、製品名と条件だけを拾って読みます。"],
+ ["問題数は50問か、それより少なめ","公式は多くの試験で50〜60問ですが、体験記では40〜50問でした。時間は余る人が多めです。"]
+];
 const PACKS=["cdl","gail","ace","adp","pca"];
 const $=id=>document.getElementById(id);
 const app=$('app');
+document.querySelectorAll('[data-until]').forEach(x=>{if(Date.now()>=Date.parse(x.dataset.until+'T00:00:00+09:00'))x.remove()});
 $('dealList').innerHTML=DEAL.map(d=>`<div><span class="tag ${d[0]}">${d[1]}</span><h3>${d[2]}</h3><p>${d[3]}</p></div>`).join('');
 const tok=x=>x.replace(/<code>(.*?)<\/code>/g,(m,c)=>'<code>'+c.split(' ').map(t=>`<span class="tk">${t}</span>`).join(' ')+'</code>');
 const cls=x=>/<code>/.test(x)?' class="c"':'';
@@ -113,6 +122,20 @@ function cases(e){
 </div></section>`;
 }
 
+const VLEAD='公開されている合格体験記を読み、共通していた点をまとめました。個人の感想なので、回によって違うことがあります。問題の書き起こしや、流出した問題を載せたサイトは使っていません。';
+function voice(e){
+ const v=e.voice;
+ return `
+<section id="x-voice"><div class="w">
+  <h2>受けた人の声：実際はどんな試験？</h2>
+  <p class="lead">${VLEAD}</p>
+  <p class="one vn">${v.note}</p>
+  <div class="routes">${v.pts.map(p=>`<div><b>${p[0]}</b><p>${p[1]}</p></div>`).join('')}</div>
+  <details class="aws" style="margin-top:12px"><summary>読んだ記事（${v.src.length}件）</summary><ul class="srcs">${v.src.map(s=>`<li><a href="${s[1]}">${s[0]}</a><span>${s[2]}</span></li>`).join('')}</ul></details>
+</div></section>
+`;
+}
+
 function tabs(cur){
  $('tabs').innerHTML=[["list","資格一覧"]].concat(PACKS.map(k=>[k,EX[k].short+' '+EX[k].level.slice(0,1)])).map(([k,l])=>`<a href="#${k}"${k==cur?' aria-current="page"':''}>${k=='list'?l:EX[k].short}</a>`).join('');
 }
@@ -124,7 +147,7 @@ function hub(){
 <header class="hero">
   <div class="t">
     <h1>Google Cloud 認定資格、どれから受ける？</h1>
-    <p>Google Cloud の認定資格は全15種類。易しい順に Foundational・Associate・Professional の3段階です。最初の1つなら、技術経験が要らない <strong>Cloud Digital Leader</strong> か <strong>Generative AI Leader</strong>。そこから職種に合わせて Associate、Professional へ進みます。</p>
+    <p>Google Cloud の認定資格は全15種類。易しい順に Foundational・Associate・Professional の3段階です。最初の1つなら、技術経験が要らない <strong>Cloud Digital Leader</strong> か <strong>Generative AI Leader</strong>。そこから職種に合わせて Associate、Professional へ進みます。下の5つには、合わせて <strong>${PACKS.reduce((a,k)=>a+EX[k].q.length,0)}問</strong> の模擬問題があります。</p>
     <div class="packs">${PACKS.map(k=>{const e=EX[k];return `<a href="#${k}"><span class="lv">${e.level}</span><b>${e.short}</b><span>${e.name} ・ ${e.facts[0][0]} ・ ${e.q.length}問の模擬問題</span></a>`}).join('')}</div>
   </div>
   <div class="chart" aria-label="レベルと受験料">
@@ -138,6 +161,11 @@ function hub(){
   <h2>職種別のおすすめ順</h2>
   <p class="lead">受験に前提条件はなく、どれからでも受けられます。ただし Associate と Professional は実務経験が推奨されているので、下の順で積み上げると無駄がありません。</p>
   <div class="routes">${ROUTES.map(r=>`<div><b>${r[0]}</b><div class="r">${r[1]}</div><p>${r[2]}</p></div>`).join('')}</div>
+</div></section>
+<section id="voices"><div class="w">
+  <h2>受けた人の声に共通すること</h2>
+  <p class="lead">${VLEAD}試験ごとのくわしい内容と、読んだ記事の一覧は、各資格のページの「受験者の声」にあります。X の投稿も探しましたが、多くは合格の報告だけで、中身にふれたものはわずかでした。</p>
+  <div class="routes">${VOICE.map(p=>`<div><b>${p[0]}</b><p>${p[1]}</p></div>`).join('')}</div>
 </div></section>
 <section id="all"><div class="w">
   <h2>全15資格の一覧</h2>
@@ -159,13 +187,14 @@ function exam(e){
     <h1>${e.title}</h1>
     <p>${e.lead}</p>
     <div class="facts">${e.facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
+    <div class="row cta"><button type="button" class="b" data-go="x-quiz">模擬問題を解く（${e.q.length}問）</button><button type="button" class="b g" data-go="x-drill">10問ドリル</button></div>
   </div>
   <div class="chart" aria-label="出題比率">
     <h3>出題比率（試験ガイド ${e.guide}）</h3>
     <div class="bar">${e.bars.map(b=>`<div><i style="width:${b[2]/max*92}%">${b[2]}%</i><small>${b[1]}</small></div>`).join('')}</div>
   </div>
 </header>
-<div class="w"><div class="sub scroll">${[["x-start","用語"],["x-plan","学習プラン"],["x-dom","分野別の要点"]].concat(e.cases?[["x-case","ケーススタディ"]]:[],[["x-prod","早見表"],["x-drill","ドリル"],["x-quiz","模擬問題"],["save","お得に受験"],["apply","申し込み"]]).map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join('')}</div></div>
+<div class="w"><div class="sub scroll">${[["x-start","用語"],["x-plan","学習プラン"],["x-voice","受験者の声"],["x-dom","分野別の要点"]].concat(e.cases?[["x-case","ケーススタディ"]]:[],[["x-prod","早見表"],["x-drill","ドリル"],["x-quiz","模擬問題"],["save","お得に受験"],["apply","申し込み"]]).map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join('')}</div></div>
 
 <section id="x-start"><div class="w">
   <h2>はじめての人は、用語から押さえる</h2>
@@ -187,6 +216,7 @@ function exam(e){
   <div class="plan">${e.plan.map(p=>`<div><b>${p[0]}</b><h3 style="margin-top:6px">${p[1]}</h3><p>${p[2]}</p></div>`).join('')}</div>
 </div></section>
 
+${voice(e)}
 <section id="x-dom"><div class="w">
   <h2>分野別の要点</h2>
   <p class="lead">${e.domLead}</p>
@@ -212,24 +242,31 @@ ${e.cases?cases(e):''}
 </div></section>
 
 <section id="x-quiz"><div class="w">
-  <h2>模擬問題</h2>
-  <p class="lead">試験ガイドの範囲から作ったオリジナル問題（${e.q.length}問）です。選ぶとすぐ解説が出ます。成績はこのブラウザにだけ保存されます。</p>
-  <div class="quiz">
-    <div class="qcard">
-      <div class="qmeta"><span id="qNo"></span><span id="qDom"></span></div>
-      <div class="qtext" id="qText"></div>
-      <div id="qOpts"></div>
-      <div class="exp" id="qExp"></div>
-      <div class="row qnav"><button class="b g" id="prev">前へ</button><button class="b" id="next">次へ</button></div>
+  <h2>模擬問題（${e.q.length}問）</h2>
+  <p class="lead">試験ガイドの範囲から作ったオリジナル問題です。成績はこのブラウザにだけ保存され、閉じても続きから始められます。</p>
+  <div class="chips" id="qMode" role="group" aria-label="問題の解き方"><button type="button" data-v="p">練習<small>1問ずつ解説が出る</small></button><button type="button" data-v="m">本番形式<small>時間つき・最後に採点</small></button></div>
+  <div class="quiz" id="qPrac">
+    <div>
+      <label class="flt"><span>出題範囲</span><select id="filter"></select></label>
+      <div class="qcard" id="qCard">
+        <div class="qmeta"><span id="qNo"></span><span id="qDom"></span></div>
+        <div class="qtext" id="qText"></div>
+        <div id="qCase"></div>
+        <div id="qOpts"></div>
+        <p class="qinfo" id="qInfo" role="status"></p>
+        <button type="button" class="b go" id="qGo" hidden>回答する</button>
+        <div class="exp" id="qExp"></div>
+        <div class="row qnav"><button type="button" class="b g" id="prev">前へ</button><button type="button" class="b" id="next">次へ</button></div>
+      </div>
     </div>
     <aside>
-      <label for="filter" style="font-size:14px;font-weight:700">出題範囲</label>
-      <select id="filter"></select>
-      <div class="score" style="margin-top:20px"><b id="pct">0%</b><p id="cnt">まだ解いていません</p></div>
+      <div class="score"><b id="pct">0%</b><p id="cnt">まだ解いていません</p></div>
       <div class="sbar" id="sbar"></div>
-      <div class="row"><button class="b g" id="shuffle">順番をシャッフル</button><button class="b g" id="wrongOnly">間違えた問題だけ</button><button class="b g" id="reset">成績をリセット</button></div>
+      <label class="chk"><input type="checkbox" id="again"> 答えた問題も、答えを隠して解き直す</label>
+      <div class="row"><button type="button" class="b g" id="wrongOnly">間違えた問題だけ</button><button type="button" class="b g" id="shuffle">順番をシャッフル</button><button type="button" class="b g" id="reset">成績をリセット</button></div>
     </aside>
   </div>
+  <div class="mock" id="qMock" hidden></div>
 </div></section>`;
  $('exLinks').innerHTML='<li><b>'+e.name+'</b>：'+e.links.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join(' ・ ')+'</li>';
  app.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})));
@@ -241,62 +278,206 @@ ${e.cases?cases(e):''}
  deco(app);
 }
 
+const isMulti=q=>Array.isArray(q[3]);
+const ask=q=>q[1]+(/(か|は|ください|[？?])[。？?]?$/.test(q[1])?'':'最も適したものはどれですか？');
+const right=(q,a)=>isMulti(q)?Array.isArray(a)&&a.length==q[3].length&&a.every(x=>q[3].includes(x)):a===q[3];
+const hms=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),p=x=>String(x).padStart(2,'0');return (h?h+':'+p(m):m)+':'+p(s%60)};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(x){return {}}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}};
+const up=el=>{if(el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start',behavior:reduce()?'auto':'smooth'})};
+// 1回目のタップで確認の文に変わり、2回目で実行する（この画面では confirm() が使えないため）
+function sure(btn,msg,fn){
+ const off=()=>{clearTimeout(btn._t);btn._t=0;btn.textContent=btn._l};
+ btn.addEventListener('click',()=>{
+  if(btn._t){if(Date.now()-btn._a<400)return;off();fn();return}
+  const m=typeof msg=='function'?msg():msg;if(!m)return fn();
+  btn._l=btn.textContent;btn._a=Date.now();btn.textContent=m;btn._t=setTimeout(off,6000);
+ });
+}
+
 function quiz(e){
- const Q=e.q,D=e.bars,K=e.key;
- let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(x){}
- const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}};
+ const Q=e.q,D=e.bars,K=e.key,ALL=Q.map((q,i)=>i);
+ let S=load(K);
+ const save=()=>put(K,S);
  const seed=[...e.id].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;
  const mk=t=>()=>{t=(t+0x6D2B79F5)>>>0;let x=Math.imul(t^t>>>15,1|t);x=(x+Math.imul(x^x>>>7,61|x))^x;return((x^x>>>14)>>>0)/4294967296};
  const mix=(a,r)=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
  const slot=mix(Q.map((q,i)=>i%4),mk(seed));
- const perm=i=>{const q=Q[i],o=mix(q[2].map((x,k)=>k).filter(k=>k!=q[3]),mk(seed+i*2654435761));o.splice(Math.min(slot[i],o.length),0,q[3]);return o};
- let list=[],idx=0,mode='all';
- const nCase=Q.filter(isCase).length;
- $('filter').innerHTML='<option value="all">全分野（'+Q.length+'問）</option>'+(nCase?`<option value="case">ケース問題だけ（${nCase}問）</option>`:'')+D.map((d,i)=>`<option value="${i}">${d[1]}</option>`).join('');
- const inMode=i=>mode=='all'||mode=='wrong'||(mode=='case'?isCase(Q[i]):Q[i][0]==mode);
- function build(mix){
-  list=Q.map((q,i)=>i).filter(i=>inMode(i)&&(mode!='wrong'||S[i]===false));
-  if(!list.length&&mode=='wrong'){mode='all';$('filter').value='all';return build(mix)}
-  if(mix)for(let k=list.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[list[k],list[j]]=[list[j],list[k]]}
-  idx=Math.max(0,list.indexOf(S.pos));show();
+ const perm=i=>{const q=Q[i],r=mk(seed+i*2654435761);
+  if(isMulti(q))return mix(q[2].map((x,k)=>k),r);
+  const o=mix(q[2].map((x,k)=>k).filter(k=>k!=q[3]),r);o.splice(Math.min(slot[i],o.length),0,q[3]);return o};
+ const name=k=>'ABCDE'[k];
+ const answer=i=>{const P=perm(i);return [].concat(Q[i][3]).map(k=>P.indexOf(k)).sort().map(name).join(' と ')};
+ const opts=i=>perm(i).map((j,k)=>`<button type="button" class="opt${isMulti(Q[i])?' mu':''}" data-j="${j}">${name(k)}. ${esc(Q[i][2][j])}</button>`).join('');
+ const caseOf=q=>{const m=/^【(.+?)】/.exec(q[1]);return m&&(e.cases||[]).find(c=>c.n.startsWith(m[1]))};
+ const caseBox=(el,q)=>{const c=caseOf(q);el.innerHTML=c?`<details class="cd"><summary>${c.n} の要約を開く</summary><p>${c.sum}</p><h4>現状</h4>${ul(c.now)}<h4>主な要件</h4>${ul(c.req)}</details>`:'';deco(el)};
+ const two=q=>isMulti(q)?'<b class="ct">2つ選ぶ</b>':'';
+ // タップで選ぶ・外す。2つ選ぶ問題は2つまで
+ function choose(wrap,b,q,sel,say){
+  const j=+b.dataset.j;
+  if(!isMulti(q))sel=[j];
+  else if(sel.includes(j))sel=sel.filter(x=>x!=j);
+  else if(sel.length<q[3].length)sel=sel.concat(j);
+  else{say('選べるのは2つまでです。外すときは、もう一度タップします。');return sel}
+  say('');paint(wrap,sel);return sel}
+ const paint=(wrap,sel)=>wrap.querySelectorAll('.opt').forEach(b=>{const on=sel.includes(+b.dataset.j);b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
+
+ // ---- 練習 ----
+ let list=[],idx=0,mode='all',set=[],sel=[],did={};
+ const redo=()=>mode=='wrong'||mode=='set'||$('again').checked; // 前の答えを隠して解き直す
+ const F={all:()=>true,new:i=>S[i]==null,wrong:i=>S[i]===false,multi:i=>isMulti(Q[i]),case:i=>isCase(Q[i]),set:i=>set.includes(i)};
+ const info=t=>{$('qInfo').textContent=t};
+ function filters(){
+  const n=k=>ALL.filter(F[k]).length,o=(v,t)=>`<option value="${v}">${t}</option>`;
+  $('filter').innerHTML=o('all',`全分野（${Q.length}問）`)+o('new',`まだ解いていない問題（${n('new')}問）`)+o('wrong',`間違えた問題（${n('wrong')}問）`)
+   +(set.length?o('set',`本番形式で間違えた問題（${set.length}問）`):'')+(n('multi')?o('multi',`2つ選ぶ問題だけ（${n('multi')}問）`):'')+(n('case')?o('case',`ケース問題だけ（${n('case')}問）`):'')
+   +'<optgroup label="分野ごと">'+D.map((d,k)=>o(k,`${d[1]}（${ALL.filter(i=>Q[i][0]==k).length}問）`)).join('')+'</optgroup>';
+  $('filter').value=mode;
+ }
+ function build(rnd){
+  list=ALL.filter(F[mode]||(i=>Q[i][0]==mode));
+  if(!list.length){const w=mode=='wrong';mode='all';filters();build(rnd);info(w?'間違えた問題はありません。全分野に戻しました。':'まだ解いていない問題はありません。全分野に戻しました。');return}
+  if(rnd)list=shuf(list);
+  did={};idx=Math.max(0,list.indexOf(S.pos));show();
  }
  function show(){
-  const i=list[idx],q=Q[i],a=S[i+'a'];
-  S.pos=i;save();
+  const i=list[idx],q=Q[i],a=redo()&&!did[i]?null:S[i+'a'];
+  S.pos=i;save();sel=[];info('');
   $('qNo').textContent=`問 ${idx+1} / ${list.length}`;
-  $('qDom').textContent=D[q[0]][1];
-  $('qText').textContent=q[1];deco($('qText'));
-  $('qOpts').innerHTML=perm(i).map((j,k)=>`<button class="opt" data-j="${j}">${String.fromCharCode(65+k)}. ${q[2][j]}</button>`).join('');
+  $('qDom').innerHTML=two(q)+D[q[0]][1];
+  $('qText').textContent=ask(q);deco($('qText'));
+  caseBox($('qCase'),q);
+  $('qOpts').innerHTML=opts(i);
+  $('qGo').hidden=!isMulti(q);goLabel(q);
   $('qExp').className='exp';$('qExp').textContent='';
   if(a!=null)mark(a,false);
   $('prev').disabled=idx==0;
-  $('next').textContent=idx==list.length-1?'最初から':'次へ';
+  $('next').textContent=idx<list.length-1?'次へ':mode=='new'||mode=='wrong'?'残りを見る':'最初から';
  }
- function mark(j,rec){
-  const i=list[idx],q=Q[i];
-  app.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k==q[3])b.classList.add('ok');else if(k==j)b.classList.add('ng')});
+ const goLabel=q=>{const g=$('qGo'),n=isMulti(q)?q[3].length-sel.length:0;g.disabled=n>0;g.textContent=n?`あと${n}つ選ぶ`:'回答する'};
+ function mark(a,rec){
+  const i=list[idx],q=Q[i],ok=right(q,a),T=[].concat(q[3]),Y=[].concat(a);
+  $('qOpts').querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;b.classList.remove('sel');if(T.includes(k))b.classList.add('ok');else if(Y.includes(k))b.classList.add('ng')});
+  $('qGo').hidden=true;info('');
   $('qExp').className='exp on';
-  $('qExp').textContent=(j==q[3]?'正解。':'不正解。正解は '+String.fromCharCode(65+perm(i).indexOf(q[3]))+'。')+q[4];deco($('qExp'));
-  if(rec){S[i]=j==q[3];S[i+'a']=j;save();stats();near($('qExp'))}
+  $('qExp').textContent=(ok?'正解。':`不正解。正解は ${answer(i)}。`)+q[4];deco($('qExp'));
+  if(rec){did[i]=1;S[i]=ok;S[i+'a']=a;save();stats();near($('qExp'))}
  }
  function stats(){
-  const done=Q.map((q,i)=>i).filter(i=>S[i]!=null),ok=done.filter(i=>S[i]);
+  const done=ALL.filter(i=>S[i]!=null),ok=done.filter(i=>S[i]);
   $('pct').textContent=done.length?Math.round(ok.length/done.length*100)+'%':'0%';
   $('cnt').textContent=done.length?`${done.length}問中 ${ok.length}問正解（全${Q.length}問）`:'まだ解いていません';
-  $('sbar').innerHTML=D.map((d,k)=>{const ids=Q.map((q,i)=>i).filter(i=>Q[i][0]==k&&S[i]!=null);const c=ids.filter(i=>S[i]).length;const p=ids.length?Math.round(c/ids.length*100):0;return `<div><span>${d[0]}</span><s><u style="width:${p}%"></u></s><span>${ids.length?p+'%':'—'}</span></div>`}).join('');
+  $('sbar').innerHTML=bars(ALL.filter(i=>S[i]!=null),i=>S[i]);
+  filters();
  }
- $('qOpts').addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(b&&!b.disabled)mark(+b.dataset.j,true)});
- $('next').addEventListener('click',()=>{idx=idx<list.length-1?idx+1:0;show()});
- $('prev').addEventListener('click',()=>{if(idx>0){idx--;show()}});
+ const bars=(ids,good)=>D.map((d,k)=>{const a=ids.filter(i=>Q[i][0]==k),p=a.length?Math.round(a.filter(good).length/a.length*100):0;return `<div><span>${d[0]}</span><s><u style="width:${p}%"></u></s><span>${a.length?p+'%':'—'}</span></div>`}).join('');
+ $('qOpts').addEventListener('click',ev=>{const b=ev.target.closest('.opt'),q=Q[list[idx]];if(!b||b.disabled)return;if(!isMulti(q))return mark(+b.dataset.j,true);sel=choose($('qOpts'),b,q,sel,info);goLabel(q)});
+ $('qGo').addEventListener('click',()=>mark(sel,true));
+ $('next').addEventListener('click',()=>{if(idx<list.length-1){idx++;show()}else if(mode=='new'||mode=='wrong'){S.pos=null;filters();build()}else{idx=0;show()}up($('qCard'))});
+ $('prev').addEventListener('click',()=>{if(idx>0){idx--;show();up($('qCard'))}});
  $('filter').addEventListener('change',ev=>{mode=ev.target.value;build()});
- $('wrongOnly').addEventListener('click',()=>{mode='wrong';build()});
- $('shuffle').addEventListener('click',()=>{S.pos=null;build(true)});
- $('reset').addEventListener('click',()=>{if(!confirm('この試験の成績をすべて消しますか？'))return;S={};save();stats();build()});
- swipe(app.querySelector('.qcard'),d=>{d<0?$('next').click():$('prev').click()});
- build();stats();
+ $('wrongOnly').addEventListener('click',()=>{mode='wrong';filters();build();up($('qCard'))});
+ $('shuffle').addEventListener('click',()=>{S.pos=null;build(true);up($('qCard'))});
+ $('again').addEventListener('change',()=>{did={};show()});
+ sure($('reset'),'もう一度タップで全部消す',()=>{S={};save();mode='all';stats();build()});
+ swipe($('qCard'),d=>{d<0?$('next').click():$('prev').click()});
+
+ // ---- 本番形式 ----
+ const MK=K+'-mock',box=$('qMock'),per=e.mins/50*60000,GOAL=.8;
+ let M=load(MK),view='set',last=performance.now(),beat=0;
+ for(const k of ['run','last'])if(M[k]&&M[k].ids.some(i=>!Q[i]))delete M[k];
+ const msave=()=>put(MK,M);
+ const answered=(r,i)=>r.a[i]!=null&&(!isMulti(Q[i])||r.a[i].length==Q[i][3].length);
+ const min=ms=>Math.max(1,Math.round(ms/60000));
+ // 出題比率どおりに選ぶ。まだ解いていない問題を先に使う
+ function paper(n){
+  const w=D.map(d=>n*d[2]/100),left=w.map(Math.floor),out=[];
+  w.map((x,k)=>[x-left[k],k]).sort((a,b)=>b[0]-a[0]).slice(0,n-left.reduce((a,b)=>a+b,0)).forEach(x=>left[x[1]]++);
+  const fresh=f=>{const a=shuf(ALL.filter(f));return a.filter(i=>S[i]==null).concat(a.filter(i=>S[i]!=null))};
+  const take=(a,lim)=>{for(const i of a){if(lim<=0)return;if(left[Q[i][0]]>0){out.push(i);left[Q[i][0]]--;lim--}}};
+  if(e.cases){const c=shuf(e.cases).slice(0,2),cap=Math.round(n/4);take(fresh(i=>caseOf(Q[i])==c[0]),Math.ceil(cap/2));take(fresh(i=>caseOf(Q[i])==c[1]),cap-out.length)}
+  const nc=out.length;
+  D.forEach((d,k)=>take(fresh(i=>Q[i][0]==k&&!isCase(Q[i])),left[k]));
+  return out.slice(0,nc).concat(shuf(out.slice(nc)));
+ }
+ function draw(v){view=v;({set:vSet,q:vQ,grid:vGrid,res:vRes})[v]()}
+ const clock=()=>`<small id="mT">残り ${hms(M.run.left)}</small>`;
+ function vSet(){
+  const r=M.run,log=M.log||[];
+  box.innerHTML=(r?`<div class="qcard"><h3>途中の試験があります</h3><p>${r.ids.length}問中 ${r.ids.filter(i=>answered(r,i)).length}問に回答。残り時間 ${hms(r.left)}。</p><div class="row"><button type="button" class="b" id="mGo">続きから</button><button type="button" class="b g" id="mStop">やめる</button></div></div>`
+   :`<p class="mlead">本番と同じ出題割合で選び、最後にまとめて採点します。${e.cases?'最初に、4社のうち2社のケース問題が続けて出ます。':''}まだ解いていない問題から先に使います。画面を閉じている間、時計は止まります。</p>
+<div class="chips" id="mSize">${[[10,'すき間時間に'],[25,'本番の半分'],[50,'本番の長さ']].map(x=>`<button type="button" data-n="${x[0]}">${x[0]}問・${min(x[0]*per)}分<small>${x[1]}</small></button>`).join('')}</div>`)
+   +(log.length?`<h3 class="mh">これまでの結果</h3><ul class="mlog">${log.map(l=>`<li><b>${Math.round(l.ok/l.n*100)}%</b><span>${l.n}問中 ${l.ok}問正解</span><span>${new Date(l.t).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})} ・ ${min(l.s*1000)}分</span></li>`).join('')}</ul>${M.last?'<div class="row"><button type="button" class="b g" id="mLast">前回の結果と解説を見る</button></div>':''}`:'');
+  if(r){$('mGo').onclick=()=>{draw('q');up(box)};sure($('mStop'),'もう一度タップでやめる',()=>{delete M.run;msave();draw('set')})}
+  else $('mSize').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const n=+b.dataset.n,t=n*per;M.run={ids:paper(n),a:{},f:{},i:0,left:t,total:t};msave();last=performance.now();draw('q');up(box)};
+  if($('mLast'))$('mLast').onclick=()=>{draw('res');up(box)};
+ }
+ function vQ(){
+  const r=M.run,i=r.ids[r.i],q=Q[i];let s=[].concat(r.a[i]??[]);
+  box.innerHTML=`<div class="qcard"><div class="dp"><i style="width:${(r.i+1)/r.ids.length*100}%"></i></div>
+<div class="qmeta"><span>問 ${r.i+1} / ${r.ids.length}</span>${two(q)}</div><div class="qtext" id="mText"></div><div id="mCase"></div><div id="mOpts">${opts(i)}</div><p class="qinfo" id="mInfo" role="status"></p>
+<label class="chk"><input type="checkbox" id="mFlag"${r.f[i]?' checked':''}> あとで見直す</label>
+<div class="row qnav n3"><button type="button" class="b g" id="mPrev"${r.i?'':' disabled'}>前へ</button><button type="button" class="b g" id="mList">一覧${clock()}</button><button type="button" class="b" id="mNext">${r.i<r.ids.length-1?'次へ':'見直しへ'}</button></div></div>`;
+  $('mText').textContent=ask(q);deco($('mText'));caseBox($('mCase'),q);paint($('mOpts'),s);
+  $('mOpts').onclick=ev=>{const b=ev.target.closest('.opt');if(!b)return;s=choose($('mOpts'),b,q,s,t=>{$('mInfo').textContent=t});if(s.length)r.a[i]=isMulti(q)?s:s[0];else delete r.a[i];msave()};
+  $('mFlag').onchange=ev=>{if(ev.target.checked)r.f[i]=1;else delete r.f[i];msave()};
+  const mv=(d,id)=>{r.i+=d;msave();draw('q');up(box);const b=$(id);(b.disabled?$('mNext'):b).focus({preventScroll:true})};
+  $('mPrev').onclick=()=>mv(-1,'mPrev');
+  $('mNext').onclick=()=>{if(r.i<r.ids.length-1)mv(1,'mNext');else{draw('grid');up(box)}};
+  $('mList').onclick=()=>{draw('grid');up(box)};
+ }
+ function vGrid(){
+  const r=M.run,n=r.ids.length,dn=r.ids.filter(i=>answered(r,i)).length,fl=r.ids.filter(i=>r.f[i]).length;
+  box.innerHTML=`<div class="qcard"><h3>見直しの一覧</h3><p>${n}問中 ${dn}問に回答${n-dn?`、未回答 ${n-dn}問`:''}${fl?`、見直しの印 ${fl}問`:''}。番号をタップすると、その問題に戻ります。</p>
+<div class="mg">${r.ids.map((i,k)=>{const a=answered(r,i),f=r.f[i];return `<button type="button" data-k="${k}" class="${a?'dn':''}${f?' fl':''}" aria-label="問${k+1}、${a?'回答済み':'未回答'}${f?'、見直しの印':''}">${k+1}</button>`}).join('')}</div>
+<p class="lg"><span><i class="dn"></i>回答済み</span><span><i></i>未回答</span><span><i class="fl"></i>見直しの印</span></p>
+<div class="row"><button type="button" class="b g" id="mStop">この試験をやめる</button></div>
+<div class="row qnav n3"><button type="button" class="b g" id="mBack">戻る</button><button type="button" class="b g" id="mList" disabled>時間${clock()}</button><button type="button" class="b" id="mEnd">採点する</button></div></div>`;
+  box.querySelector('.mg').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;r.i=+b.dataset.k;msave();draw('q');up(box)};
+  $('mBack').onclick=()=>{draw('q');up(box)};
+  sure($('mStop'),'もう一度タップでやめる（採点しません）',()=>{delete M.run;msave();draw('set');up(box)});
+  sure($('mEnd'),()=>n-dn?`未回答${n-dn}問。採点する？`:'',()=>finish(false));
+ }
+ function finish(out){
+  const r=M.run;r.out=out;
+  r.ids.forEach(i=>{if(answered(r,i)){S[i]=right(Q[i],r.a[i]);S[i+'a']=r.a[i]}});
+  M.log=[{t:Date.now(),n:r.ids.length,ok:r.ids.filter(i=>right(Q[i],r.a[i])).length,s:Math.round((r.total-r.left)/1000)}].concat(M.log||[]).slice(0,5);
+  M.last=r;delete M.run;save();msave();stats();show();draw('res');up(box);
+ }
+ function vRes(){
+  const r=M.last,good=i=>right(Q[i],r.a[i]),n=r.ids.length,c=r.ids.filter(good).length,bad=r.ids.filter(i=>!good(i)),need=Math.ceil(n*GOAL)-c;
+  const text=i=>{const a=r.a[i],P=perm(i);return a==null?'未回答':[].concat(a).sort((x,y)=>P.indexOf(x)-P.indexOf(y)).map(k=>esc(Q[i][2][k])).join(' ／ ')};
+  const row=i=>{const q=Q[i],g=good(i);return `<details class="rv"><summary><b class="${g?'o':'x'}" aria-label="${g?'正解':'不正解'}">${g?'○':'×'}</b><span>${esc(q[1])}</span></summary><dl>${g?'':`<dt>あなたの答え</dt><dd>${text(i)}</dd>`}<dt>正解</dt><dd>${[].concat(q[3]).map(k=>esc(q[2][k])).join(' ／ ')}</dd></dl><p class="exp on">${esc(q[4])}</p></details>`};
+  box.innerHTML=`<div class="qcard res"><b>${Math.round(c/n*100)}<small>%</small></b><p>${r.out?'時間切れで採点しました。':''}${n}問中 ${c}問正解、かかった時間は ${min(r.total-r.left)}分。${need>0?`目安の8割まで、あと${need}問です。`:'目安の8割に届いています。'}</p>
+<div class="sbar">${bars(r.ids,good)}</div>
+<div class="row">${bad.length?`<button type="button" class="b" id="mBad">間違えた${bad.length}問を練習する</button>`:''}<button type="button" class="b g" id="mNew">もう一度受ける</button></div>
+<h3 class="mh">${bad.length?`間違えた問題と解説（${bad.length}問）`:'全問正解です'}</h3><div id="mRv">${bad.map(row).join('')}</div>
+${c?`<div class="row"><button type="button" class="b g" id="mOk">正解した${c}問も見る</button></div>`:''}</div>`;
+  deco($('mRv'));
+  if($('mBad'))$('mBad').onclick=()=>{set=bad;mode='set';filters();S.pos=null;tab('p');build();up($('x-quiz'))};
+  $('mNew').onclick=()=>{draw('set');up(box)};
+  if($('mOk'))$('mOk').onclick=ev=>{const d=document.createElement('div');d.innerHTML=r.ids.filter(good).map(row).join('');$('mRv').append(d);deco(d);ev.target.remove()};
+ }
+ function tab(v){
+  $('qMode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));
+  $('qPrac').hidden=v!='p';box.hidden=v!='m';last=performance.now();
+ }
+ $('qMode').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;tab(b.dataset.v);if(b.dataset.v=='m'&&view=='set')draw('set')});
+ swipe(box,d=>{if(view!='q')return;const b=$(d<0?'mNext':'mPrev');if(!b.disabled)b.click()});
+ // 画面が見えている間だけ時計を進める
+ const tm=setInterval(()=>{
+  if(!document.contains(box))return clearInterval(tm);
+  const now=performance.now(),d=Math.min(now-last,1500);last=now;
+  const r=M.run;if(!r||document.hidden||box.hidden||view=='set'||view=='res')return;
+  r.left-=d;const t=$('mT');if(t){t.textContent='残り '+hms(r.left);t.classList.toggle('hot',r.left<r.total*.1)}
+  if(r.left<=0){r.left=0;return finish(true)}
+  if(++beat%5==0)msave();
+ },1000);
+
+ filters();build();stats();draw('set');tab(M.run?'m':'p');
 }
 
-document.addEventListener('keydown',ev=>{const z=$('x-quiz');if(!z||/SELECT|INPUT/.test(ev.target.tagName))return;const r=z.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(ev.key=='ArrowRight')$('next').click();if(ev.key=='ArrowLeft')$('prev').click()});
+document.addEventListener('keydown',ev=>{const z=$('x-quiz');if(!z||/SELECT|INPUT/.test(ev.target.tagName))return;const k={ArrowRight:'next',ArrowLeft:'prev'}[ev.key];if(!k)return;const r=z.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;const b=$('qMock').hidden?$(k):$(k=='next'?'mNext':'mPrev');if(b&&!b.disabled)b.click()});
 
 const reduce=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function near(el){const r=el.getBoundingClientRect(),h=innerHeight-90;if(r.bottom>h)scrollBy({top:Math.min(r.bottom-h,r.top-80),behavior:reduce()?'auto':'smooth'})}
@@ -335,7 +516,7 @@ function drill(e){
  function card(){
   const known=cards.filter(c=>C[c.k]).length;
   if(!q.length){box.innerHTML=`<div class="fc done"><b class="ft">${known==cards.length?'全部覚えました':'この山は終わりです'}</b><p>覚えた ${known} / ${cards.length}枚</p></div><div class="dbar"><button class="b g" id="fcR">覚えた印を消す</button><button class="b" id="fcA">もう一周</button></div>`;
-   $('fcR').onclick=()=>{if(confirm('単語カードの「覚えた」をすべて消しますか？')){C={};sv();showAll=false;deck();card()}};$('fcA').onclick=()=>{showAll=known==cards.length;deck();card()};return}
+   sure($('fcR'),'もう一度タップで消す',()=>{C={};sv();showAll=false;deck();card()});$('fcA').onclick=()=>{showAll=known==cards.length;deck();card()};return}
   const c=q[0];open=false;
   box.innerHTML=`<div class="fc" id="fc" role="button" tabindex="0" aria-label="${esc(c.f)}。タップで意味を見る"><div class="fm"><span>残り ${q.length}枚</span><span>覚えた ${known} / ${cards.length}</span></div><b class="ft nod">${esc(c.f)}</b><div class="bk" hidden><p>${c.b}</p><small>${esc(c.s)}</small></div><span class="hint">タップで意味を見る</span></div>
 <div class="dbar"><button class="b g" id="fcNo">もう一度</button><button class="b" id="fcOk">覚えた</button></div>
