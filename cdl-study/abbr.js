@@ -305,5 +305,8 @@ window.ABBR={
 "BLEU":["Bilingual Evaluation Understudy","お手本の訳と、言葉の並びがどれだけ重なるかを測る点数"],
 "A2A":["Agent2Agent","会社や作り方の違うエージェントどうしが、仕事を頼み合うための共通の決まり"],
 "HL7":["Health Level Seven","病院のシステムどうしで、医療の情報をやり取りするための標準の形"],
-"FHIR":["Fast Healthcare Interoperability Resources","医療の情報を、Web の技術でやり取りするための新しい標準の形"]
+"FHIR":["Fast Healthcare Interoperability Resources","医療の情報を、Web の技術でやり取りするための新しい標準の形"],
+"DEK":["Data Encryption Key","データを暗号化する鍵。使うたびに手元で作る"],
+"KEK":["Key Encryption Key","「データを暗号化した鍵」を暗号化する鍵。Cloud KMS に置く"],
+"KB":["Kilobyte","キロバイト（約1,000バイト）"]
 };
