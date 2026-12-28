@@ -75,10 +75,10 @@ const M={
  form:{
   init:o=>({v:o.f.map(f=>f[4]||0)}),
   wrap:(o,row)=>`<div class="fmx"><h3>${esc(o.h)}</h3>${o.f.map(row).join('')}</div>`,
-  draw:(o,s)=>M.form.wrap(o,(f,i)=>`<div class="fd" role="group" aria-label="${esc(f[0])}"><b>${esc(f[0])}</b><div class="ch">${f[1].map((x,k)=>`<button type="button" data-i="${i}" data-k="${k}" aria-pressed="${s.v[i]==k}">${esc(x)}</button>`).join('')}</div></div>`),
+  draw:(o,s)=>M.form.wrap(o,(f,i)=>`<div class="fd" role="group" aria-label="${esc(f[0])}"><b><span>${esc(f[0])}</span></b><div class="ch">${f[1].map((x,k)=>`<button type="button" data-i="${i}" data-k="${k}" aria-pressed="${s.v[i]==k}">${esc(x)}</button>`).join('')}</div></div>`),
   tap(o,s,b){s.v[b.dataset.i]=+b.dataset.k},
   left:()=>0,go:'作成',
-  done(o,s){const g=(f,i)=>s.v[i]==f[2];return{n:o.f.length,ok:o.f.filter(g).length,html:M.form.wrap(o,(f,i)=>`<div class="fd ${g(f,i)?'ok':'ng'}"><b>${esc(f[0])}<em>${g(f,i)?'○':'×'}</em></b><div class="ch"><span class="ok">${esc(f[1][f[2]])}</span>${g(f,i)?'':`<span class="ng">${esc(f[1][s.v[i]])}</span>`}</div><small>${esc(f[3])}</small></div>`)}}
+  done(o,s){const g=(f,i)=>s.v[i]==f[2];return{n:o.f.length,ok:o.f.filter(g).length,html:M.form.wrap(o,(f,i)=>`<div class="fd ${g(f,i)?'ok':'ng'}"><b><span>${esc(f[0])}</span><em>${g(f,i)?'○':'×'}</em></b><div class="ch"><span class="ok">${esc(f[1][f[2]])}</span>${g(f,i)?'':`<span class="ng">${esc(f[1][s.v[i]])}</span>`}</div><small>${esc(f[3])}</small></div>`)}}
  },
  spot:{
   init:()=>({v:[]}),
