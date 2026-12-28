@@ -76,7 +76,7 @@ pcse:["Security","セキュリティの設計",106,52],
 pcne:["Network","ネットワークの設計",109,55],
 pdbe:["Database","データベースの設計と移行",109,57],
 pmle:["ML","機械学習の開発と運用",115,61],
-psoe:["SecOps","脅威の検知と対応",117,31],
+psoe:["SecOps","脅威の検知と対応",117,62],
 paa:["Agentic","エージェントの設計",127,41]
 };
 const PACKS=Object.keys(PACK);
