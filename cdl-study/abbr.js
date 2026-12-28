@@ -196,5 +196,14 @@ window.ABBR={
 "JWT":["JSON Web Token","「誰か」などの情報を、改ざんできない形で運ぶ短い文字列"],
 "CVE":["Common Vulnerabilities and Exposures","世の中に知られた弱点に付ける、共通の番号"],
 "SUD":["Sustained Use Discount","継続利用割引。1か月のうち長く使った VM が、自動で安くなる"],
-"MTTR":["Mean Time To Recovery","障害から元に戻るまでの、平均の時間"]
+"MTTR":["Mean Time To Recovery","障害から元に戻るまでの、平均の時間"],
+"PAM":["Privileged Access Manager","必要なときだけ、承認つきで強い権限を渡す Google Cloud の機能"],
+"SAML":["Security Assertion Markup Language","身元の証明を、サービスの間で受け渡す決まり"],
+"DNSSEC":["Domain Name System Security Extensions","DNS の答えに署名を付けて、にせものを見分ける仕組み"],
+"FIPS":["Federal Information Processing Standards","アメリカ政府の情報処理の基準。暗号の装置の強さの目安になる"],
+"CEL":["Common Expression Language","条件を短い式で書くための言葉"],
+"IDS":["Intrusion Detection System","侵入検知システム。攻撃の通信を見つけて知らせる"],
+"IPS":["Intrusion Prevention System","侵入防止システム。攻撃の通信を見つけて止める"],
+"SQLi":["SQL Injection","入力欄に命令を書き込んで、データベースを操作する攻撃"],
+"vTPM":["virtual Trusted Platform Module","VM の起動が書き換えられていないかを確かめる、仮想の装置"]
 };
