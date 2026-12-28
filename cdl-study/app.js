@@ -34,7 +34,7 @@ const CERTS=[
  ["Professional","Security Operations Engineer","security-operations-engineer","$200","2時間","2年","セキュリティ3年以上（うち Google Cloud のツール1年以上）","Google Skills",4,"psoe"],
  ["Professional","Cloud Database Engineer","cloud-database-engineer","$200","2時間","2年","DB・IT 5年以上（うち Google Cloud の DB 2年）","Google Skills",5,"pdbe"],
  ["Professional","Cloud Network Engineer","cloud-network-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",5,"pcne"],
- ["Professional","Agentic Architect","agentic-architect","$200","2時間","1年","業界3年以上（うちエージェント開発1年以上）","公式ページに記載なし",5,""]
+ ["Professional","Agentic Architect","agentic-architect","$200","2時間","1年","業界3年以上（うちエージェント開発1年以上）","公式ページに記載なし",5,"paa"]
 ];
 const ROUTES=[
  ["営業・企画・管理部門","CDL → GAIL","技術経験なしで受けられる2つ。CDL でクラウド全般、GAIL で生成 AI を押さえると、社内で AI とクラウドの話ができるようになります。"],
@@ -76,7 +76,8 @@ pcse:["Security","セキュリティの設計",106,28],
 pcne:["Network","ネットワークの設計",109,29],
 pdbe:["Database","データベースの設計と移行",109,29],
 pmle:["ML","機械学習の開発と運用",115,30],
-psoe:["SecOps","脅威の検知と対応",117,31]
+psoe:["SecOps","脅威の検知と対応",117,31],
+paa:["Agentic","エージェントの設計",127,41]
 };
 const PACKS=Object.keys(PACK);
 const $=id=>document.getElementById(id);
@@ -265,7 +266,7 @@ ${e.cases?cases(e):''}
 
 ${e.ops?`<section id="x-ops"><div class="w">
   <h2>操作問題（${e.ops.length}問）</h2>
-  <p class="lead">手順を並べる、図を組み立てる、コマンドや設定画面を完成させる。すべてタップだけで動かせます。本番は選択式だけですが、自分で組み立てると理由と一緒に覚えられます。設定画面は学習用に簡単にしたもので、実際の画面とは並びや初めの値が違います。</p>
+  <p class="lead">手順を並べる、図を組み立てる、コマンドや設定画面を完成させる。すべてタップだけで動かせます。${e.lab?'本番では、選択式に受かったあとに、手を動かすラボ（実技）があります。':'本番は選択式だけですが、'}自分で組み立てると、理由と一緒に覚えられます。設定画面は学習用に簡単にしたもので、実際の画面とは並びや初めの値が違います。</p>
   <div class="opsw"><label class="flt"><span>出題範囲</span><select id="oSel"></select></label>
   <div class="qcard" id="oBox"></div>
   <details class="oall"><summary id="oSum"></summary><div id="oMap"></div><div class="row"><button type="button" class="b g" id="oDel">操作問題の成績を消す</button></div></details></div>

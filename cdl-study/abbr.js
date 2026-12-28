@@ -276,5 +276,9 @@ window.ABBR={
 "OAuth":["Open Authorization","パスワードを渡さずに、データを使う許可だけを渡すしくみ"],
 "PIN":["Personal Identification Number","本人を確かめるための、短い番号"],
 "TXT":["Text (record)","DNS に、文字を書いておくための記録の種類"],
-"OCR":["Optical Character Recognition","画像の中の文字を、読み取るしくみ"]
+"OCR":["Optical Character Recognition","画像の中の文字を、読み取るしくみ"],
+"PAA":["Professional Agentic Architect","この試験の名前。AI エージェントの設計者の資格"],
+"PAB":["Principal Access Boundary","人やエージェントが行ける資源の範囲に、上限を付ける決まり"],
+"SLM":["Small Language Model","小さくて速く、安い言語モデル"],
+"ROUGE":["Recall-Oriented Understudy for Gisting Evaluation","見本の文と、言葉がどれだけ重なるかを測る方法"]
 };
