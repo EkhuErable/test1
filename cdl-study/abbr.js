@@ -308,5 +308,6 @@ window.ABBR={
 "FHIR":["Fast Healthcare Interoperability Resources","医療の情報を、Web の技術でやり取りするための新しい標準の形"],
 "DEK":["Data Encryption Key","データを暗号化する鍵。使うたびに手元で作る"],
 "KEK":["Key Encryption Key","「データを暗号化した鍵」を暗号化する鍵。Cloud KMS に置く"],
-"KB":["Kilobyte","キロバイト（約1,000バイト）"]
+"KB":["Kilobyte","キロバイト（約1,000バイト）"],
+"WAL":["Write-Ahead Log","PostgreSQL の、変更の記録（先に書くログ）"]
 };
