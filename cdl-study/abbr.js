@@ -205,5 +205,16 @@ window.ABBR={
 "IDS":["Intrusion Detection System","侵入検知システム。攻撃の通信を見つけて知らせる"],
 "IPS":["Intrusion Prevention System","侵入防止システム。攻撃の通信を見つけて止める"],
 "SQLi":["SQL Injection","入力欄に命令を書き込んで、データベースを操作する攻撃"],
-"vTPM":["virtual Trusted Platform Module","VM の起動が書き換えられていないかを確かめる、仮想の装置"]
+"vTPM":["virtual Trusted Platform Module","VM の起動が書き換えられていないかを確かめる、仮想の装置"],
+"BGP":["Border Gateway Protocol","ルーターどうしが、経路を自動で教え合う決まり"],
+"ASN":["Autonomous System Number","BGP で使う、ネットワークの番号"],
+"MED":["Multi-Exit Discriminator","同じ相手への道が複数あるときの、優先順位の数字。小さい方が選ばれる"],
+"BFD":["Bidirectional Forwarding Detection","線が切れたことに、早く気づくための仕組み"],
+"VLAN":["Virtual Local Area Network","1本の線を、論理的に分けて使う仕組み"],
+"MTU":["Maximum Transmission Unit","1つのパケットで送れる、大きさの上限"],
+"NEG":["Network Endpoint Group","ロードバランサの送り先を、IP やサービスの単位でまとめたもの"],
+"CIDR":["Classless Inter-Domain Routing","IP アドレスの範囲の書き方（10.0.0.0/24 など）"],
+"FQDN":["Fully Qualified Domain Name","省略しない、完全なドメイン名（www.example.com など）"],
+"SD-WAN":["Software-Defined Wide Area Network","拠点どうしの通信を、ソフトウェアで管理する仕組み"],
+"RFC":["Request for Comments","インターネットの決まりをまとめた文書。RFC 1918 は、社内で使う IP アドレスの範囲を決めたもの"]
 };

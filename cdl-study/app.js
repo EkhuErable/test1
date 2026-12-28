@@ -33,7 +33,7 @@ const CERTS=[
  ["Professional","Cloud Security Engineer","cloud-security-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,"pcse"],
  ["Professional","Security Operations Engineer","security-operations-engineer","$200","2時間","2年","セキュリティ3年以上（うち Google Cloud のツール1年以上）","Google Skills",4,""],
  ["Professional","Cloud Database Engineer","cloud-database-engineer","$200","2時間","2年","DB・IT 5年以上（うち Google Cloud の DB 2年）","Google Skills",5,""],
- ["Professional","Cloud Network Engineer","cloud-network-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",5,""],
+ ["Professional","Cloud Network Engineer","cloud-network-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",5,"pcne"],
  ["Professional","Agentic Architect","agentic-architect","$200","2時間","1年","業界3年以上（うちエージェント開発1年以上）","公式ページに記載なし",5,""]
 ];
 const ROUTES=[
@@ -71,7 +71,8 @@ pca:["PCA","システム全体の設計",138,27],
 pde:["Data","データ基盤の設計",108,28],
 pcd:["Developer","アプリの開発",104,27],
 pdoe:["DevOps","CI/CD と SRE",108,30],
-pcse:["Security","セキュリティの設計",106,28]
+pcse:["Security","セキュリティの設計",106,28],
+pcne:["Network","ネットワークの設計",109,29]
 };
 const PACKS=Object.keys(PACK);
 const $=id=>document.getElementById(id);
@@ -194,7 +195,8 @@ function hub(){
 
 function exam(e){
  tabs(e.id);
- const aws=(e.aws?AWS:[]).concat(e.awsExtra||[]);
+ const wd=s=>s.split(/[ \/（）()]+/).filter(Boolean),xw=(e.awsExtra||[]).map(r=>wd(r[0]));/* 追加分と同じ行は、共通の表から外す */
+ const aws=(e.aws?AWS.filter(r=>{const w=wd(r[0]);return !w.every(a=>xw.some(x=>x.includes(a)&&x.every(b=>w.includes(b))))}):[]).concat(e.awsExtra||[]);
  const max=Math.max(...e.bars.map(b=>b[2]));
  app.innerHTML=`
 <header class="hero">
