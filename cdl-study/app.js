@@ -23,7 +23,7 @@ const CERTS=[
  ["Foundational","Cloud Digital Leader","cloud-digital-leader","$99","90分","3年","技術者と協働した経験","試験 $60 / Google Skills",1,"cdl"],
  ["Foundational","Generative AI Leader","generative-ai-leader","$99","90分","3年","技術経験は不要","Google Skills",1,"gail"],
  ["Associate","Associate Data Practitioner","data-practitioner","$125","2時間","3年","Google Cloud でのデータ業務 6か月以上","Google Skills",2,"adp"],
- ["Associate","Associate Google Workspace Administrator","associate-google-workspace-administrator","$125","2時間","3年","Workspace 特権管理者の経験 6か月","Google Skills",2,""],
+ ["Associate","Associate Google Workspace Administrator","associate-google-workspace-administrator","$125","2時間","3年","Workspace 特権管理者の経験 6か月","Google Skills",2,"agwa"],
  ["Associate","Associate Cloud Engineer","cloud-engineer","$125","2時間","3年","Google Cloud の実務 6か月以上","試験 $75 / Google Skills",3,"ace"],
  ["Professional","Cloud Architect","cloud-architect","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","試験 $100 / Google Skills",4,"pca"],
  ["Professional","Cloud Developer","cloud-developer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,"pcd"],
@@ -67,6 +67,7 @@ cdl:["CDL","クラウドの基礎。技術職でない人向け",139,21],
 gail:["GAIL","生成 AI の基礎。技術職でない人向け",123,19],
 ace:["ACE","構築と運用の基本",154,31],
 adp:["ADP","データ活用の基本",125,24],
+agwa:["Workspace","Google Workspace の管理",122,35],
 pca:["PCA","システム全体の設計",138,27],
 pde:["Data","データ基盤の設計",108,28],
 pcd:["Developer","アプリの開発",104,27],
@@ -199,7 +200,7 @@ function hub(){
 function exam(e){
  tabs(e.id);
  const wd=s=>s.split(/[ \/（）()]+/).filter(Boolean),xw=(e.awsExtra||[]).map(r=>wd(r[0]));/* 追加分と同じ行は、共通の表から外す */
- const aws=(e.aws?AWS.filter(r=>{const w=wd(r[0]);return !w.every(a=>xw.some(x=>x.includes(a)&&x.every(b=>w.includes(b))))}):[]).concat(e.awsExtra||[]);
+ const aws=(e.aws?AWS.filter(r=>{const w=wd(r[0]);return !w.every(a=>xw.some(x=>x.includes(a)&&x.every(b=>w.includes(b))))}):[]).concat(e.awsExtra||[]),cmp=e.cmp||["AWS","Google Cloud"];/* cmp は対応表の見出し（元の製品, Google 側） */
  const max=Math.max(...e.bars.map(b=>b[2]));
  app.innerHTML=`
 <header class="hero">
@@ -249,9 +250,9 @@ ${e.cases?cases(e):''}
   <h2>${e.prodTitle}</h2>
   <p class="lead">${e.prodLead}</p>
   <div class="scroll"><table class="stack"><thead><tr>${e.prodHead.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${e.prod.map(r=>`<tr><td>${r[0]}</td><td${cls(r[1])}><strong>${tok(r[1])}</strong></td><td${cls(r[2])}>${tok(r[2])}</td></tr>`).join('')}</tbody></table></div>
-  ${aws.length?`<details class="aws" style="margin-top:24px"><summary>AWS を知っている人向け：対応表（${aws.length}行）</summary>
-    <p class="lead" style="margin:0 0 12px">AWS の知識がある人は、名前を置き換えると覚えやすくなります。ただし機能が完全に一致するわけではありません。試験は Google 側の特徴を問うので、右の列を意識してください。</p>
-    <div class="scroll"><table class="stack"><thead><tr><th>AWS</th><th>Google Cloud</th><th>特徴・注意点</th></tr></thead><tbody>${aws.map(r=>`<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+  ${aws.length?`<details class="aws" style="margin-top:24px"><summary>${cmp[0]} を知っている人向け：対応表（${aws.length}行）</summary>
+    <p class="lead" style="margin:0 0 12px">${cmp[0]} の知識がある人は、名前を置き換えると覚えやすくなります。ただし機能が完全に一致するわけではありません。試験は Google 側の特徴を問うので、右の列を意識してください。</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>${cmp[0]}</th><th>${cmp[1]}</th><th>特徴・注意点</th></tr></thead><tbody>${aws.map(r=>`<tr><td>${r[0]}</td><td><strong>${r[1]}</strong></td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
   </details>`:''}
 </div></section>
 
