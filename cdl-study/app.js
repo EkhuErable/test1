@@ -61,7 +61,15 @@ const VOICE=[
  ["日本語が少し硬いことがある","英語から訳した文に戸惑った、という声が何件もあります。意味が取れないときは、製品名と条件だけを拾って読みます。"],
  ["問題数は50問か、それより少なめ","公式は多くの試験で50〜60問ですが、体験記では40〜50問でした。時間は余る人が多めです。"]
 ];
-const PACKS=["cdl","gail","ace","adp","pca"];
+// 学習ページのある資格：id:[短い名前, どんな資格か, 模擬問題の数, 操作問題の数]（数は validate.js が確かめる）
+const PACK={
+cdl:["CDL","クラウドの基礎。技術職でない人向け",139,21],
+gail:["GAIL","生成 AI の基礎。技術職でない人向け",123,19],
+ace:["ACE","構築と運用の基本",154,31],
+adp:["ADP","データ活用の基本",125,24],
+pca:["PCA","システム全体の設計",138,27]
+};
+const PACKS=Object.keys(PACK);
 const $=id=>document.getElementById(id);
 const app=$('app');
 document.querySelectorAll('[data-until]').forEach(x=>{if(Date.now()>=Date.parse(x.dataset.until+'T00:00:00+09:00'))x.remove()});
@@ -76,7 +84,7 @@ const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.tex
 const AB=window.ABBR||{};
 const AKEYS=Object.keys(AB).sort((a,b)=>b.length-a.length);
 const ARE=new RegExp('(?<![A-Za-z0-9])('+AKEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z0-9])','g');
-const SKIP='a,button,summary,code,input,select,textarea,.ab,.nod,#tip,nav';
+const SKIP='a,button,summary,code,input,select,textarea,.ab,.nod,.term,.seg,.ch,.hl,#tip,nav';
 const BLOCK='p,li,td,th,small,h1,h2,h3,h4,.qtext,.exp,.one,.gl div,.r,.dqt';
 function deco(root){
  if(!root||!AKEYS.length)return;
@@ -137,9 +145,13 @@ function voice(e){
 }
 
 function tabs(cur){
- $('tabs').innerHTML=[["list","資格一覧"]].concat(PACKS.map(k=>[k,EX[k].short+' '+EX[k].level.slice(0,1)])).map(([k,l])=>`<a href="#${k}"${k==cur?' aria-current="page"':''}>${k=='list'?l:EX[k].short}</a>`).join('');
+ const t=$('tabs');t.innerHTML=[["list","資格一覧"]].concat(PACKS.map(k=>[k,PACK[k][0]])).map(([k,l])=>`<a href="#${k}"${k==cur?' aria-current="page"':''}>${l}</a>`).join('');
+ const a=t.querySelector('[aria-current]');if(a)t.scrollLeft=cur=='list'?0:a.offsetLeft-t.offsetLeft-(t.clientWidth-a.offsetWidth)/2;
 }
 
+const sum=j=>PACKS.reduce((a,k)=>a+PACK[k][j],0);
+// これまでに解いた問題の数（模擬問題＋操作問題）
+const doneOf=k=>['','-ops'].reduce((a,x)=>a+Object.keys(load(k+'-quiz-v1'+x)).filter(i=>/^\d+$/.test(i)).length,0);
 function hub(){
  tabs('list');
  const lv=[["Foundational","$99",99,"CDL・GAIL"],["Associate","$125",125,"ACE・ADP・Workspace 管理者"],["Professional","$200",200,"Cloud Architect など10資格"]];
@@ -147,8 +159,8 @@ function hub(){
 <header class="hero">
   <div class="t">
     <h1>Google Cloud 認定資格、どれから受ける？</h1>
-    <p>Google Cloud の認定資格は全15種類。易しい順に Foundational・Associate・Professional の3段階です。最初の1つなら、技術経験が要らない <strong>Cloud Digital Leader</strong> か <strong>Generative AI Leader</strong>。そこから職種に合わせて Associate、Professional へ進みます。下の5つには、合わせて <strong>${PACKS.reduce((a,k)=>a+EX[k].q.length,0)}問</strong> の模擬問題があります。</p>
-    <div class="packs">${PACKS.map(k=>{const e=EX[k];return `<a href="#${k}"><span class="lv">${e.level}</span><b>${e.short}</b><span>${e.name} ・ ${e.facts[0][0]} ・ ${e.q.length}問の模擬問題</span></a>`}).join('')}</div>
+    <p>Google Cloud の認定資格は全15種類。易しい順に Foundational・Associate・Professional の3段階です。最初の1つなら、技術経験が要らない <strong>Cloud Digital Leader</strong> か <strong>Generative AI Leader</strong>。そこから職種に合わせて Associate、Professional へ進みます。${PACKS.length==CERTS.length?'15資格すべてに学習ページがあり':`下の${PACKS.length}資格には学習ページがあり`}、合わせて <strong>模擬問題 ${sum(2)}問</strong> と、タップで動かして解く <strong>操作問題 ${sum(3)}問</strong> を収録しています。</p>
+    ${["Foundational","Associate","Professional"].map(l=>[l,PACKS.filter(k=>CERTS.find(c=>c[9]==k)[0]==l)]).filter(x=>x[1].length).map(([l,ks])=>`<h3 class="ph">${l}</h3><div class="packs">${ks.map(k=>{const p=PACK[k],d=doneOf(k),n=p[2]+p[3];return `<a href="#${k}"><b>${p[0]}</b><span>${p[1]}</span><i class="pg"><i style="width:${d/n*100}%"></i></i><small>${d?`${d} / ${n}問`:`${n}問`}</small></a>`}).join('')}</div>`).join('')}
   </div>
   <div class="chart" aria-label="レベルと受験料">
     <h3>レベルと受験料（税別）</h3>
@@ -187,14 +199,14 @@ function exam(e){
     <h1>${e.title}</h1>
     <p>${e.lead}</p>
     <div class="facts">${e.facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
-    <div class="row cta"><button type="button" class="b" data-go="x-quiz">模擬問題を解く（${e.q.length}問）</button><button type="button" class="b g" data-go="x-drill">10問ドリル</button></div>
+    <div class="row cta"><button type="button" class="b" data-go="x-quiz">模擬問題（${e.q.length}問）</button>${e.ops?`<button type="button" class="b" data-go="x-ops">操作問題（${e.ops.length}問）</button>`:''}<button type="button" class="b g" data-go="x-drill">10問ドリル</button></div>
   </div>
   <div class="chart" aria-label="出題比率">
     <h3>出題比率（試験ガイド ${e.guide}）</h3>
     <div class="bar">${e.bars.map(b=>`<div><i style="width:${b[2]/max*92}%">${b[2]}%</i><small>${b[1]}</small></div>`).join('')}</div>
   </div>
 </header>
-<div class="w"><div class="sub scroll">${[["x-start","用語"],["x-plan","学習プラン"],["x-voice","受験者の声"],["x-dom","分野別の要点"]].concat(e.cases?[["x-case","ケーススタディ"]]:[],[["x-prod","早見表"],["x-drill","ドリル"],["x-quiz","模擬問題"],["save","お得に受験"],["apply","申し込み"]]).map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join('')}</div></div>
+<div class="w"><div class="sub scroll">${[["x-start","用語"],["x-plan","学習プラン"],["x-voice","受験者の声"],["x-dom","分野別の要点"]].concat(e.cases?[["x-case","ケーススタディ"]]:[],[["x-prod","早見表"],["x-drill","ドリル"]],e.ops?[["x-ops","操作問題"]]:[],[["x-quiz","模擬問題"],["save","お得に受験"],["apply","申し込み"]]).map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join('')}</div></div>
 
 <section id="x-start"><div class="w">
   <h2>はじめての人は、用語から押さえる</h2>
@@ -241,6 +253,14 @@ ${e.cases?cases(e):''}
   <div class="dbox" id="dBox" aria-live="polite"></div>
 </div></section>
 
+${e.ops?`<section id="x-ops"><div class="w">
+  <h2>操作問題（${e.ops.length}問）</h2>
+  <p class="lead">手順を並べる、図を組み立てる、コマンドや設定画面を完成させる。すべてタップだけで動かせます。本番は選択式だけですが、自分で組み立てると理由と一緒に覚えられます。設定画面は学習用に簡単にしたもので、実際の画面とは並びや初めの値が違います。</p>
+  <div class="opsw"><label class="flt"><span>出題範囲</span><select id="oSel"></select></label>
+  <div class="qcard" id="oBox"></div>
+  <details class="oall"><summary id="oSum"></summary><div id="oMap"></div><div class="row"><button type="button" class="b g" id="oDel">操作問題の成績を消す</button></div></details></div>
+</div></section>
+`:''}
 <section id="x-quiz"><div class="w">
   <h2>模擬問題（${e.q.length}問）</h2>
   <p class="lead">試験ガイドの範囲から作ったオリジナル問題です。成績はこのブラウザにだけ保存され、閉じても続きから始められます。</p>
@@ -275,6 +295,7 @@ ${e.cases?cases(e):''}
  gq.addEventListener('input',()=>{const v=gq.value.trim().toLowerCase();if(v){gl.classList.remove('short');gm.textContent='閉じる'}gl.querySelectorAll('div').forEach(d=>d.classList.toggle('hide',!!v&&!d.dataset.k.includes(v)))});
  quiz(e);
  drill(e);
+ if(e.ops)OPS(e,{$,esc,deco,load,put,up,near,shuf,sure});
  deco(app);
 }
 
@@ -563,9 +584,14 @@ function drill(e){
 
 let cur=null;
 function route(){
- const h=location.hash.slice(1),e=EX[h];
- const v=e?h:'list';
+ const h=location.hash.slice(1),v=PACK[h]?h:'list',e=EX[v];
+ clearInterval(route.t);
  if(v==cur)return;
+ if(v!='list'&&!e){ // 問題データ（exams/*.js）は後から届くので、来るまで待つ
+  const t0=Date.now();cur='';tabs(v);
+  app.innerHTML='<div class="w" style="padding-block:48px"><h1>'+PACK[v][0]+'</h1><p id="wt">問題を読み込んでいます…</p></div>';
+  route.t=setInterval(()=>{if(EX[v])return route();if(Date.now()-t0>15000){clearInterval(route.t);$('wt').innerHTML='問題を読み込めませんでした。通信を確かめて、<button type="button" class="b" id="rl">もう一度読み込む</button>';$('rl').onclick=()=>location.reload()}},50);
+  return}
  const first=cur==null;cur=v;
  e?exam(e):hub();
  if(!first||e)scrollTo(0,0);
