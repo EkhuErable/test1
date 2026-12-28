@@ -65,7 +65,7 @@ const VOICE=[
 const PACK={
 cdl:["CDL","クラウドの基礎。技術職でない人向け",139,42],
 gail:["GAIL","生成 AI の基礎。技術職でない人向け",123,43],
-ace:["ACE","構築と運用の基本",154,31],
+ace:["ACE","構築と運用の基本",154,47],
 adp:["ADP","データ活用の基本",125,45],
 agwa:["Workspace","Google Workspace の管理",122,35],
 pca:["PCA","システム全体の設計",138,47],
