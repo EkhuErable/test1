@@ -26,9 +26,9 @@ const CERTS=[
  ["Associate","Associate Google Workspace Administrator","associate-google-workspace-administrator","$125","2時間","3年","Workspace 特権管理者の経験 6か月","Google Skills",2,""],
  ["Associate","Associate Cloud Engineer","cloud-engineer","$125","2時間","3年","Google Cloud の実務 6か月以上","試験 $75 / Google Skills",3,"ace"],
  ["Professional","Cloud Architect","cloud-architect","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","試験 $100 / Google Skills",4,"pca"],
- ["Professional","Cloud Developer","cloud-developer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,""],
+ ["Professional","Cloud Developer","cloud-developer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,"pcd"],
  ["Professional","Cloud DevOps Engineer","cloud-devops-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud での本番運用1年以上）","Google Skills",4,""],
- ["Professional","Data Engineer","data-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","試験 $100 / Google Skills",4,""],
+ ["Professional","Data Engineer","data-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","試験 $100 / Google Skills",4,"pde"],
  ["Professional","Machine Learning Engineer","machine-learning-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,""],
  ["Professional","Cloud Security Engineer","cloud-security-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,""],
  ["Professional","Security Operations Engineer","security-operations-engineer","$200","2時間","2年","セキュリティ3年以上（うち Google Cloud のツール1年以上）","Google Skills",4,""],
@@ -67,7 +67,9 @@ cdl:["CDL","クラウドの基礎。技術職でない人向け",139,21],
 gail:["GAIL","生成 AI の基礎。技術職でない人向け",123,19],
 ace:["ACE","構築と運用の基本",154,31],
 adp:["ADP","データ活用の基本",125,24],
-pca:["PCA","システム全体の設計",138,27]
+pca:["PCA","システム全体の設計",138,27],
+pde:["Data","データ基盤の設計",108,28],
+pcd:["Developer","アプリの開発",104,27]
 };
 const PACKS=Object.keys(PACK);
 const $=id=>document.getElementById(id);

@@ -178,5 +178,21 @@ window.ABBR={
 "GAIL":["Generative AI Leader","生成 AI のビジネス活用を問う Foundational の認定資格"],
 "ACE":["Associate Cloud Engineer","Google Cloud の構築・運用を問う Associate の認定資格"],
 "ADP":["Associate Data Practitioner","データの取り込み・分析・管理を問う Associate の認定資格"],
-"PCA":["Professional Cloud Architect","Google Cloud の設計を問う Professional の認定資格"]
+"PCA":["Professional Cloud Architect","Google Cloud の設計を問う Professional の認定資格"],
+"PDE":["Professional Data Engineer","データ基盤の設計と運用を問う Professional の認定資格"],
+"HDFS":["Hadoop Distributed File System","Hadoop のファイル置き場。たくさんのサーバーのディスクに分けて保存する"],
+"HDD":["Hard Disk Drive","磁気の円盤に記録する保存装置。安いが SSD より遅い"],
+"UUID":["Universally Unique Identifier","ほかと重ならないように作る、長い ID。バージョン4はランダムに作る"],
+"FPE":["Format-Preserving Encryption","形式を保持する暗号化。文字の種類と長さを変えずに、別の値へ置き換える"],
+"PCD":["Professional Cloud Developer","Google Cloud でのアプリ開発を問う Professional の認定資格"],
+"IDE":["Integrated Development Environment","統合開発環境。コードを書く・動かす・直すをまとめて行うソフト（VS Code など）"],
+"REST":["Representational State Transfer","Web の仕組みをそのまま使う、API の作り方。URL で相手を、GET や POST で操作を表す"],
+"gRPC":["gRPC Remote Procedure Calls","ほかのサーバーの処理を呼び出す仕組み。小さなデータで速く、型もはっきりしている"],
+"SMS":["Short Message Service","携帯電話の番号に短い文を送る仕組み"],
+"SNS":["Social Networking Service","人とのつながりを作るサービス。X や Instagram など"],
+"MCP":["Model Context Protocol","AI と、ほかの道具やデータをつなぐ共通の決まり"],
+"TTL":["Time To Live","データを残しておく時間。過ぎると消えたり、取り直したりする"],
+"OOM":["Out Of Memory","メモリ不足。OOMKilled は、メモリの上限を超えて止められた状態"],
+"JWT":["JSON Web Token","「誰か」などの情報を、改ざんできない形で運ぶ短い文字列"],
+"CVE":["Common Vulnerabilities and Exposures","世の中に知られた弱点に付ける、共通の番号"]
 };
