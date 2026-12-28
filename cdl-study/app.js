@@ -96,10 +96,13 @@ const AKEYS=Object.keys(AB).sort((a,b)=>b.length-a.length);
 const ARE=new RegExp('(?<![A-Za-z0-9])('+AKEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z0-9]| Server\\b|\\.[A-Za-z])','g');
 const SKIP='a,button,summary,code,input,select,textarea,.ab,.nod,.term,.seg,.ch,.hl,#tip,nav';
 const BLOCK='p,li,td,th,small,h1,h2,h3,h4,.qtext,.exp,.one,.gl div,.r,.dqt';
-// 「--flag」の「--」や、「10 MB」「100 件」の数字だけが行の終わりに残らないように、つなぎを入れる（コマンドの枠の中は、写して使えるようにそのまま）
+// 行の終わりで割れると読みにくいものを、つないでおく（コマンドの枠の中は、写して使えるようにそのまま）
+// 1) 「--flag」の「--」と、「10 MB」「100 件」の数字だけが残るもの  2) 「方｜法」のように、言葉の途中で割れやすいもの
+const WORDS=/方法|といいます|といった|という|として|によって|により|による|について|に対[しす]|もう一度|割り当て|切り替[えわ]|作り替え|問い合わせ|読み書き|書き込み|読み込み|やり取り|取り組み|そのもの|手がかり|間違い|食い違|部署|部門|部品|部屋|部長|方式|(?:双|一)?方向|上書き|下書き|はっきり|(?<=「)はい|はい(?=・)|いくつか|いくつ|ときどき|もうすぐ|もっとも|まとまり|まるごと|まとめ|つなぐ|そろう|なお|すぐ|たとえ|でたらめ|さかのぼ|今日|世の中|役に立|身につけ|引き続き|長続き|結び付|時間切れ|(?:かまい|なり|しれ)?ません|させたい|減らす|がち|体験|そもそも|いつの間にか|(?:ます|です)(?=[。、])|だけ|ずつ|はず|グループ|リソース|リージョン|プロジェクト|ポリシー|オープン|フォルダ|オブジェクト/g;
+const JOIN=/--[a-z]|\d (?:[KMGTP]i?[Bb]|[件円人回台行秒分日倍社本年時週つ])/;
 function tie(root){
- const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/--[a-z]|\d (?:[KMGTP]i?[Bb]|[件円人回台行秒分日倍社本年時週つ])/.test(n.data)&&!n.parentElement.closest('.term,.mono,code')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
- while(w.nextNode())w.currentNode.data=w.currentNode.data.replace(/--(?=[a-z])/g,'-\u2060-\u2060').replace(/(\d) (?=[KMGTP]i?[Bb]|[件円人回台行秒分日倍社本年時週つ])/g,'$1\u00a0');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>(JOIN.test(n.data)||n.data.search(WORDS)>=0)&&!n.parentElement.closest('.term,.mono,code')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
+ while(w.nextNode())w.currentNode.data=w.currentNode.data.replace(/--(?=[a-z])/g,'-\u2060-\u2060').replace(/(\d) (?=[KMGTP]i?[Bb]|[件円人回台行秒分日倍社本年時週つ])/g,'$1\u00a0').replace(WORDS,m=>[...m].join('\u2060'));
 }
 function deco(root){
  if(!root)return;
