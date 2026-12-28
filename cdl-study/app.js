@@ -75,7 +75,7 @@ pdoe:["DevOps","CI/CD と SRE",108,60],
 pcse:["Security","セキュリティの設計",106,52],
 pcne:["Network","ネットワークの設計",109,55],
 pdbe:["Database","データベースの設計と移行",109,57],
-pmle:["ML","機械学習の開発と運用",115,30],
+pmle:["ML","機械学習の開発と運用",115,61],
 psoe:["SecOps","脅威の検知と対応",117,31],
 paa:["Agentic","エージェントの設計",127,41]
 };
@@ -93,13 +93,13 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
 const AB=window.ABBR||{};
 const AKEYS=Object.keys(AB).sort((a,b)=>b.length-a.length);
-const ARE=new RegExp('(?<![A-Za-z0-9])('+AKEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z0-9]| Server\\b)','g');
+const ARE=new RegExp('(?<![A-Za-z0-9])('+AKEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z0-9]| Server\\b|\\.[A-Za-z])','g');
 const SKIP='a,button,summary,code,input,select,textarea,.ab,.nod,.term,.seg,.ch,.hl,#tip,nav';
 const BLOCK='p,li,td,th,small,h1,h2,h3,h4,.qtext,.exp,.one,.gl div,.r,.dqt';
-// 「--flag」の「--」だけが行の終わりに残らないように、見えないつなぎを入れる（コマンドの枠の中は、写して使えるようにそのまま）
+// 「--flag」の「--」や、「10 MB」の「10」だけが行の終わりに残らないように、つなぎを入れる（コマンドの枠の中は、写して使えるようにそのまま）
 function tie(root){
- const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/--[a-z]/.test(n.data)&&!n.parentElement.closest('.term,.mono,code')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
- while(w.nextNode())w.currentNode.data=w.currentNode.data.replace(/--(?=[a-z])/g,'-\u2060-\u2060');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/--[a-z]|\d [KMGTP]i?[Bb]/.test(n.data)&&!n.parentElement.closest('.term,.mono,code')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
+ while(w.nextNode())w.currentNode.data=w.currentNode.data.replace(/--(?=[a-z])/g,'-\u2060-\u2060').replace(/(\d) (?=[KMGTP]i?[Bb])/g,'$1\u00a0');
 }
 function deco(root){
  if(!root)return;

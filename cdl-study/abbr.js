@@ -296,5 +296,11 @@ window.ABBR={
 "LOA-CFA":["Letter of Authorization and Connecting Facility Assignment","「この場所に線をつないでよい」と、Google が出す許可の書類"],
 "NIC":["Network Interface Card","コンピュータの、ネットワークの差し込み口"],
 "RAC":["Real Application Clusters","複数のサーバーで、1つの Oracle データベースを動かす機能"],
-"OTLP":["OpenTelemetry Protocol","トレース・指標・ログを送るときの、共通の決まり。どの会社の道具でも同じ形で送れる"]
+"OTLP":["OpenTelemetry Protocol","トレース・指標・ログを送るときの、共通の決まり。どの会社の道具でも同じ形で送れる"],
+"AUC ROC":["Area Under the Receiver Operating Characteristic curve","2つに分ける力の点数。2択の問題で、まず見る指標"],
+"AUC PR":["Area Under the Precision-Recall curve","適合率と再現率から出す点数。当てたい方がとても少ないときに向く"],
+"JSONL":["JSON Lines","1行に1件ずつ、JSON を書いたファイルの形"],
+"DDP":["Distributed Data Parallel","PyTorch でデータ並列をする道具。同じモデルを GPU ごとに置き、データを分担する"],
+"FSDP":["Fully Sharded Data Parallel","PyTorch で、GPU 1つに入らない大きなモデルを、分けて学習させる道具"],
+"BLEU":["Bilingual Evaluation Understudy","お手本の訳と、言葉の並びがどれだけ重なるかを測る点数"]
 };
