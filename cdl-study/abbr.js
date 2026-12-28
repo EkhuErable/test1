@@ -302,5 +302,6 @@ window.ABBR={
 "JSONL":["JSON Lines","1行に1件ずつ、JSON を書いたファイルの形"],
 "DDP":["Distributed Data Parallel","PyTorch でデータ並列をする道具。同じモデルを GPU ごとに置き、データを分担する"],
 "FSDP":["Fully Sharded Data Parallel","PyTorch で、GPU 1つに入らない大きなモデルを、分けて学習させる道具"],
-"BLEU":["Bilingual Evaluation Understudy","お手本の訳と、言葉の並びがどれだけ重なるかを測る点数"]
+"BLEU":["Bilingual Evaluation Understudy","お手本の訳と、言葉の並びがどれだけ重なるかを測る点数"],
+"A2A":["Agent2Agent","会社や作り方の違うエージェントどうしが、仕事を頼み合うための共通の決まり"]
 };
