@@ -4,7 +4,7 @@
 //  sort   b:[分け先]                    s:[[項目,分け先の番号,理由],…]
 //  fill   c:"文 {0} 文 {1}"             a:[空欄の答え]  n:[使わない部品]  k:見出し
 //  flow   f:["箱",["?空欄の答え","役割"],[["箱"],["?箱"]]]   n:[使わない部品]
-//  form   h:画面名                      f:[[項目,[選べる値],正解の番号,理由,最初の番号],…]
+//  form   h:画面名                      f:[[項目,[選べる値],正解の番号,理由],…]
 //  spot   k:見出し                      l:[行,…]        a:[問題のある行の番号]
 //  story  s:[[今の状況,[[選択肢,返事],…],正解の番号],…]
 window.OPS=function(e,H){
@@ -73,11 +73,12 @@ const M={
   done(o,s){const a=holes(o);return{n:a.length,ok:a.filter((x,k)=>bank.good(s,a,k)).length,html:chart(o,k=>bank.shown(s,a,k,'hl'))+bank.miss(s,a)}}
  },
  form:{
-  init:o=>({v:o.f.map(f=>f[4]||0)}),
+  // 最初はどれも選ばれていない。並びは項目ごとに逆にすることがある（位置で正解が分からないように。大小の順は崩さない）
+  init:o=>({v:o.f.map(()=>null),r:o.f.map(()=>Math.random()<.5)}),
   wrap:(o,row)=>`<div class="fmx"><h3>${esc(o.h)}</h3>${o.f.map(row).join('')}</div>`,
-  draw:(o,s)=>M.form.wrap(o,(f,i)=>`<div class="fd" role="group" aria-label="${esc(f[0])}"><b><span>${esc(f[0])}</span></b><div class="ch">${f[1].map((x,k)=>`<button type="button" data-i="${i}" data-k="${k}" aria-pressed="${s.v[i]==k}">${esc(x)}</button>`).join('')}</div></div>`),
+  draw:(o,s)=>M.form.wrap(o,(f,i)=>`<div class="fd" role="group" aria-label="${esc(f[0])}"><b><span>${esc(f[0])}</span></b><div class="ch">${(s.r[i]?idx0(f[1]).reverse():idx0(f[1])).map(k=>`<button type="button" data-i="${i}" data-k="${k}" aria-pressed="${s.v[i]===k}">${esc(f[1][k])}</button>`).join('')}</div></div>`),
   tap(o,s,b){s.v[b.dataset.i]=+b.dataset.k},
-  left:()=>0,go:'作成',
+  left:(o,s)=>s.v.filter(x=>x==null).length,go:'作成',
   done(o,s){const g=(f,i)=>s.v[i]==f[2];return{n:o.f.length,ok:o.f.filter(g).length,html:M.form.wrap(o,(f,i)=>`<div class="fd ${g(f,i)?'ok':'ng'}"><b><span>${esc(f[0])}</span><em>${g(f,i)?'○':'×'}</em></b><div class="ch"><span class="ok">${esc(f[1][f[2]])}</span>${g(f,i)?'':`<span class="ng">${esc(f[1][s.v[i]])}</span>`}</div><small>${esc(f[3])}</small></div>`)}}
  },
  spot:{
