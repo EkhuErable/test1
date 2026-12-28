@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Google Cloud 認定資格 学習ガイド</title>
-<meta name="claude:search" content="Google Cloud 認定資格の日本語学習ガイド。全15資格の受験料・時間・有効期間・推奨経験の一覧と職種別のおすすめ順。15資格すべて（CDL・GAIL・ACE・ADP・Workspace・PCA・Data・Developer・DevOps・Security・Network・Database・ML・SecOps・Agentic）に、学習プラン・分野別要点・用語集・製品早見表つき。解説付きのオリジナル模擬問題は計1804問で、1問ずつの練習と時間つきの本番形式。手順の並べ替え、仕分け、コマンドの穴埋め、構成図、設定画面、間違い探し、障害対応をタップで解く操作問題は計626問。合格体験記から読み取った出題の傾向、スマホ向けの単語カードと10問ドリル、略語の正式名が出る i マーク、受験料を抑える方法、再受験の待機期間も収録。">
+<meta name="claude:search" content="Google Cloud 認定資格の日本語学習ガイド。全15資格の受験料・時間・有効期間・推奨経験の一覧と職種別のおすすめ順。15資格すべて（CDL・GAIL・ACE・ADP・Workspace・PCA・Data・Developer・DevOps・Security・Network・Database・ML・SecOps・Agentic）に、学習プラン・分野別要点・用語集・製品早見表つき。解説付きのオリジナル模擬問題は計1804問で、1問ずつの練習と時間つきの本番形式。手順の並べ替え、仕分け、コマンドの穴埋め、構成図、設定画面、間違い探し、障害対応をタップで解く操作問題は計654問。合格体験記から読み取った出題の傾向、スマホ向けの単語カードと10問ドリル、略語の正式名が出る i マーク、受験料を抑える方法、再受験の待機期間も収録。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -220,11 +220,11 @@ a.off{color:var(--mute)}
 .ch button,.ch span{word-break:auto-phrase}
 .seg button,.ch button{cursor:pointer}.seg button[aria-pressed=true],.ch button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .seg span,.ch span{display:grid;place-items:center;border-color:var(--line);color:var(--mute)}.seg .ok,.ch .ok{border:2px solid var(--ok);color:var(--ok)}.seg .ng,.ch .ng{border:2px solid var(--acc);color:var(--acc);text-decoration:line-through}
-.term{background:#1c1613;color:#f3ede9;margin:0 0 12px;border:1px solid #3a2f2a}.tk0{padding:7px 14px;border-bottom:1px solid #3a2f2a;font-size:13px;color:#c9beb8}
-.tb{padding:12px 14px;font:15px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.term{background:#1c1613;color:#f3ede9;margin:0 0 12px;border:1px solid #3a2f2a}.tk0{padding:7px 12px;border-bottom:1px solid #3a2f2a;font-size:13px;color:#c9beb8}
+.tb{padding:12px;font:15px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .dn{display:inline-block;max-width:100%;vertical-align:middle}.hl{position:relative;display:inline-block;max-width:100%;min-width:58px;min-height:38px;padding:4px 10px;margin:3px 0;border:1.5px dashed #b9aea8;background:none;color:inherit;font:inherit;line-height:1.5;text-align:center;vertical-align:middle;overflow-wrap:anywhere;white-space:normal}
 button.hl{cursor:pointer}button.hl::before{content:"";position:absolute;inset:-4px}
-.hl.in{border-style:solid;font-weight:700}.hl.cur{border:2px solid #ff6a40;background:#ff6a4030}.hl.ok{border:2px solid #4fd08a;font-weight:700}.hl.ng{border:2px solid #ff6a40;font-weight:700}
+.hl.in{border-style:solid;font-weight:700}.hl.cur{border:2px solid #ff6a40;background:#ff6a4030}.hl.ok{border:2px solid #4fd08a;font-weight:700}.hl.ng{border:2px solid #ff6a40;font-weight:700}.tb .hl{padding:4px 7px}.tb .hl.cur,.tb .hl.ok,.tb .hl.ng{padding:3.5px 6.5px}
 .bank{display:flex;flex-wrap:wrap;gap:8px}.bank button{min-height:46px;padding:8px 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 15px/1.35 "Instrument Sans","Noto Sans JP",sans-serif;overflow-wrap:anywhere;text-align:left;cursor:pointer}
 .bank.mono button{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace;font-size:14px}.bank button:disabled{opacity:.25}
 .yours{margin:0;font-size:14px;color:var(--acc);overflow-wrap:anywhere}
@@ -235,7 +235,7 @@ button.hl{cursor:pointer}button.hl::before{content:"";position:absolute;inset:-4
 .ar{display:block;position:relative;width:2px;height:20px;background:var(--ink);margin:0 auto}.ar::after{content:"";position:absolute;left:-4px;bottom:-1px;border:5px solid transparent;border-top-color:var(--ink);border-bottom:0}
 .fmx{border:1.5px solid var(--ink)}.fmx h3{margin:0;padding:12px 14px;background:var(--ink);color:var(--bg);font-size:19px;line-height:1.3}
 .fd{padding:12px 14px 14px;border-top:1px solid var(--line)}.fd>b{display:flex;justify-content:space-between;gap:8px;font-size:15px;margin-bottom:8px}.fd em{font-style:normal}.fd.ok em{color:var(--ok)}.fd.ng em{color:var(--acc)}.ch{display:flex;flex-wrap:wrap;gap:6px}
-.ln{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;width:calc(100% + 28px);margin:0 -14px;padding:8px 14px 8px 8px;min-height:44px;border:0;border-bottom:1px solid #30261f;background:none;color:inherit;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace;text-align:left}button.ln{cursor:pointer}
+.ln{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;width:calc(100% + 24px);margin:0 -12px;padding:8px 12px 8px 8px;min-height:44px;border:0;border-bottom:1px solid #30261f;background:none;color:inherit;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace;text-align:left}button.ln{cursor:pointer}
 .ln i{font-style:normal;color:#b9aea8;text-align:right;font-size:13px}.ln span{white-space:pre-wrap;overflow-wrap:anywhere}.ln.on{background:#ff6a4040;box-shadow:inset 4px 0 #ff6a40}.ln.ok{box-shadow:inset 0 0 0 2px #4fd08a;background:#4fd08a22}.ln.ng{box-shadow:inset 0 0 0 2px #ff6a40}
 .stp{padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--line)}.stp>b{font:800 21px/1 "Sofia Sans Condensed","Noto Sans JP",sans-serif;color:var(--acc)}.stp>b small{font-size:14px;color:var(--mute)}.stp p{margin:6px 0}.stp .did{font-weight:700}.stp .did::before{content:"→ "}.stp .rp{font-size:15px;color:var(--mute);margin:2px 0 10px}.stp.now{border:0;margin:0;padding:0}
 .stp .opt.ng::after{content:"違います"}

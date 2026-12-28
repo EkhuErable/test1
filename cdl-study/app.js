@@ -74,7 +74,7 @@ pcd:["Developer","アプリの開発",104,49],
 pdoe:["DevOps","CI/CD と SRE",108,30],
 pcse:["Security","セキュリティの設計",106,52],
 pcne:["Network","ネットワークの設計",109,55],
-pdbe:["Database","データベースの設計と移行",109,29],
+pdbe:["Database","データベースの設計と移行",109,57],
 pmle:["ML","機械学習の開発と運用",115,30],
 psoe:["SecOps","脅威の検知と対応",117,31],
 paa:["Agentic","エージェントの設計",127,41]

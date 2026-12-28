@@ -294,5 +294,6 @@ window.ABBR={
 "CIS":["Center for Internet Security","安全な設定の基準（CIS ベンチマーク）を作っている、アメリカの非営利団体"],
 "CRS":["Core Rule Set","よくある Web の攻撃を見分ける、OWASP の決まりの集まり"],
 "LOA-CFA":["Letter of Authorization and Connecting Facility Assignment","「この場所に線をつないでよい」と、Google が出す許可の書類"],
-"NIC":["Network Interface Card","コンピュータの、ネットワークの差し込み口"]
+"NIC":["Network Interface Card","コンピュータの、ネットワークの差し込み口"],
+"RAC":["Real Application Clusters","複数のサーバーで、1つの Oracle データベースを動かす機能"]
 };
