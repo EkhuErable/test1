@@ -71,7 +71,7 @@ agwa:["Workspace","Google Workspace の管理",122,35],
 pca:["PCA","システム全体の設計",138,47],
 pde:["Data","データ基盤の設計",108,50],
 pcd:["Developer","アプリの開発",104,49],
-pdoe:["DevOps","CI/CD と SRE",108,30],
+pdoe:["DevOps","CI/CD と SRE",108,60],
 pcse:["Security","セキュリティの設計",106,52],
 pcne:["Network","ネットワークの設計",109,55],
 pdbe:["Database","データベースの設計と移行",109,57],
@@ -96,8 +96,14 @@ const AKEYS=Object.keys(AB).sort((a,b)=>b.length-a.length);
 const ARE=new RegExp('(?<![A-Za-z0-9])('+AKEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z0-9]| Server\\b)','g');
 const SKIP='a,button,summary,code,input,select,textarea,.ab,.nod,.term,.seg,.ch,.hl,#tip,nav';
 const BLOCK='p,li,td,th,small,h1,h2,h3,h4,.qtext,.exp,.one,.gl div,.r,.dqt';
+// 「--flag」の「--」だけが行の終わりに残らないように、見えないつなぎを入れる（コマンドの枠の中は、写して使えるようにそのまま）
+function tie(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/--[a-z]/.test(n.data)&&!n.parentElement.closest('.term,.mono,code')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
+ while(w.nextNode())w.currentNode.data=w.currentNode.data.replace(/--(?=[a-z])/g,'-\u2060-\u2060');
+}
 function deco(root){
- if(!root||!AKEYS.length)return;
+ if(!root)return;
+ tie(root);if(!AKEYS.length)return;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(SKIP))return NodeFilter.FILTER_REJECT;ARE.lastIndex=0;return ARE.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
  const seen=new Map();
@@ -379,7 +385,7 @@ function quiz(e){
   $('qDom').innerHTML=two(q)+D[q[0]][1];
   $('qText').textContent=ask(q);deco($('qText'));
   caseBox($('qCase'),q);
-  $('qOpts').innerHTML=opts(i);
+  $('qOpts').innerHTML=opts(i);tie($('qOpts'));
   $('qGo').hidden=!isMulti(q);goLabel(q);
   $('qExp').className='exp';$('qExp').textContent='';
   if(a!=null)mark(a,false);
@@ -450,7 +456,7 @@ function quiz(e){
 <div class="qmeta"><span>問 ${r.i+1} / ${r.ids.length}</span>${two(q)}</div><div class="qtext" id="mText"></div><div id="mCase"></div><div id="mOpts">${opts(i)}</div><p class="qinfo" id="mInfo" role="status"></p>
 <label class="chk"><input type="checkbox" id="mFlag"${r.f[i]?' checked':''}> あとで見直す</label>
 <div class="row qnav n3"><button type="button" class="b g" id="mPrev"${r.i?'':' disabled'}>前へ</button><button type="button" class="b g" id="mList">一覧${clock()}</button><button type="button" class="b" id="mNext">${r.i<r.ids.length-1?'次へ':'見直しへ'}</button></div></div>`;
-  $('mText').textContent=ask(q);deco($('mText'));caseBox($('mCase'),q);paint($('mOpts'),s);
+  $('mText').textContent=ask(q);deco($('mText'));caseBox($('mCase'),q);tie($('mOpts'));paint($('mOpts'),s);
   $('mOpts').onclick=ev=>{const b=ev.target.closest('.opt');if(!b)return;s=choose($('mOpts'),b,q,s,t=>{$('mInfo').textContent=t});if(s.length)r.a[i]=isMulti(q)?s:s[0];else delete r.a[i];msave()};
   $('mFlag').onchange=ev=>{if(ev.target.checked)r.f[i]=1;else delete r.f[i];msave()};
   const mv=(d,id)=>{r.i+=d;msave();draw('q');up(box);const b=$(id);(b.disabled?$('mNext'):b).focus({preventScroll:true})};

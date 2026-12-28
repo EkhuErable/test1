@@ -295,5 +295,6 @@ window.ABBR={
 "CRS":["Core Rule Set","よくある Web の攻撃を見分ける、OWASP の決まりの集まり"],
 "LOA-CFA":["Letter of Authorization and Connecting Facility Assignment","「この場所に線をつないでよい」と、Google が出す許可の書類"],
 "NIC":["Network Interface Card","コンピュータの、ネットワークの差し込み口"],
-"RAC":["Real Application Clusters","複数のサーバーで、1つの Oracle データベースを動かす機能"]
+"RAC":["Real Application Clusters","複数のサーバーで、1つの Oracle データベースを動かす機能"],
+"OTLP":["OpenTelemetry Protocol","トレース・指標・ログを送るときの、共通の決まり。どの会社の道具でも同じ形で送れる"]
 };
