@@ -289,5 +289,8 @@ window.ABBR={
 "UTC":["Coordinated Universal Time","協定世界時。世界で共通の、時刻の基準"],
 "PL/SQL":["Procedural Language/SQL","Oracle のデータベースの中で動く処理を書く言葉"],
 "FUSE":["Filesystem in Userspace","保管場所を、普通のフォルダのように見せる仕組み"],
-"KiB":["Kibibyte","1,024 バイト"]
+"KiB":["Kibibyte","1,024 バイト"],
+"DS":["Delegation Signer","「この子のゾーンの署名は本物です」と、親の側で示す DNS のレコード"],
+"CIS":["Center for Internet Security","安全な設定の基準（CIS ベンチマーク）を作っている、アメリカの非営利団体"],
+"CRS":["Core Rule Set","よくある Web の攻撃を見分ける、OWASP の決まりの集まり"]
 };
