@@ -31,7 +31,7 @@ const CERTS=[
  ["Professional","Data Engineer","data-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","試験 $100 / Google Skills",4,"pde"],
  ["Professional","Machine Learning Engineer","machine-learning-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,"pmle"],
  ["Professional","Cloud Security Engineer","cloud-security-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",4,"pcse"],
- ["Professional","Security Operations Engineer","security-operations-engineer","$200","2時間","2年","セキュリティ3年以上（うち Google Cloud のツール1年以上）","Google Skills",4,""],
+ ["Professional","Security Operations Engineer","security-operations-engineer","$200","2時間","2年","セキュリティ3年以上（うち Google Cloud のツール1年以上）","Google Skills",4,"psoe"],
  ["Professional","Cloud Database Engineer","cloud-database-engineer","$200","2時間","2年","DB・IT 5年以上（うち Google Cloud の DB 2年）","Google Skills",5,"pdbe"],
  ["Professional","Cloud Network Engineer","cloud-network-engineer","$200","2時間","2年","業界3年以上（うち Google Cloud 1年以上）","Google Skills",5,"pcne"],
  ["Professional","Agentic Architect","agentic-architect","$200","2時間","1年","業界3年以上（うちエージェント開発1年以上）","公式ページに記載なし",5,""]
@@ -74,7 +74,8 @@ pdoe:["DevOps","CI/CD と SRE",108,30],
 pcse:["Security","セキュリティの設計",106,28],
 pcne:["Network","ネットワークの設計",109,29],
 pdbe:["Database","データベースの設計と移行",109,29],
-pmle:["ML","機械学習の開発と運用",115,30]
+pmle:["ML","機械学習の開発と運用",115,30],
+psoe:["SecOps","脅威の検知と対応",117,31]
 };
 const PACKS=Object.keys(PACK);
 const $=id=>document.getElementById(id);
