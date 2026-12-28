@@ -39,7 +39,7 @@ const holes=o=>o._a||(o._a=o.f.flatMap(lv).filter(n=>n[0][0]=='?').map(n=>n[0].s
 function chart(o,hole){let k=0;return '<div class="flw">'+o.f.map((x,i)=>`${i?'<i class="ar"></i>':''}<div class="flr">${lv(x).map(n=>{const bl=n[0][0]=='?';return `<div class="nd${bl?' bl':''}">${bl?hole(k++):`<b>${esc(n[0])}</b>`}${n[1]?`<small>${esc(n[1])}</small>`:''}</div>`}).join('')}</div>`).join('')+'</div>'}
 // 途中で切れると読みにくいので、短い語は1まとまりのまま折り返す
 const word=t=>t.replace(/\S+/g,w=>w.length<29&&/[-./:]/.test(w)?`\u0001${w}\u0002`:w);
-const code=(o,hole)=>o.c.replace(/^ +(?=\{\d\})/gm,'').split(/(\{\d\})/).map(x=>/^\{\d\}$/.test(x)?hole(+x[1]):esc(word(x)).replace(/\u0001/g,'<span class="tk">').replace(/\u0002/g,'</span>')).join('');
+const code=(o,hole)=>o.c.split(/((?:^ +)?\{\d\})/m).map(x=>{const m=x.match(/^( *)\{(\d)\}$/);return m?m[1]?`<span class="dn" style="padding-left:${m[1].length}ch">${hole(+m[2])}</span>`:hole(+m[2]):esc(word(x)).replace(/\u0001/g,'<span class="tk">').replace(/\u0002/g,'</span>')}).join('');
 const pane=(k,b)=>`<div class="term">${k?`<div class="tk0">${esc(k)}</div>`:''}<div class="tb">${b}</div></div>`;
 
 const M={

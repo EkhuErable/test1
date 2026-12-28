@@ -194,5 +194,7 @@ window.ABBR={
 "TTL":["Time To Live","データを残しておく時間。過ぎると消えたり、取り直したりする"],
 "OOM":["Out Of Memory","メモリ不足。OOMKilled は、メモリの上限を超えて止められた状態"],
 "JWT":["JSON Web Token","「誰か」などの情報を、改ざんできない形で運ぶ短い文字列"],
-"CVE":["Common Vulnerabilities and Exposures","世の中に知られた弱点に付ける、共通の番号"]
+"CVE":["Common Vulnerabilities and Exposures","世の中に知られた弱点に付ける、共通の番号"],
+"SUD":["Sustained Use Discount","継続利用割引。1か月のうち長く使った VM が、自動で安くなる"],
+"MTTR":["Mean Time To Recovery","障害から元に戻るまでの、平均の時間"]
 };
