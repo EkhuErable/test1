@@ -280,5 +280,14 @@ window.ABBR={
 "PAA":["Professional Agentic Architect","この試験の名前。AI エージェントの設計者の資格"],
 "PAB":["Principal Access Boundary","人やエージェントが行ける資源の範囲に、上限を付ける決まり"],
 "SLM":["Small Language Model","小さくて速く、安い言語モデル"],
-"ROUGE":["Recall-Oriented Understudy for Gisting Evaluation","見本の文と、言葉がどれだけ重なるかを測る方法"]
+"ROUGE":["Recall-Oriented Understudy for Gisting Evaluation","見本の文と、言葉がどれだけ重なるかを測る方法"],
+"XML":["Extensible Markup Language","目印（タグ）でデータの意味を示す、文章の書き方"],
+"GDPR":["General Data Protection Regulation","EU の、個人データを守る規則"],
+"COPPA":["Children's Online Privacy Protection Act","米国の、13歳未満の子どもの情報を守る法律"],
+"NAS":["Network Attached Storage","ネットワークにつないで、みんなで使うファイルの置き場所"],
+"USB":["Universal Serial Bus","機器をつなぐ、差し込み口の規格"],
+"UTC":["Coordinated Universal Time","協定世界時。世界で共通の、時刻の基準"],
+"PL/SQL":["Procedural Language/SQL","Oracle のデータベースの中で動く処理を書く言葉"],
+"FUSE":["Filesystem in Userspace","保管場所を、普通のフォルダのように見せる仕組み"],
+"KiB":["Kibibyte","1,024 バイト"]
 };
