@@ -292,5 +292,7 @@ window.ABBR={
 "KiB":["Kibibyte","1,024 バイト"],
 "DS":["Delegation Signer","「この子のゾーンの署名は本物です」と、親の側で示す DNS のレコード"],
 "CIS":["Center for Internet Security","安全な設定の基準（CIS ベンチマーク）を作っている、アメリカの非営利団体"],
-"CRS":["Core Rule Set","よくある Web の攻撃を見分ける、OWASP の決まりの集まり"]
+"CRS":["Core Rule Set","よくある Web の攻撃を見分ける、OWASP の決まりの集まり"],
+"LOA-CFA":["Letter of Authorization and Connecting Facility Assignment","「この場所に線をつないでよい」と、Google が出す許可の書類"],
+"NIC":["Network Interface Card","コンピュータの、ネットワークの差し込み口"]
 };
